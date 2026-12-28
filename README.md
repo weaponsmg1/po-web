@@ -25,8 +25,6 @@ Everything runs client-side in the browser as a static site without any backend
 
 - Mobile touch controls (virtual joystick, touch look, 1-9 hotbar with item binding, Hit button for melee weapons, Grab, Rotate, Throw, Holster, Run, Crouch, Jump, Flashlight)
 
-- Settings menu with FPS counter, auto fullscreen, touch controls toggle for PC testing and touch sensitivity slider
-
 # Controls
 
 Desktop:

@@ -5,9 +5,10 @@ const dockToggleBtn = document.getElementById("dock-toggle");
 const sideDock = document.getElementById("side-dock");
 const optFps = document.getElementById("opt-fps");
 const optFs = document.getElementById("opt-fs");
-const optTouch = document.getElementById("opt-touch");
+const optSensRow = document.getElementById("opt-sens-row");
 const optSens = document.getElementById("opt-sens");
 const optSensVal = document.getElementById("opt-sens-val");
+const optBtnSizeRow = document.getElementById("opt-btn-size-row");
 const optBtnSize = document.getElementById("opt-btn-size");
 const optBtnSizeVal = document.getElementById("opt-btn-size-val");
 const redownloadBtn = document.getElementById("redownload-site");
@@ -72,7 +73,6 @@ function loadSettings() {
   const defaults = {
     showFps: false,
     autoFullscreen: isTouchDevice,
-    touchControls: isTouchDevice,
     sensitivity: 1.65,
     buttonScale: 1
   };
@@ -83,7 +83,6 @@ function loadSettings() {
     return {
       showFps: typeof parsed.showFps === "boolean" ? parsed.showFps : defaults.showFps,
       autoFullscreen: typeof parsed.autoFullscreen === "boolean" ? parsed.autoFullscreen : defaults.autoFullscreen,
-      touchControls: typeof parsed.touchControls === "boolean" ? parsed.touchControls : defaults.touchControls,
       sensitivity: typeof parsed.sensitivity === "number" && parsed.sensitivity >= 0.5 && parsed.sensitivity <= 4 ? parsed.sensitivity : defaults.sensitivity,
       buttonScale: typeof parsed.buttonScale === "number" && parsed.buttonScale >= 0.7 && parsed.buttonScale <= 1.45 ? parsed.buttonScale : defaults.buttonScale
     };
@@ -102,13 +101,14 @@ function saveSettings() {
 }
 
 function isTouchModeActive() {
-  return !!settings.touchControls;
+  return isTouchDevice;
 }
 
 function syncSettingsUi() {
   optFps.checked = settings.showFps;
   optFs.checked = settings.autoFullscreen;
-  optTouch.checked = settings.touchControls;
+  if (optSensRow) optSensRow.hidden = !isTouchDevice;
+  if (optBtnSizeRow) optBtnSizeRow.hidden = !isTouchDevice;
   optSens.value = String(settings.sensitivity);
   optSensVal.textContent = settings.sensitivity.toFixed(2) + "x";
   if (optBtnSize && optBtnSizeVal) {
@@ -1635,12 +1635,6 @@ optFps.addEventListener("change", () => {
 optFs.addEventListener("change", () => {
   settings.autoFullscreen = optFs.checked;
   saveSettings();
-});
-
-optTouch.addEventListener("change", () => {
-  settings.touchControls = optTouch.checked;
-  saveSettings();
-  syncTouchMode();
 });
 
 optSens.addEventListener("input", () => {

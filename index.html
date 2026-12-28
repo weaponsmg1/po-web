@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#03070d">
   <meta name="description" content="Play Penumbra Web directly in your browser powered by the WebAssembly HPL1 engine, with offline caching, saves, and mobile touch controls.">
   <title>Penumbra Web</title>
-  <link rel="stylesheet" href="css/app.css?v=6">
+  <link rel="stylesheet" href="css/app.css?v=7">
 </head>
 <body>
   <div id="wasm-menu">
@@ -50,15 +50,11 @@
                   <span class="setting-label">Auto Fullscreen</span>
                   <input id="opt-fs" type="checkbox" class="setting-toggle">
                 </label>
-                <label class="setting-row">
-                  <span class="setting-label">Touch Controls (PC Test)</span>
-                  <input id="opt-touch" type="checkbox" class="setting-toggle">
-                </label>
-                <label class="setting-row setting-row-range">
+                <label id="opt-sens-row" class="setting-row setting-row-range" hidden>
                   <span class="setting-label">Touch Sensitivity <strong id="opt-sens-val">1.65x</strong></span>
                   <input id="opt-sens" type="range" min="0.6" max="3.2" step="0.05" value="1.65" class="setting-range">
                 </label>
-                <label class="setting-row setting-row-range">
+                <label id="opt-btn-size-row" class="setting-row setting-row-range" hidden>
                   <span class="setting-label">Touch Button Size <strong id="opt-btn-size-val">100%</strong></span>
                   <input id="opt-btn-size" type="range" min="0.7" max="1.45" step="0.05" value="1" class="setting-range">
                 </label>
@@ -171,6 +167,6 @@
       </div>
     </div>
   </div>
-  <script type="module" src="js/wasm-boot.js?v=gear9"></script>
+  <script type="module" src="js/wasm-boot.js?v=gear10"></script>
 </body>
 </html>
