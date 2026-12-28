@@ -1,0 +1,315 @@
+ /////////////
+//CALLBACKS//
+
+/////////////////
+//START PICKAXE//
+void EnterDropRock01(string asParent, string asChild)
+{
+	PlaySoundEntity("rumble1",false);
+	
+	CreateTimer("Rock1", 0.3f, "RockEvent1",false);
+	
+	SetGameEntityActive("droprockarea",false);
+}
+//Slight delay so rock falls after sound.
+void RockEvent1(string asTimer)
+{
+	SetGameEntityActive("rock4",true);
+	
+	AddBodyImpulse("rock4","local",1.5f,-5,0);
+	
+	DestroyTimer("Rock1");
+}
+void EnterNoticeAxe01(string asParent, string asChild)
+{
+	AddSubTitleTrans("01_06_workshop", "EventNoticeAxe", 7);
+	
+	SetGameEntityActive("noticeaxearea",false);
+}
+//STOP PICKAXE//
+////////////////
+
+
+///////////////////////
+//START COTTONSTRINGS//
+void CottonStringsInteract01(string asEntity)
+{
+	GiveItem("cottonstring","item_cottonstring.ent",-1);
+	
+	PlayGuiSound("pick_string", 1);
+	
+	AddSubTitleTrans("01_06_workshop", "EventPickString", 3.5f);
+	
+	SetGameEntityActive("cottonstrings",false);
+}
+void CottonStringsExamine01(string asEntity)
+{	
+	SetGlobalVar("SeenCottonString", 1);
+	
+	RemoveEntityCallback("PlayerExamine","cottonstrings");
+}
+
+//STOP COTTONSTRINGS//
+//////////////////////
+
+
+////////////////////////
+//START EXPLOSION ROOM//
+void ExplDoorInteract01(string asEntity)
+{
+	if (HasItem("pickaxe") == false)
+		SetGameEntityDescriptionOnceTrans("shovelarea","01_06_workshop","DescShovels02");	
+	
+	PlayGuiSound("interact_closed_door", 0.6f);
+	
+	CreateTimer("Delay1", 0.9f, "MessageDelay1",false);
+	
+	RemoveEntityCallback("PlayerInteract","expldoor");
+}
+void MessageDelay1(string asTimer)
+{
+	AddSubTitleTrans("01_06_workshop", "DescExplDoor01", 5.5f);
+	AddNotebookTask("ExplDoorTask", "01_06_workshop", "TaskExplDoor");
+}
+
+void ExplDoorBreak01(string asEntity)
+{
+	SetGameEntityDescriptionOnceTrans("shovelarea","","");
+	
+	RemoveNotebookTask("ExplDoorTask");
+}
+//---- KEG ----
+void KegBreak01(string asEntity)
+{
+	SetGameEntityActive("pile1",true);
+	SetGameEntityActive("pilearea",true);
+	
+	RemoveEntityCallback("OnBreak","keg");
+}
+//---- COMBINE STRING WITH KEG ----
+void StringKegCombo(string asEntity, string asItem)
+{
+	AddMessageTrans("01_06_workshop", "EventStringKeg");
+}
+//---- COMBINE STRING WITH POWDER ----
+void StringPowderCombo(string asEntity, string asItem)
+{
+	AddMessageTrans("01_06_workshop", "EventStringPowder");
+}
+//---- COMBINE TO GET FUSE ----
+void StringPileCombo(string asEntity, string asItem)
+{
+	RemoveItem("cottonstringsoaked");
+	
+	PlayGuiSound("item_string_powder_comb",1);
+
+	CreateTimer("GiveDelay1", 0.5f, "GiveDelay1",false);
+}
+void GiveDelay1(string asTimer)
+{
+	GiveItem("fuse","item_fuse.ent", -1);
+	
+	AddSubTitleTrans("01_06_workshop", "EventFuseCreated", 4.5f);
+	
+	DestroyTimer("GiveDelay1");
+}
+//STOP EXPLOSION ROOM//
+///////////////////////
+
+
+///////////////////////////////
+//START TURN OF BLOCKADE DESC//
+void EnterBlockadeOff(string asParent, string asChild)
+{
+	PlayGameMusic("penumbra_music_E1_PS3",0.4f,0.3f,false,7);
+	
+	SetGameEntityDescriptionOnceTrans("descblockade","","");
+	
+	SetGameEntityActive("blockadeoff",false);
+}
+//STOP TURN OF BLOCKADE DESC//
+//////////////////////////////
+
+////////////////////////
+//START ELECTRIC FENCE//
+void AttachBattery(string asArea, string asBody)
+{
+	if(StringContains(asBody, "oldbattery"))
+	{
+		AllowAttachment();
+		
+		for(int i=1;i<=8;i++)
+			SetLight3DFlickerActive("fspark"+i,true);
+		
+		FadeInSoundEntity("sbattery1", 0.5f);
+		FadeInSoundEntity("fence1", 0.5f);
+		
+		SetGameEntityActive("elecdeath",true);
+		SetGameEntityActive("forcearea1",true);
+		SetGameEntityActive("forcearea2",true);
+	}
+}
+void DettachBattery(string asArea, string asBody)
+{
+	for(int i=1;i<=8;i++)
+		SetLight3DFlickerActive("fspark"+i,false);
+			
+	FadeOutSoundEntity("sbattery1", 2);
+	FadeOutSoundEntity("fence1", 2);
+		
+	SetGameEntityActive("elecdeath",false);
+	SetGameEntityActive("forcearea1",false);
+	SetGameEntityActive("forcearea2",false);
+}
+void EnterElectric(string asParent, string asChild)
+{
+	PlayGuiSound("mine_work_fence_death", 0.72f);
+	
+	StartScreenShake(0.03f, 0,0.4f,0.2f);
+	
+	GivePlayerDamage(24,"BloodSplash");
+}
+void Save01(string asParent, string asChild)
+{
+	RemoveEntityCollideCallback("Enter","Player","save1");
+	
+	AutoSave();
+}
+//STOP ELECTRIC FENCE//
+///////////////////////
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	//---- MAP INIT ------------
+	SetMapGameNameTrans("SaveNames","level01_06_workshop");
+	
+	
+	SetAmbientColor(0.12, 0.118, 0.116);
+	SetSkyboxActive(false);
+	SetFogActive(false);
+	
+	
+	//---- AREA INIT ------------
+	AddEntityCollideCallback("Enter","Player","droprockarea","EnterDropRock01");
+	AddEntityCollideCallback("Enter","Player","noticeaxearea","EnterNoticeAxe01");
+	AddEntityCollideCallback("Enter","Player","blockadeoff","EnterBlockadeOff");
+	AddEntityCollideCallback("Enter","Player","elecdeath","EnterElectric");
+	AddEntityCollideCallback("Enter","Player","save1","Save01");
+	
+	SetupStickArea("batstick", 		//Name of the area
+			true, 			//If it is possible to detach the object
+			true, true,		//If the body should 1) moved 2)rotaed into place.
+			false,			//If the centre must be in the area
+			0.1f,			//Time for setting pose, 0 = instant.
+			"lm_attach_battery",
+			"lm_attach_fuse",			//Attach and Detach Sound
+			"particle_spark_burst_small",
+			"particle_spark_burst_small", 			//Attach and Detach particle system
+			"AttachBattery",
+			"DettachBattery");		//Attach and Detach callback function
+			
+	SetupForceArea("forcearea1",
+			35, 35,		//MaxForce, Constant
+			1.3f, 0,		//DestSpeed, MaxMass
+			true, false, 	//MulWithMass, ForceAtPoint (still not stable)
+			false , true); 	//Affect bodies, Affect Characters	
+	SetupForceArea("forcearea2",
+			35, 35,		//MaxForce, Constant
+			1.3f, 0,		//DestSpeed, MaxMass
+			true, false, 	//MulWithMass, ForceAtPoint (still not stable)
+			false , true); 	//Affect bodies, Affect Characters	
+			
+			
+	//---- AUDIO INIT ------------
+	StopSoundEntity("rumble1",false);
+		
+	
+	//---- ENTITY INIT ------------
+	SetDoorLocked("expldoor", true);
+	SetGameEntityActive("rock4",false);
+	SetGameEntityActive("pile1",false);
+	SetGameEntityActive("pilearea",false);
+	
+	//---- LIGHT FENCE INIT --------
+	for(int i=1;i<=8;i++)
+	{
+		SetLight3DFlickerActive("fspark"+i,true);	
+		SetLight3DFlicker("fspark"+i,
+			0,0,0,0, //Color
+			0.2, //Radius
+			1, 10, "mine_work_spark", "particle_spark_burst_small",
+			1, 10, "","",
+			false, 0,0);
+	}
+		
+	//---- LINK INIT ------------
+	SetupLink(	"link01", //Link name
+			"level01_03_shafts.dae", //New map
+			"link03", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+	
+	//---- INTERACT INIT ------------
+	AddUseCallback("cottonstringsoaked", "pilearea", "StringPileCombo");
+	AddUseCallback("cottonstring","keg","StringKegCombo");
+	AddUseCallback("cottonstringsoaked","keg","StringKegCombo");
+	AddUseCallback("cottonstring","pilearea","StringPowderCombo");
+	AddEntityCallback("PlayerInteract","expldoor","ExplDoorInteract01");
+	AddEntityCallback("OnBreak","keg","KegBreak01");
+	AddEntityCallback("OnBreak","expldoor","ExplDoorBreak01");
+	AddEntityCallback("PlayerExamine","cottonstrings","CottonStringsExamine01");
+	
+	
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("holearea","01_06_workshop","DescHole");
+	SetGameEntityDescriptionOnceTrans("shelfarea","",""); //they are not empty any longer
+	SetGameEntityDescriptionOnceTrans("webarea","01_06_workshop","DescWeb");
+	SetGameEntityDescriptionOnceTrans("keg","01_06_workshop","DescKeg");
+	SetGameEntityDescriptionOnceTrans("pilearea","01_06_workshop","DescPileArea");
+	SetGameEntityDescriptionOnceTrans("expldoor","01_06_workshop","DescExplDoorFirst");
+	SetGameEntityDescriptionOnceTrans("shovelarea","01_06_workshop","DescShovels01");
+	SetGameEntityDescriptionOnceTrans("cottonstrings","01_06_workshop","DescCottonstrings01");
+	SetGameEntityDescriptionOnceTrans("descstuff","01_06_workshop","DescStuff01");
+	SetGameEntityDescriptionOnceTrans("descwheel","01_06_workshop","DescWheel01");
+	SetGameEntityDescriptionOnceTrans("descmachine","01_06_workshop","DescMachine01");
+	SetGameEntityDescriptionOnceTrans("desclighthole","01_06_workshop","DescLight01");
+	SetGameEntityDescriptionOnceTrans("descgrailing","01_06_workshop","DescGrailing01");
+	SetGameEntityDescriptionOnceTrans("descblockade","01_06_workshop","DescBlockade01");
+	SetGameEntityDescriptionOnceTrans("cherrybomb01","01_06_workshop","DescCherryBomb");
+	SetGameEntityDescriptionOnceTrans("cherrybomb02","01_06_workshop","DescCherryBomb");
+	SetGameEntityDescriptionOnceTrans("cherrybomb03","01_06_workshop","DescCherryBomb");
+	SetGameEntityDescriptionOnceTrans("cherrybomb04","01_06_workshop","DescCherryBomb");
+	SetGameEntityDescriptionOnceTrans("descsaw","01_06_workshop","DescSaw");
+	SetGameEntityDescriptionOnceTrans("descwoodbench","01_06_workshop","DescWoodBench");
+	SetGameEntityDescriptionOnceTrans("oldbattery","01_06_workshop","DescBattery");
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//---- CHANGE COTTON STRING BOX IF PLAYER HAS EXPLOSIVES BOOK
+	if (GetGlobalVar("HasExplosivesBook") == 1)
+	{
+		AddEntityCallback("PlayerInteract","cottonstrings","CottonStringsInteract01");
+		
+		SetGameEntityDescriptionOnceTrans("cottonstrings","01_06_workshop","DescCottonstrings02");
+		
+		SetAreaCustomIcon("cottonstrings", "PickUp");
+	}
+	
+	PlayGameMusic("penumbra_music_E1_A1",0.7f,0.3f,true,0);
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}

@@ -1,0 +1,76 @@
+<ENTITY>
+	<MAIN 
+		Name="door_shaft_rubble_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "pieceShape1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="10"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "true"
+	/>
+	<PHYSICS
+		SubName = "pieceShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="10"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "true"
+	/>
+	<PHYSICS
+		SubName = "pieceShape3"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="10"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "true"
+	/>
+	<PHYSICS
+		SubName = "rubbleShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "true"
+	/>
+
+
+	
+	<GRAPHICS
+		ModelFile = "door_shaft_rubble_broken.dae"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"	
+	/>
+	
+</ENTITY>

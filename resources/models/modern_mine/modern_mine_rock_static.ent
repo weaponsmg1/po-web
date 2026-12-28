@@ -1,0 +1,32 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_rock" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "0.3"
+		AutoDisableAngularThreshold = "0.3"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "modern_mine_rock"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "static"
+	/>
+	
+</ENTITY>

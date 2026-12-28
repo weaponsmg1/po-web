@@ -1,0 +1,25 @@
+local-game.json
+.DS_Store
+Thumbs.db
+tmp-parse.mjs
+
+ENGINE_PORT.md
+PAGES.md
+PROGRESS.md
+
+emsdk/
+vendor/
+
+redist/
+**/redist/
+**/Penumbra Overture/
+**/Penumbra Black Plague/
+**/Penumbra Requiem/
+
+steam_appid.txt
+steam_api.dll
+steam_api64.dll
+*.exe
+*.dll
+*.pak
+*.vdf

@@ -1,0 +1,9 @@
+<Material>
+  <Main Type="BumpColorSpecular" PhysicsMaterial="Metal" UseAlpha="False" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="furniture_locker03.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="" AnimFrameTime="" />
+    <NMap File="furniture_locker02_bump.tga" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="" AnimFrameTime="" />
+    <Illumination File="" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Specular File="furniture_small_locker_spec.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

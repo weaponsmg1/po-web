@@ -1,0 +1,509 @@
+
+
+//////////////////////////////////////
+// BEGIN WORM ENTRANCE
+
+void StartWorm(string asParent, string asChild)
+{
+	AutoSave();
+		
+	StartScreenShake(0.022f, 1,4,2);
+	
+	FadeInSoundEntity("wormrumble", 0.2f);
+		
+	CreateTimer("wormtimer01",1.8f,"StartWorm02",false);
+	
+	RemoveEntityCollideCallback("Enter","Player","wormevent");
+	
+	CreateTimer("wormdust01",0.3f,"DustEffect01",false);
+	CreateTimer("wormdust01",0.9f,"DustEffect02",false);
+	CreateTimer("wormdust01",1.4f,"DustEffect03",false);
+	CreateTimer("wormdust01",2.0f,"DustEffect04",false);
+	
+	SetGameEntityActive("link01",false);
+}
+
+void DustEffect01(string asTimer){
+	CreateParticleSystem("particle1", "particle_dust_falling", "wormdust2",1,1,1);
+	CreateParticleSystem("particle1_2", "particle_dust_falling", "wormdust5",1,1,1);
+}
+
+void DustEffect02(string asTimer){
+	CreateParticleSystem("particle2", "particle_dust_falling", "wormdust1",1,1,1);
+	CreateParticleSystem("particle4", "particle_dust_falling", "wormdust6",1,1,1);
+}
+void DustEffect03(string asTimer){
+	CreateParticleSystem("particle3", "particle_dust_falling", "wormdust3",1,1,1);
+}
+void DustEffect04(string asTimer){
+	CreateParticleSystem("particle4", "particle_dust_falling", "wormdust4",1,1,1);
+	CreateParticleSystem("particle2", "particle_dust_falling", "wormdust1",1,1,1);
+}	
+
+void StartWorm02(string asTimer)
+{
+	SetPlayerActive(false);
+	SetWideScreenActive(true);
+	
+	StartPlayerLookAt("wormlookat01",1, 0.6);	
+	
+	CreateTimer("wormtimer01",2.6f,"StartWorm03",false);
+}
+
+void StartWorm03(string asTimer)
+{
+	StartPlayerLookAt("wormlookat02",2, 0.6);
+	CreateTimer("wormtimer02",1.0f,"StartWorm04",false);
+}
+
+void StartWorm04(string asTimer)
+{
+	StartPlayerLookAt("wormlookat03",3, 0.6);
+	CreateTimer("wormtimer03",0.7f,"StartWorm05",false);
+	
+	FadeOutSoundEntity("wormrumble", 0.1f);
+}
+
+void StartWorm05(string asTimer)
+{
+	SetEntityHealth("hole01",0);
+	
+	StartScreenShake(0.045, 1,0.1,0.4);
+		
+	SetPlayerActive(true);
+	SetWideScreenActive(false);
+	StopPlayerLookAt();
+		
+	CreateTimer("wormtimer03",1.3f,"StartWorm06",false);
+}
+
+void StartWorm06(string asTimer)
+{
+	SetGameEntityActive("worm",true);
+	ShowEnemyPlayer("worm");
+	
+	AddSubTitleTrans("01_17_worm_nest", "CloseDoor",3);
+}
+
+// END WORM ENTRANCE
+//////////////////////////////////////
+
+//////////////////////////////////////
+// BEGIN DOOR INTERACT
+
+float[][] gvDoorBreakTimes = {{5.3f,6.3f,6.3f}, {5.3f,5.3f,4.3f} };
+
+void DoorLargeImpactEffect(int alNum)
+{
+	CreateSoundEntityAt("Entity","dooreffect0"+alNum,"ImpactSound1","break_impact_metal_worm");
+	CreateSoundEntityAt("Entity","dooreffect0"+alNum,"ImpactSound2","break_impact_rock_worm");
+	CreateParticleSystem("dooreffect", "particle_expl_dust_small", "dooreffect0"+alNum,1,1,1);
+	
+	StartScreenShake(0.025, 1,0.1,0.4);
+}
+
+void DoorLargeBreakEffect(int alNum)
+{
+	CreateSoundEntityAt("Entity","dooreffect0"+alNum,"ImpactSound1","break_impact_metal_worm");
+	CreateSoundEntityAt("Entity","dooreffect0"+alNum,"ImpactSound2","break_impact_rock_worm");
+	CreateSoundEntityAt("Entity","dooreffect0"+alNum,"ImpactSound2","break_metal_sheet_worm");
+	
+	CreateParticleSystem("dooreffect", "particle_expl_dust_small", "dooreffect0"+alNum,1,1,1);
+	
+	StartScreenShake(0.025, 1,0.1,0.4);
+}
+
+void WormEnterDoor01(string asParent, string asChild)
+{
+	if(GetLocalVar("WormAtDoor01")==1) return;
+	
+	SetLocalVar("WormAtDoor01",1);
+	
+	//If door is closed, break it!
+	if(GetLocalVar("DoorClosed01")==1)
+	{
+		SetLocalVar("DoorNum",1);
+		CreateTimer("breakdoor01_01",gvDoorBreakTimes[0][0],"Door01Break01",false);
+		SetGameEntityActive("worm",false);
+	}
+}
+
+void WormEnterDoor02(string asParent, string asChild)
+{
+	if(GetLocalVar("WormAtDoor02")==1) return;
+	
+	SetLocalVar("WormAtDoor02",1);
+	
+	//If door is closed, break it!
+	if(GetLocalVar("DoorClosed02")==1)
+	{
+		SetLocalVar("DoorNum",2);
+		CreateTimer("breakdoor01_01",gvDoorBreakTimes[1][0],"Door01Break01",false);
+		SetGameEntityActive("worm",false);
+	}
+}
+
+void CloseDoor(string asEntity)
+{
+	int lNum = GetGameEntityVar(asEntity,"num");	
+		
+	if(GetLocalVar("WormAtDoor0"+lNum)==1) return;
+	
+	CreateSoundEntityAt("Entity","dooreffect0"+lNum,"DoorSound1","worm_nest_door");
+	
+	ChangeEntityAnimation("wndoor0"+lNum,"Closing",false);
+	RemoveEntityCallback("PlayerInteract",asEntity);
+	
+	SetLocalVar("DoorClosed0"+lNum,1);
+}
+
+void Door01Break01(string asTimer)
+{
+	int lNum = GetLocalVar("DoorNum");
+			
+	SetGameEntityActive("wndoor0"+lNum,false);
+	SetGameEntityActive("wndoor0"+lNum+"buckled",true);
+	
+	DoorLargeImpactEffect(lNum);
+	
+	CreateTimer("breakdoor01_02",gvDoorBreakTimes[lNum-1][1],"Door01Break02",false);
+}
+
+void Door01Break02(string asTimer)
+{
+	int lNum = GetLocalVar("DoorNum");
+	
+	SetGameEntityActive("wndoor0"+lNum+"buckled",false);	
+	SetGameEntityActive("wndoor0"+lNum+"verybuckled",true);
+	
+	DoorLargeImpactEffect(lNum);
+	
+	CreateTimer("breakdoor01_03",gvDoorBreakTimes[lNum-1][2],"Door01Break03",false);
+}
+
+void Door01Break03(string asTimer)
+{
+	int lNum = GetLocalVar("DoorNum");
+	
+	SetGameEntityActive("worm",true);
+	ShowEnemyPlayer("worm");
+	
+	SetBodyProperty("wndoor0"+lNum+"verybuckled_doorShape1","Mass",20);
+	SetBodyProperty("wndoor0"+lNum+"verybuckled_doorShape2","Mass",20);
+	
+	DoorLargeBreakEffect(lNum);
+	
+	AddBodyForce("wndoor0"+lNum+"verybuckled_doorShape1","Local",0,440,-1000);
+	AddBodyForce("wndoor0"+lNum+"verybuckled_doorShape2","Local",0,440,-1000);
+}
+
+// END DOOR INTERACT
+//////////////////////////////////////
+
+
+//////////////////////////////////////
+// BEGIN DESTROY PILLAR
+
+void WormEnterDoor03(string asParent, string asChild)
+{
+	if(GetLocalVar("WormAtDoor03")==1) return;
+	
+	SetLocalVar("WormAtDoor03",1);
+	
+	SetEntityHealth("junk01",1000000);
+}
+
+void DestroyPillar(string asEntity)
+{
+	SetGameEntityActive("rocks",true);
+	
+	StartScreenShake(0.035, 1,0.1,0.4);
+	
+	FadeOutSoundEntity("amb2", 4);
+	
+	PlayGameMusic("penumbra_music_E1_PS1",0.7f,0.2f,false,10);
+	
+	CreateTimer("radiotimer1",4,"RadioTimer01",false);
+	
+	CreateTimer("wormdeathdelay",0.4f,"WormDeathDelay",false);
+	
+	SetGlobalVar("VisitedWorm",1);	
+	
+	RemoveEntityCallback("PlayerInteract","valve01");
+	
+	//Destroy any timer that might be active.
+	//So the worm is not restarted.
+	DestroyTimer("breakdoor01_01");
+	DestroyTimer("breakdoor01_02");
+	DestroyTimer("breakdoor01_03");
+	
+	//Set var, makign wheel turn door faster
+	SetLocalVar("PillarDestroyed",1);
+}
+
+void WormDeathDelay(string asTimer)
+{
+	//SetGameEntityActive("descrubble", true);
+	
+	if(GetLocalVar("WormAtDoor03")==0)
+	{
+		SetGameEntityActive("worm",true);
+		SetEntityHealth("worm",0);
+		SetGameEntityActive("worm",false);
+	}
+	
+	DestroyTimer("wormdeathdelay");
+}
+// END DESTROY PILLAR
+//////////////////////////////////////
+
+
+//////////////////////////////////////
+//START SAVE GAME
+void SaveGame(string asParent, string asChild)
+{
+	AutoSave();
+	SetGameEntityActive(asChild,false);
+}
+//END SAVE GAME
+//////////////////////////////////////
+
+
+///////////////////////
+//START RADIO MESSAGE//
+void RadioTimer01(string asTimer)
+{
+	PlayGuiSound("item_radio_noise", 0.9f);
+	
+	AddSubTitleTrans("Radio", "Start", 1.15f);
+		
+	CreateTimer("radiotimer2", 1.15f, "RadioTimer02",false);
+	
+	DestroyTimer("radiotimer1");
+}
+void RadioTimer02(string asTimer)
+{
+	AddRadioMessage("Radio","Red 14.01","voice_red_14_part1.ogg");
+	
+	DestroyTimer("radiotimer2");
+}
+//END RADIO MESSAGE//
+/////////////////////
+
+//////////////////////
+//CHEMICALS AND NOTE//
+void PickChemNote(string asEntity)
+{
+	/*Gives TODO only if player has not already collected all chemicals
+	 */
+	if(GetLocalVar("chemcount") < 6) 
+	{
+		AddNotebookTask("01_17_collect_chems", "PersonalNotes", "01_17_collect_chems");
+		
+		SetLocalVar("gotnote", 1);
+	}
+	/*No TODO but message that he already found all 6
+	 */
+	if(GetLocalVar("chemcount") == 6) 
+	{
+		AddSubTitleTrans("01_17_worm_nest", "GotAllChemsOnNotePickUp",8);
+	}	
+}
+void PickChemical(string asEntity)
+{
+	AddLocalVar("chemcount",1);
+	
+	if(GetLocalVar("chemcount") == 6 && GetLocalVar("gotnote") == 1)
+	{
+		RemoveNotebookTask("01_17_collect_chems");
+		
+		AddSubTitleTrans("01_17_worm_nest", "GotAllChems",4);
+		
+		RemovePickupCallback("PickChemNote");
+	}
+}
+//STOP CHEMICALS AND NOTE//
+///////////////////////////
+
+
+///////////////////////
+//START TURNING VALVE//
+void TurningValve(string asEntity)
+{
+	CreateTimer("valvetimer1", 1, "ValveTimer01",false);
+	
+	RemoveEntityCallback("PlayerInteract","valve01");
+}
+void ValveTimer01(string asTimer)
+{
+	AddSubTitleTrans("01_17_worm_nest", "EventNoTimeForValve",4);
+}
+//STOP TURNING VALVE//
+//////////////////////
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	SetMapGameNameTrans("SaveNames", "level01_17_worm_nest");
+	
+	
+	//////////////////////////////////////
+	// WORLD SETUP
+	SetSkyboxActive(false);
+	SetSkyboxColor(	0, 	//Red 
+			0, 	//Green
+			0, 	//Blue
+			1); 	//Alpha, always set this to 1.
+	SetSkybox("");	
+	
+	SetAmbientColor(0.15,0.15,0.15);
+	SetFogActive(false);
+	SetFogProperties(14, //The distance at which fog start
+			25,  //The distance at which fog has reach max intensity
+			0.0,0.0,0.0 //Color of fog (r,g,b)
+			);
+			
+	//////////////////////////////////////
+	// SOUND INIT
+	StopSoundEntity("wormrumble",false);
+				
+	//////////////////////////////////////
+	// ENTITY INIT
+	SetGameEntityActive("worm",false);
+	
+	SetGameEntityActive("wndoor01buckled",false);
+	SetGameEntityActive("wndoor01verybuckled",false);
+	
+	SetGameEntityActive("wndoor02buckled",false);
+	SetGameEntityActive("wndoor02verybuckled",false);
+	
+	SetGameEntityActive("descrubble", false);
+	
+	AddEntityCallback("PlayerInteract","button01","CloseDoor");
+	CreateGameEntityVar("button01","num",1);
+	
+	AddEntityCallback("PlayerInteract","button02","CloseDoor");
+	CreateGameEntityVar("button02","num",2);
+	
+	AddEntityCallback("OnBreak","junk01","DestroyPillar");
+	
+	AddEntityCallback("PlayerInteract","valve01","TurningValve");
+	
+	AddPickupCallback("chemists", "PickChemNote");	
+	
+	string[] chems={"A","B","C","D","E","F"};
+	for(int i=0; i<=5;i++)
+		AddPickupCallback("chemical"+chems[i], "PickChemical");
+	
+	//////////////////////////////////////
+	// AREA INIT
+	AddEntityCollideCallback("Enter","Player","wormevent","StartWorm");
+	AddEntityCollideCallback("Enter","Player","savearea","SaveGame");
+	
+	AddEntityCollideCallback("Enter","worm","doorarea01","WormEnterDoor01");
+	AddEntityCollideCallback("Enter","worm","doorarea02","WormEnterDoor02");
+	AddEntityCollideCallback("Enter","worm","doorarea03","WormEnterDoor03");
+	
+	SetupDamageArea("acidpit01",26,4,1,false,false);
+	SetupDamageArea("acidpit02",26,4,1,false,false);
+	SetupDamageArea("rocks",100,1,1,false,false);
+	
+	SetGameEntityActive("rocks",false);
+	
+	SetupLiquidArea("aliquid01", 30, 1, 1, 
+			"NormalWater",
+			0.5,0.65,1,
+			true);
+			
+	SetupLiquidArea("aliquid02", 30, 1, 1, 
+			"NormalWater",
+			0.5,0.65,1,
+			true);
+			
+			
+	//////////////////////////////////////
+	// LINK INIT
+	SetupLink(	"link01", //Link name
+			"level01_13_C_iron_base_tunnels.dae", //New map
+			"link04", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+	SetupLink(	"link02", //Link name
+			"level01_13_C_iron_base_tunnels.dae", //New map
+			"link05", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+	
+	//////////////////////////////////////
+	//TEXT INIT
+	SetGameEntityDescriptionOnceTrans("junk01","01_17_worm_nest", "DescRubblePole");
+	SetGameEntityDescriptionOnceTrans("descrubble","01_17_worm_nest", "DescRubble");
+	
+	
+	//////////////////////////////////////
+	// VARIABLE INIT
+	CreateLocalVar("DoorClosed01",0);
+	CreateLocalVar("DoorClosed02",0);
+	
+	CreateLocalVar("WormAtDoor01",0);
+	CreateLocalVar("WormAtDoor02",0);
+	CreateLocalVar("WormAtDoor03",0);
+	
+	CreateLocalVar("PillarDestroyed",0);
+	
+	CreateLocalVar("DoorNum",0);
+	
+	CreateLocalVar("chemcount",0);
+	
+	CreateLocalVar("gotnote", 0);
+	
+	CreateGlobalVar("VisitedWorm",0);
+	
+}	
+
+
+float gfLastAngle = 0;
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	StopGameMusic(0.4f, 0);
+
+	gfLastAngle = GetJointProperty("valve01_joint1","Angle");
+}
+
+
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+	
+	float fAngle = GetJointProperty("valve01_joint1","Angle");
+	float fSpeed = fAngle - gfLastAngle;
+	gfLastAngle = fAngle;
+	
+	if(fSpeed > 0.3f)
+	{
+		if(GetLocalVar("PillarDestroyed")==1)
+			ChangeJointController("verticaldoor01_joint1","slowup");
+		else
+			ChangeJointController("verticaldoor01_joint1","veryslowup");
+	}
+	else if(fSpeed < -0.3f)
+	{
+		if(GetLocalVar("PillarDestroyed")==1)
+			ChangeJointController("verticaldoor01_joint1","slowup");
+		else
+			ChangeJointController("verticaldoor01_joint1","veryslowup");
+	}
+	else
+	{
+		ChangeJointController("verticaldoor01_joint1","still");
+	}
+	
+}

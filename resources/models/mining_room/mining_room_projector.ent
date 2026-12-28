@@ -1,0 +1,57 @@
+<ENTITY>
+	<MAIN 
+		Name="mining_room_projector" 
+		Type="Lamp" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Electronics"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "mining_room_projector"	
+		CastShadows = "false"	
+	/>
+
+	
+
+	<GAME
+		InteractDist = "2.1f"
+
+		TurnOnTime = "2"
+		TurnOffTime = "1"
+
+		InteractOff = "true"
+		InteractOn = "true"
+
+		TurnOnSound = "interact_projector_on"
+		TurnOffSound = "interact_projector_off"
+		
+		OffMaterial = "mining_room_projector_off"
+		OffSubMesh = ""		
+		
+		Flickering = "false"
+
+		FlickerOnMinLength = "0.1"
+		FlickerOnMaxLength = "0.1"
+		FlickerOffMinLength = "0.0"
+		FlickerOffMaxLength = "0.1"
+		FlickerOffColor = "0.85 0.80 0.65 0.4"
+		FlickerOffRadius = "4.1"
+		FlickerFade = "false"
+		FlickerOnFadeLength = "4"
+		FlickerOffFadeLength = "1"
+	/>
+	
+</ENTITY>

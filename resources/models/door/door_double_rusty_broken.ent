@@ -1,0 +1,47 @@
+<ENTITY>
+	<MAIN 
+		Name="door_double_rusty_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "door0Shape1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		MaxAngularSpeed = "20"
+		MaxLinearSpeed = "20"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+	<PHYSICS
+		SubName = "door0Shape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		MaxAngularSpeed = "20"
+		MaxLinearSpeed = "20"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "door_double_rusty_broken"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

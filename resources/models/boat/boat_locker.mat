@@ -1,0 +1,8 @@
+<Material>
+  <Main Type="BumpSpecular" PhysicsMaterial="Metal" UseAlpha="False" DepthTest="True" Value="" />
+  <TextureUnits>
+    <Diffuse File="boat_locker.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="" AnimFrameTime="" />
+    <NMap File="furniture_locker02_bump.tga" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="" AnimFrameTime="" />
+    <Illumination File="" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

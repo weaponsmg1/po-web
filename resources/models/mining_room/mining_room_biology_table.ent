@@ -1,0 +1,63 @@
+<ENTITY>
+	<MAIN 
+		Name="mining_room_biology_table" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "tableShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+	<PHYSICS
+		SubName = "drawerShape"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "1"
+		MaxAngularSpeed = "3"
+		MaxLinearSpeed = "3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+		
+	<JOINT
+		Name = "joint"
+	
+		MaxLimit_Sound = "wood_drawer_max"
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = "wood_drawer_min"
+		MinLimit_MinSpeed = "0.3"
+		MinLimit_MaxSpeed = "3"
+		
+		MoveSound = "wood_drawer_move"
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+	/>
+
+	
+		
+	
+	<GRAPHICS
+		ModelFile = "mining_room_biology_table"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Move"
+	/>
+	
+</ENTITY>

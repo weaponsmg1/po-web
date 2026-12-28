@@ -1,0 +1,7 @@
+<Material>
+  <Main Type="Diffuse" PhysicsMaterial="Generic_Hard" UseAlpha="True" DepthTest="True" Value="1" />
+  <TextureUnits>
+    <Diffuse File="door_shaft_red_light.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Illumination File="door_shaft_red_light.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

@@ -1,0 +1,124 @@
+<ENTITY>
+	<MAIN 
+		Name="furniture_desk01" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "bordShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Furniture"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+	<PHYSICS
+		SubName = "drawerShape1"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Furniture"
+		Mass="3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "1"
+		MaxAngularSpeed = "3"
+		MaxLinearSpeed = "3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "drawerShape2"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Furniture"
+		Mass="3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "1"
+		MaxAngularSpeed = "3"
+		MaxLinearSpeed = "3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "drawerShape3"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Furniture"
+		Mass="3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "1"
+		MaxAngularSpeed = "3"
+		MaxLinearSpeed = "3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<JOINT
+		Name = "joint"
+	
+		MaxLimit_Sound = "wood_drawer_max"
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = "wood_drawer_min"
+		MinLimit_MinSpeed = "0.3"
+		MinLimit_MaxSpeed = "3"
+		
+		MoveSound = "wood_drawer_move"
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+	/>
+
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = "wood_drawer_max"
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = "wood_drawer_min"
+		MinLimit_MinSpeed = "0.3"
+		MinLimit_MaxSpeed = "3"
+		
+		MoveSound = "wood_drawer_move"
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+	/>
+	
+	<JOINT
+		Name = "joint2"
+	
+		MaxLimit_Sound = "wood_drawer_max"
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = "wood_drawer_min"
+		MinLimit_MinSpeed = "0.3"
+		MinLimit_MaxSpeed = "3"
+		
+		MoveSound = "wood_drawer_move"
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+	/>
+
+	
+	<GRAPHICS
+		ModelFile = "furniture_desk01"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Move"
+	/>
+	
+</ENTITY>

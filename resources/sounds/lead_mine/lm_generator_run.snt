@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="lm_generator_run" StartSound="" StopSound="" />
+  <PROPERTIES Volume="0.7" MinDistance="5" MaxDistance="40" Random="1" Interval="0" FadeEnd="False" FadeStart="False" Stream="False" Loop="True" Use3D="True" Blockable="True" BlockVolumeMul="0.98" Priority="0" />
+</SOUNDENTITY>

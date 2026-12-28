@@ -1,0 +1,37 @@
+<ENTITY>
+	<MAIN 
+		Name="new_storage_buggy" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxLinearSpeed = "6"
+		MaxAngularSpeed = "8"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "new_storage_buggy"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		PickAtPoint = "True"
+		RotateWithPlayer = "true"
+		MaxInteractDist = "2.1"
+	/>
+	
+</ENTITY>

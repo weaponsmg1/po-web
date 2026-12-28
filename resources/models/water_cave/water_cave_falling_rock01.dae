@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.0">
+  <asset>
+    <contributor>
+      <author>Laptop</author>
+      <authoring_tool>Maya 7.0 | ColladaMaya v0.88</authoring_tool>
+      <comments>Collada Maya Export Options: bakeTransforms=0;exportPolygonMeshes=1;bakeLighting=0;isSampling=0;
+curveConstrainSampling=0;exportCameraAsLookat=0;relativePaths=0;
+exportLights=1;exportCameras=1;exportJointsAndSkin=1;
+exportAnimations=1;exportTriangles=1;exportInvisibleNodes=1;
+exportNormals=1;exportTexCoords=1;exportVertexColors=1;exportTangents=0;
+exportTexTangents=0;exportConstraints=1;exportPhysics=0;exportXRefs=1;
+dereferenceXRefs=0;cameraXFov=0;cameraYFov=1</comments>
+      <source_data>file://C|/penumbra2/work_models/water_cave/stone_avalanche/stone_avalanche.mb</source_data>
+    </contributor>
+    <created>2006-11-06T16:23:57Z</created>
+    <modified>2006-11-06T16:23:57Z</modified>
+    <unit name="meter" meter="1.000000"/>
+    <up_axis>Y_UP</up_axis>
+  </asset>
+  <library_images>
+    <image id="file1-image" name="file1">
+      <init_from>file://C|/penumbra2/redist/textures/water_cave/water_cave_tunnelwall.jpg</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="lambert2" name="lambert2">
+      <instance_effect url="#lambert2-fx"/>
+    </material>
+  </library_materials>
+  <library_effects>
+    <effect id="lambert2-fx" name="lambert2">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <texture texture="file1-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="rockShape-lib" name="rockShape">
+      <mesh>
+        <source id="rockShape-lib-Position">
+          <float_array count="132" id="rockShape-lib-Position-array">
+0.163664 0.424716 -0.202513
+-0.044787 0.517795 -0.206831
+-0.218481 0.465334 -0.107370
+-0.200997 0.469398 0.095129
+-0.049031 0.454083 0.241716
+0.160900 0.428102 0.198878
+0.288563 0.337755 0.000063
+0.295285 0.599426 -0.367289
+-0.090994 0.637557 -0.412600
+-0.384179 0.643993 -0.188158
+-0.362287 0.652288 0.175920
+-0.099318 0.608812 0.451213
+0.294667 0.598766 0.368819
+0.575362 0.479922 0.000011
+0.369249 0.850178 -0.454754
+-0.094819 0.885036 -0.448233
+-0.476996 0.867098 -0.228070
+-0.498900 0.853812 0.242957
+-0.129253 0.848680 0.572153
+0.367611 0.848438 0.460843
+0.607998 0.843641 0.000078
+0.366464 1.126578 -0.455964
+-0.117703 1.121287 -0.522193
+-0.519337 1.125499 -0.254594
+-0.394409 1.105809 0.188750
+-0.116051 1.118303 0.541365
+0.368098 1.126803 0.459401
+0.589544 1.127185 0.000045
+0.265415 1.365940 -0.327577
+-0.098258 1.356697 -0.435268
+-0.399194 1.355682 -0.193662
+-0.387151 1.348803 0.186171
+-0.097165 1.359127 0.436898
+0.295053 1.377294 0.368453
+0.472301 1.378087 0.000674
+0.162878 1.540859 -0.200796
+-0.045832 1.487041 -0.221874
+-0.198125 1.484795 -0.092386
+-0.219488 1.503675 0.106265
+-0.048403 1.480387 0.216822
+0.163384 1.541698 0.201643
+0.262606 1.548034 0.000012
+-0.000316 0.328749 -0.000806
+0.008659 1.536422 0.000095
+</float_array>
+          <technique_common>
+            <accessor source="#rockShape-lib-Position-array" count="44" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="rockShape-lib-Normal">
+          <float_array count="132" id="rockShape-lib-Normal-array">
+-0.142361 -0.805704 -0.574955
+-0.142361 -0.805704 -0.574955
+-0.269247 -0.794813 -0.543855
+-0.676610 -0.721476 0.147210
+-0.597349 -0.739950 0.309269
+0.140359 -0.781570 0.607822
+0.559427 -0.773303 0.298402
+-0.142361 -0.805704 -0.574955
+-0.142361 -0.805704 -0.574955
+-0.269247 -0.794813 -0.543855
+-0.676610 -0.721476 0.147210
+-0.597349 -0.739950 0.309269
+0.140359 -0.781570 0.607822
+0.559427 -0.773303 0.298402
+0.048071 -0.314651 -0.947989
+0.048071 -0.314651 -0.947989
+-0.556184 -0.309185 -0.771404
+-0.851119 -0.524565 -0.020696
+-0.606196 -0.533295 0.590020
+0.198611 -0.405823 0.892111
+0.826523 -0.398032 0.398033
+0.121780 -0.162672 -0.979136
+0.121780 -0.162672 -0.979136
+-0.564765 -0.269381 -0.780047
+-0.998459 0.035669 0.042516
+-0.691810 0.139618 0.708453
+0.222521 0 0.974928
+0.900969 0 0.433884
+0.162432 0.434432 -0.885937
+0.162432 0.434432 -0.885937
+-0.541682 0.488210 -0.684275
+-0.952280 0.299779 0.057415
+-0.653831 0.277950 0.703740
+0.179663 0.432054 0.883771
+0.826523 0.398032 0.398033
+-0.024891 0.802577 -0.596028
+-0.024891 0.802577 -0.596028
+-0.324682 0.860650 -0.392253
+-0.558440 0.814986 -0.154732
+-0.215108 0.837561 0.502215
+-0.035993 0.824741 0.564364
+0.588145 0.754704 0.290703
+-0.420577 -0.856127 -0.300269
+-0.266806 0.951450 -0.153484
+</float_array>
+          <technique_common>
+            <accessor source="#rockShape-lib-Normal-array" count="44" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>false</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="rockShape-lib-map1" name="map1">
+          <float_array count="124" id="rockShape-lib-map1-array">
+0 0.142857
+0.142857 0.142857
+0.285714 0.142857
+0.428571 0.142857
+0.571429 0.142857
+0.714286 0.142857
+0.857143 0.142857
+1.000000 0.142857
+0 0.285714
+0.142857 0.285714
+0.285714 0.285714
+0.428571 0.285714
+0.571429 0.285714
+0.714286 0.285714
+0.857143 0.285714
+1.000000 0.285714
+0 0.428571
+0.142857 0.428571
+0.285714 0.428571
+0.428571 0.428571
+0.571429 0.428571
+0.714286 0.428571
+0.857143 0.428571
+1.000000 0.428571
+0 0.571429
+0.142857 0.571429
+0.285714 0.571429
+0.428571 0.571429
+0.571429 0.571429
+0.714286 0.571429
+0.857143 0.571429
+1.000000 0.571429
+0 0.714286
+0.142857 0.714286
+0.285714 0.714286
+0.428571 0.714286
+0.571429 0.714286
+0.714286 0.714286
+0.857143 0.714286
+1.000000 0.714286
+0 0.857143
+0.142857 0.857143
+0.285714 0.857143
+0.428571 0.857143
+0.571429 0.857143
+0.714286 0.857143
+0.857143 0.857143
+1.000000 0.857143
+0.071429 0
+0.214286 0
+0.357143 0
+0.500000 0
+0.642857 0
+0.785714 0
+0.928571 0
+0.071429 1.000000
+0.214286 1.000000
+0.357143 1.000000
+0.500000 1.000000
+0.642857 1.000000
+0.785714 1.000000
+0.928571 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#rockShape-lib-map1-array" count="62" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="rockShape-lib-Vertex">
+          <input semantic="POSITION" source="#rockShape-lib-Position"/>
+          <input semantic="NORMAL" source="#rockShape-lib-Normal"/>
+        </vertices>
+        <triangles material="lambert2" count="84">
+          <input semantic="VERTEX" offset="0" source="#rockShape-lib-Vertex"/>
+          <input semantic="TEXCOORD" offset="1" set="0" source="#rockShape-lib-map1"/>
+          <p>8 9 7 8 1 1 0 0 1 1 7 8 8 9 1 1 9 10 1 1 2 2 9 10 9 10 2 2 10 11 2 2 3 3 10 11 11 12 10 11 4 4 3 3 4 4 10 11 11 12 4 4 12 13 4 4 5 5 12 13 13 14 12 13 6 6 5 5 6 6 12 13 13 14 6 6 7 15 6 6 0 7 7 15 14 16 7 8 15 17 7 8 8 9 15 17 15 17 8 9 16 18 8 9 9 10 16 18 16 18 9 10 17 19 9 10 10 11 17 19 17 19 10 11 18 20 10 11 11 12 18 20 19 21 18 20 12 13 11 12 12 13 18 20 20 22 19 21 13 14 12 13 13 14 19 21 20 22 13 14 14 23 13 14 7 15 14 23 22 25 21 24 15 17 14 16 15 17 21 24 22 25 15 17 23 26 15 17 16 18 23 26 16 18 17 19 23 26 17 19 24 27 23 26 17 19 18 20 24 27 18 20 25 28 24 27 18 20 19 21 25 28 19 21 26 29 25 28 20 22 27 30 19 21 19 21 27 30 26 29 14 23 21 31 20 22 20 22 21 31 27 30 21 24 22 25 28 32 22 25 29 33 28 32 23 26 30 34 22 25 22 25 30 34 29 33 23 26 24 27 30 34 24 27 31 35 30 34 24 27 25 28 31 35 25 28 32 36 31 35 26 29 33 37 25 28 25 28 33 37 32 36 27 30 34 38 26 29 26 29 34 38 33 37 21 31 28 39 27 30 27 30 28 39 34 38 29 33 36 41 28 32 28 32 36 41 35 40 29 33 30 34 36 41 30 34 37 42 36 41 31 35 38 43 30 34 30 34 38 43 37 42 32 36 39 44 31 35 31 35 39 44 38 43 32 36 33 37 39 44 33 37 40 45 39 44 34 38 41 46 33 37 33 37 41 46 40 45 34 38 28 39 41 46 28 39 35 47 41 46 1 1 0 0 42 48 2 2 1 1 42 49 3 3 2 2 42 50 4 4 3 3 42 51 5 5 4 4 42 52 6 6 5 5 42 53 0 7 6 6 42 54 35 40 36 41 43 55 36 41 37 42 43 56 37 42 38 43 43 57 38 43 39 44 43 58 39 44 40 45 43 59 40 45 41 46 43 60 41 46 35 47 43 61</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_collider_box_rShape2-lib" name="_collider_box_rShape2">
+      <mesh>
+        <source id="_collider_box_rShape2-lib-Position">
+          <float_array count="24" id="_collider_box_rShape2-lib-Position-array">
+-0.500000 -0.500000 0.500000
+0.500000 -0.500000 0.500000
+-0.500000 0.500000 0.500000
+0.500000 0.500000 0.500000
+-0.500000 0.500000 -0.500000
+0.500000 0.500000 -0.500000
+-0.500000 -0.500000 -0.500000
+0.500000 -0.500000 -0.500000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_rShape2-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_rShape2-lib-Normal">
+          <float_array count="72" id="_collider_box_rShape2-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_rShape2-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>false</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_collider_box_rShape2-lib-map1" name="map1">
+          <float_array count="28" id="_collider_box_rShape2-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_rShape2-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_collider_box_rShape2-lib-Vertex">
+          <input semantic="POSITION" source="#_collider_box_rShape2-lib-Position"/>
+        </vertices>
+        <triangles material="lambert2" count="12">
+          <input semantic="VERTEX" offset="0" source="#_collider_box_rShape2-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_collider_box_rShape2-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_collider_box_rShape2-lib-map1"/>
+          <p>0 0 0 1 1 1 2 3 2 1 1 1 3 2 3 2 3 2 2 4 2 3 5 3 4 7 4 3 5 3 5 6 5 4 7 4 4 8 4 5 9 5 6 11 6 5 9 5 7 10 7 6 11 6 6 12 6 7 13 7 0 15 8 7 13 7 1 14 9 0 15 8 1 16 1 7 17 10 3 19 3 7 17 10 5 18 11 3 19 3 6 20 12 0 21 0 4 23 13 0 21 0 2 22 2 4 23 13</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="DefaultScene" name="stone_avalanche">
+      <node id="rock" name="rock" sid="rock">
+        <translate sid="translate">0.034594 -0.852942 0.000464</translate>
+        <translate sid="rotatePivot">0 0.987808 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <translate sid="rotatePivotInverse">0 -0.987808 0</translate>
+        <translate sid="scalePivot">0 0.987808 0</translate>
+        <scale sid="scale">0.903343 0.703981 1.087990</scale>
+        <translate sid="scalePivotInverse">0 -0.987808 0</translate>
+        <instance_geometry url="#rockShape-lib">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="lambert2" target="#lambert2">
+                <bind semantic="UVSET0" target="#rockShape-lib-map1"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="_collider_box_r2" name="_collider_box_r2" sid="_collider_box_r2">
+        <translate sid="translate">0.116058 0.131909 0.036226</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <scale sid="scale">0.688064 0.644791 0.864190</scale>
+        <instance_geometry url="#_collider_box_rShape2-lib">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="lambert2" target="#lambert2">
+                <bind semantic="UVSET0" target="#_collider_box_rShape2-lib-map1"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <extra>
+        <technique profile="MAYA">
+          <start_time>0.041667</start_time>
+          <end_time>2.000000</end_time>
+        </technique>
+      </extra>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#DefaultScene"/>
+  </scene>
+</COLLADA>

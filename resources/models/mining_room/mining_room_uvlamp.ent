@@ -1,0 +1,58 @@
+<ENTITY>
+	<MAIN 
+		Name="mining_room_uvlamp" 
+		Type="Lamp" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "mining_room_uvlamp"	
+		CastShadows = "false"	
+	/>
+
+	<ATTACH_BILLBOARDS>
+		<Pair Light="pointLight1" Billboard="halo01" />
+	</ATTACH_BILLBOARDS>
+
+	<GAME
+		InteractDist = "2.1f"
+
+		TurnOnTime = "1"
+		TurnOffTime = "0.2"
+
+		InteractOff = "false"
+		InteractOn = "false"
+
+		TurnOnSound = ""
+
+		OffMaterial = "mining_room_uvlamp_off"
+		OffSubMesh = ""		
+		
+		Flickering = "true"
+
+		FlickerOnMinLength = "0.1"
+		FlickerOnMaxLength = "4.1"
+		FlickerOffMinLength = "0.0"
+		FlickerOffMaxLength = "0.1"
+		FlickerOffColor = "0 0 0.35 0.5"
+		FlickerOffRadius = "5"
+		FlickerFade = "true"
+		FlickerOnFadeLength = "0.15"
+		FlickerOffFadeLength = "0.15"
+	/>
+	
+</ENTITY>

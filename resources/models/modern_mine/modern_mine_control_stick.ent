@@ -1,0 +1,76 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_control_stick" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "stickShape"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		HasGravity = "false"
+		Material="Metal"
+		Mass="1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.8"
+		BlocksSound = "false"
+		
+		MaxLinearSpeed = 0
+		MaxAngularSpeed = 0
+	/>
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = ""
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+		
+		MinLimit = "40"
+		MaxLimit = "40"
+		
+		
+		>
+		<Controller
+			Name = "Run"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "-6" B="0" C="-2"
+			IntegralSize = "6"
+			 
+			Input = "JointAngle"
+			InputAxis = "X"
+			DestValue = "0"
+			
+			Output = "Torque"
+			OutputAxis = "Z"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			
+			LogInfo="false"
+		/>
+	</JOINT>
+	
+	<GRAPHICS
+		ModelFile = "modern_mine_control_stick"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Move"
+		PauseControllers = "true"
+	/>
+	
+</ENTITY>

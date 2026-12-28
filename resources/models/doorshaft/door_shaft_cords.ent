@@ -1,0 +1,51 @@
+<ENTITY>
+	<MAIN 
+		Name="door_shaft_cords" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Dyn_Electronics"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.15"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "door_shaft_cords"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+		
+		Health = "10"
+		Toughness = "5"
+		
+		Breakable = "true"
+		BreakSound = "lm_blow_fuse"
+		BreakEntity = "door_shaft_cords_broken.ent"
+		BreakPS = "particle_fuse_blow"
+		BreakImpulse = "130"
+		BreakPlayerImpulse = "9000"
+		BreakNormalSpeed = "1"
+		BreakCenterForce = "200"
+		
+		BreakExplosion = "false"
+		BreakExpl_Radius = "5"
+		BreakExpl_MinDamage = "0"
+		BreakExpl_MaxDamage = "9"
+		BreakExpl_MinForce = "500"
+		BreakExpl_MaxForce = "4800"
+		BreakExpl_MaxImpulse = "2000"
+		BreakExpl_MinMass = "0"
+	/>
+	
+</ENTITY>

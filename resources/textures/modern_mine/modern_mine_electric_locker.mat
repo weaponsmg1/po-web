@@ -1,0 +1,9 @@
+<Material>
+  <Main Type="BumpColorSpecular" PhysicsMaterial="Metal" UseAlpha="False" DepthTest="True" Value="" />
+  <TextureUnits>
+    <Diffuse File="modern_mine_electric_locker.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <NMap File="modern_mine_electric_locker_bump.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Illumination File="" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Specular File="modern_mine_electric_locker_spec.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

@@ -1,0 +1,31 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_canister_trashed" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="15"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.6"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "mine_canister_trashed"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+	/>
+	
+</ENTITY>

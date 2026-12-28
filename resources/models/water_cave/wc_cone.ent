@@ -1,0 +1,34 @@
+<ENTITY>
+	<MAIN 
+		Name="wc_cone" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Electronics"
+		Mass="5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxLinearSpeed = "12"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "wc_cone"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		MaxInteractDist = "2"
+	/>
+	
+</ENTITY>

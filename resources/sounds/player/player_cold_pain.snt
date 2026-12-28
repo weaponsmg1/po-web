@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="player_cold_pain" StartSound="" StopSound="" />
+  <PROPERTIES Volume="0.3" MinDistance="0" MaxDistance="2" Random="0.3" Interval="0" FadeEnd="False" FadeStart="False" Stream="False" Loop="False" Use3D="False" Blockable="False" BlockVolumeMul="0.7" Priority="0" />
+</SOUNDENTITY>

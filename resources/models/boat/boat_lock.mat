@@ -1,0 +1,8 @@
+<Material>
+  <Main Type="BumpSpecular" PhysicsMaterial="Metal" UseAlpha="True" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="boat_lock" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="" AnimFrameTime="" />
+    <NMap File="boat_lock_bump.tga" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Illumination File="" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

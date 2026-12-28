@@ -1,0 +1,31 @@
+<ENTITY>
+	<MAIN 
+		Name="door_shaft_cords_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Dyn_Electronics"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.15"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "door_shaft_cords_broken"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+		
+			/>
+	
+</ENTITY>

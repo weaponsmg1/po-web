@@ -1,0 +1,52 @@
+<ENTITY>
+	<MAIN 
+		Name="ice_cave_wood_small" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Special_Wood"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "ice_cave_wood_small"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+
+		Health = "26"
+		Toughness = "3"
+		
+		Breakable = "true"
+		BreakSound = "break_wooden_door"
+		BreakEntity = "ice_cave_wood_small_broken.ent"
+		BreakPS = "particle_expl_dust_small"
+		BreakImpulse = "130"
+		BreakPlayerImpulse = "9000"
+		BreakNormalSpeed = "1"
+		BreakCenterForce = "200"
+		
+		BreakExplosion = "false"
+		BreakExpl_Radius = "5"
+		BreakExpl_MinDamage = "0"
+		BreakExpl_MaxDamage = "0"
+		BreakExpl_MinForce = "5000"
+		BreakExpl_MaxForce = "10000"
+		BreakExpl_MaxImpulse = "2000"
+		BreakExpl_MinMass = "0"
+	/>
+	
+</ENTITY>

@@ -1,0 +1,8 @@
+<Material>
+  <Main Type="BumpSpecular" PhysicsMaterial="Generic_Hard" UseAlpha="False" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="hud_object_glowstick.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <NMap File="hud_object_glowstick_bump.tga" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Illumination File="hud_object_glowstick_lm.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

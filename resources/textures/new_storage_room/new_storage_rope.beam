@@ -1,0 +1,12 @@
+<BEAM>
+	<MAIN
+		Material = "new_storage_rope"
+		Size = "0.04 0.05"
+		
+		TileHeight = "true"
+		MultiplyAlphaWithColor = "false"
+		
+		StartColor = "1 1 1 1"
+		EndColor = "1 1 1 1"
+	/>
+</BEAM>

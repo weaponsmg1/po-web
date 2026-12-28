@@ -1,0 +1,511 @@
+//////////////////////////
+//START GENERATOR PUZZLE//
+/*Placing the battery
+ */
+void PlaceBattery01(string asItem, string asEntity)
+{
+	SetGameEntityActive("staticbat",true);
+	
+	CreateSoundEntity("batterysound","lm_attach_battery", "batteryeffect");
+	
+	CreateParticleSystem("batteryspark", "particle_spark_burst", "batteryeffect",1.1,0.9,1.2);
+	
+	AddMessageTrans("01_09_generator_room", "EventPlaceBattery");
+	
+	SetGameEntityDescriptionOnceTrans("batteryarea","","");
+	
+	SetLocalVar("battery", 1);
+	
+	RemoveItem("wcrate_broken_batterygen");
+	
+	RemoveNotebookTask("01_09_battery_missing");
+}
+/*Various actions depending on fuses
+ */
+void PlaceFuse01(string asItem, string asEntity)
+{
+	if(GetLocalVar("battery") == 0)	//Message that all fuses are inplace, player has not tried to start yet
+	{
+		AddMessageTrans("01_09_generator_room", "EventPlaceFuseNoBattery");
+	}
+	if(GetLocalVar("battery") == 1 && GetLocalVar("lever") == 0) //Can't add fuse
+	{
+		AddMessageTrans("01_09_generator_room", "EventPlaceFuseNoBattery");
+	}
+	if(GetLocalVar("lever") == 1) //Adds the spare fuse
+	{
+		AddMessageTrans("01_09_generator_room", "EventPlaceFuse");
+		
+		SetGameEntityActive("staticfuse",true);
+	
+		CreateSoundEntity("fusesound","lm_attach_fuse", "fuseeffect");
+		
+		SetLocalVar("fuse", 1);
+	
+		RemoveItem("fuse01");
+		
+		RemoveNotebookTask("01_09_broken_fuse");
+		
+		SetGameEntityDescriptionOnceTrans("fusearea","","");
+	}
+}
+/*The generator lever collides with an area
+ */
+void EnterLeverArea01(string asParent, string asChild)
+{	
+	//Nothing happens if no battery
+	if(GetLocalVar("battery") == 0)
+	{
+		SetGameEntityDescriptionOnceTrans("batteryarea","01_09_generator_room","DescBatteryArea02");
+		
+		AddSubTitleTrans("01_09_generator_room", "EventLeverNoBattery", 1.5f);
+		
+		AddNotebookTask("01_09_battery_missing","PersonalNotes", "01_09_battery_missing");
+	}
+	
+	//Nothing happens message for as long as fuse not replaced
+	if(GetLocalVar("fuse") == 2)
+		AddSubTitleTrans("01_09_generator_room", "EventLeverNoBattery", 1.5f); //Nothing happens...
+		
+	//Fuse is blown when lever pulled and battery in place	
+	if(GetLocalVar("fuse") == 0 && GetLocalVar("battery") == 1) 
+	{
+		SetGameEntityDescriptionOnceTrans("fusearea","01_09_generator_room","DescFuseArea02");
+		SetGameEntityDescriptionOnceTrans("brokenfuse","01_09_generator_room","DescBrokenFuse");
+		
+		SetBodyProperty("brokenfuse", "Mass", 1);
+		AddBodyImpulse("brokenfuse","world",1.5f,0,0);
+		
+		FadeInSoundEntity("genstart", 1);
+		
+		PlayGameMusic("penumbra_music_E1_C3", 0.8f,0.3f,false, 7);
+		
+		//Plays one more sound in CollideDelay01
+		
+		//Also writes a message in CollideDelay01
+		
+		CreateParticleSystem("fusecloud", "particle_fuse_blow", "fuseeffect",1.1,0.9,1.2);
+		
+		CreateTimer("collidedelay1", 0.5f, "CollideDelay01",false); //Only to not trigger message
+		
+		SetLocalVar("lever", 1);
+		
+		if(GetLocalVar("fuse") == 0) //To reset everything the first time incase player moved valves, prevents problems later
+		{
+			/*Light effects for generator startup
+		  	*/
+			SetLight3DVisible("genlight1",true);
+			SetLight3DVisible("genlight2",true);
+			SetLight3DFlickerActive("genlight1",true);
+			SetLight3DFlickerActive("genlight2",true);
+		
+			CreateTimer("lightdelay1", 1.2f, "LightDelay01",false); //To turn off flickering
+			
+			for(int i=1;i<=5;i++)
+			{
+				SetJointProperty("valve0"+i+"_joint1","MaxLimit",1);
+				SetJointProperty("valve0"+i+"_joint1","MinLimit",-170);
+			
+				SetJointControllerActive("valve0"+i+"_joint1","reverse", true);
+			
+				SetLampLit("glight"+i, false, false);
+			}
+			
+			CreateTimer("valvedelay1", 0.5f, "ValveDelay01",false); //To not activate on calback creation
+			
+			SetLocalVar("correct", 0);
+		}
+		
+		SetLocalVar("fuse", 2); //only to prevent lights from working until fuse is replaced.
+	}
+		
+	//Nothing happens as settings are incorrect, valves are reset	
+	if(GetLocalVar("fuse") == 1 && GetLocalVar("settings") == 0)
+	{
+		FadeInSoundEntity("genstart", 0.5f);
+		
+		for(int i=1;i<=5;i++)
+		{
+			SetJointProperty("valve0"+i+"_joint1","MaxLimit",1);
+			SetJointProperty("valve0"+i+"_joint1","MinLimit",-170);
+			
+			SetJointControllerActive("valve0"+i+"_joint1","reverse", true);
+			
+			SetLampLit("glight"+i, false, false);
+		}
+		
+		CreateTimer("valvedelay1", 0.5f, "ValveDelay01",false); //To not activate on calback creation
+			
+		SetLocalVar("correct", 0);
+		
+		/*Light effects for generator startup
+		 */
+		SetLight3DVisible("genlight1",true);
+		SetLight3DVisible("genlight2",true);
+		SetLight3DFlickerActive("genlight1",true);
+		SetLight3DFlickerActive("genlight2",true);
+		
+		CreateTimer("lightdelay1", 1.2f, "LightDelay01",false); //To turn off flickering
+		
+		CreateTimer("messagedelay1", 1.2f, "MessageDelay01",false); //To delay message
+	}
+	
+	//Player solved puzzle and power is on	
+	if(GetLocalVar("fuse") == 1 && GetLocalVar("settings") == 1) 
+	{
+		SetGlobalVar("generator", 1);
+		
+		/*Turn ON all lights if generator is running
+		 */
+		for(int i=1;i<=3;i++)
+		{
+			SetLampLit("flourlight0"+i, true, true);
+		}
+		SetJointProperty("generator_joint1","MinLimit", 0);
+		SetJointProperty("generator_joint2","MinLimit", 0);
+		SetJointProperty("generator_joint1","MaxLimit", 0);
+		SetJointProperty("generator_joint2","MaxLimit", 0);
+		
+		SetJointControllerActive("generator_joint1","run",true);
+		SetJointControllerActive("generator_joint2","run",true);
+		
+		FadeOutSoundEntity("amboff", 0.2f);
+		
+		FadeInSoundEntity("genstart", 0.4f);
+		FadeInSoundEntity("genrun", 0.15f);
+		FadeInSoundEntity("ambon", 0.3f);
+		FadeInSoundEntity("lightb1", 0.15f);
+		FadeInSoundEntity("lightb2", 0.15f);
+		FadeInSoundEntity("lightb3", 0.15f);
+		
+		SetGameEntityActive("fusearea",false);
+		SetGameEntityActive("batteryarea",false);
+		SetGameEntityActive("leverarea",false);
+		
+		SetGameEntityActive("damage1",true);
+		SetGameEntityActive("damage2",true);
+	
+		/*Light effects for generator startup
+		 */
+		SetLight3DFlicker("genlight2",
+			0,0,0.05,0, //Color
+			2, //Radius
+			0.01, 0.05, "", "",
+			0.01, 0.05, "","",
+			true, 0.05,0.05);
+		SetLight3DFlickerActive("genlight2",true);
+		
+		SetLight3DFlicker("genlight1",
+			0,0,0.05,0, //Color
+			2, //Radius
+			0.01, 0.05, "", "",
+			0.01, 0.05, "","",
+			true, 0.05,0.05);
+		SetLight3DFlickerActive("genlight1",true);
+		
+		SetLight3DVisible("genlight1",true);
+		SetLight3DVisible("genlight2",true);
+		
+		//Removes descriptions incase player didn't examine.
+		SetGameEntityDescriptionOnceTrans("descmachine1","","");
+		
+		CreateTimer("sounddelay1", 1.5f, "SoundDelay01",false); //To delay message
+		
+		SetGameEntityDescriptionOnceTrans("genmanual","","");
+		
+		RemoveNotebookTask("01_07_no_panel_power");
+	}
+}
+/*Message if player tries to use broken fuse
+ */
+void CollideDelay01(string asTimer)
+{
+	AddEntityCollideCallback("Enter","brokenfuse","fusearea","EnterBrokenFuseArea01");
+	
+	CreateSoundEntity("fuseblownsound","lm_blow_fuse", "fuseeffect");
+	FadeOutSoundEntity("genstart", 3);
+	
+	AddSubTitleTrans("01_09_generator_room", "EventLeverFuseBlown", 4.5f);	
+	
+	AddNotebookTask("01_09_broken_fuse","PersonalNotes", "01_09_broken_fuse");
+	
+	DestroyTimer("collidedelay1");
+}
+void EnterBrokenFuseArea01(string asParent, string asChild)
+{
+	AddSubTitleTrans("01_09_generator_room", "EventBrokenFuseReplace", 3.5f);
+}
+/*Turn off flickering generator lights
+ */
+void LightDelay01(string asTimer)
+{
+	FadeOutSoundEntity("genstart", 1);
+	
+	SetLight3DFlickerActive("genlight1",false);
+	SetLight3DFlickerActive("genlight2",false);
+	SetLight3DVisible("genlight1",false);
+	SetLight3DVisible("genlight2",false);
+		
+	DestroyTimer("lightdelay1");
+}
+void MessageDelay01(string asTimer)
+{
+	AddSubTitleTrans("01_09_generator_room", "EventLeverWrongSettings", 5.5f);
+	
+	DestroyTimer("messagedelay1");
+}
+/*Turn off start up sound for generator as running sound is taking over.
+ */
+void SoundDelay01(string asTimer)
+{
+	FadeOutSoundEntity("genstart", 0.1f);
+	
+	DestroyTimer("sounddelay1");
+}
+/*Valve settings
+ */
+void Valve01Min(string asJoint)
+{
+	if(GetLocalVar("battery") == 1 && (GetLocalVar("fuse") == 0 || GetLocalVar("fuse") == 1))
+	{
+		SetJointProperty("valve01_joint1","MaxLimit",-170);
+		SetJointProperty("valve01_joint1","MinLimit",-168);
+	
+		SetLampLit("glight5", true, true);
+	
+		if(GetLocalVar("correct") == 4)
+		{
+			SetLocalVar("settings", 1);
+		}
+	}
+}
+void Valve02Min(string asJoint)
+{
+	if(GetLocalVar("battery") == 1 && (GetLocalVar("fuse") == 0 || GetLocalVar("fuse") == 1))
+	{
+		SetJointProperty("valve02_joint1","MaxLimit",-170);
+		SetJointProperty("valve02_joint1","MinLimit",-168);
+	
+		SetLampLit("glight1", true, true);
+	
+		if(GetLocalVar("correct") == 0)
+		{
+			SetLocalVar("correct", 1);
+		}
+	}
+}
+void Valve03Min(string asJoint)
+{
+	if(GetLocalVar("battery") == 1 && (GetLocalVar("fuse") == 0 || GetLocalVar("fuse") == 1))
+	{
+		SetJointProperty("valve03_joint1","MaxLimit",-170);
+		SetJointProperty("valve03_joint1","MinLimit",-168);
+	
+		SetLampLit("glight2", true, true);
+	
+		if(GetLocalVar("correct") == 1)
+		{
+			SetLocalVar("correct", 2);
+		}
+	}
+}
+void Valve04Min(string asJoint)
+{
+	if(GetLocalVar("battery") == 1 && (GetLocalVar("fuse") == 0 || GetLocalVar("fuse") == 1))
+	{
+		SetJointProperty("valve04_joint1","MaxLimit",-170);
+		SetJointProperty("valve04_joint1","MinLimit",-168);
+	
+		SetLampLit("glight4", true, true);
+	
+		if(GetLocalVar("correct") == 3)
+		{
+			SetLocalVar("correct", 4);
+		}
+	}
+}
+void Valve05Min(string asJoint)
+{
+	if(GetLocalVar("battery") == 1 && (GetLocalVar("fuse") == 0 || GetLocalVar("fuse") == 1))
+	{
+		SetJointProperty("valve05_joint1","MaxLimit",-170);
+		SetJointProperty("valve05_joint1","MinLimit",-168);
+	
+		SetLampLit("glight3", true, true);
+	
+		if(GetLocalVar("correct") == 2)
+		{
+			SetLocalVar("correct", 3);
+		}
+	}
+}
+void ValveDelay01(string asTimer)
+{
+	for(int i=1;i<=5;i++)
+		SetJointCallback("valve0"+i+"_joint1","OnMin", "Valve0"+i+"Min");
+}
+//STOP GENERATOR PUZZLE//
+/////////////////////////
+
+
+///////////////////////
+//START WHISPER EVENT//
+void StartWhisper01(string asParent, string asChild)
+{
+	CreateTimer("whisperdelay1", 1.2f, "WhisperDelay01",false);
+	
+	RemoveEntityCollideCallback("Enter","Player","startwhisper");
+}
+void WhisperDelay01(string asTimer)
+{
+	PlayGuiSound("horror_3_whisper_generator", 0.65f);
+}
+//STOP WHISPER EVENT//
+//////////////////////
+
+
+//DEATH BY TOUCHING RUNNING GENERATOR//
+void DamageSound(string asParent, string asChild)
+{
+	PlayGuiSound("refinery_fan_gib", 1);
+}
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	//---- AREA INIT ------------
+	AddEntityCollideCallback("Enter","lever01","leverarea","EnterLeverArea01");
+	AddEntityCollideCallback("Enter","Player","startwhisper","StartWhisper01");
+	AddEntityCollideCallback("Enter","Player","damage1","DamageSound");
+	AddEntityCollideCallback("Enter","Player","damage1","DamageSound");
+	
+	SetupDamageArea("damage1",100,10,10,false,false);
+	SetupDamageArea("damage2",100,10,10,false,false);
+	
+	
+	//---- AUDIO INIT -----------
+	StopSoundEntity("ambon", false);
+	StopSoundEntity("lightb1",false);
+	StopSoundEntity("lightb2",false);
+	StopSoundEntity("lightb3",false);	
+	StopSoundEntity("genrun",false);
+	StopSoundEntity("genstart",false);
+	
+	
+	//---- ENTITY INIT -----------
+	SetGameEntityActive("damage1",false);
+	SetGameEntityActive("damage2",false);
+	SetGameEntityActive("staticbat",false);
+	SetGameEntityActive("staticfuse",false);
+	SetJointProperty("generator_joint1","MinLimit", 1);
+	SetJointProperty("generator_joint2","MinLimit", 1);
+	SetJointProperty("generator_joint1","MaxLimit", 1);
+	SetJointProperty("generator_joint2","MaxLimit", 1);
+
+	
+	//---- INTERACT INIT ------------
+	AddUseCallback("wcrate_broken_batterygen", "batteryarea", "PlaceBattery01");
+	AddUseCallback("fuse01", "fusearea", "PlaceFuse01");
+	
+	for(int i=1;i<=5;i++)
+	SetJointCallback("valve0"+i+"_joint1","OnMin", "Valve0"+i+"Min");
+	
+	
+	//---- LIGHT INIT -------------
+	for(int i=1;i<=3;i++)
+	{
+		SetLampLit("flourlight0"+i, false, false);
+	}
+	for(int i=1;i<=5;i++)
+	{
+		SetLampLit("glight"+i, false, false);
+	}
+		
+	SetLight3DVisible("genlight1",false);
+	SetLight3DVisible("genlight2",false);
+	SetLight3DFlicker("genlight2",
+		0,0,0.05,0, //Color
+		2, //Radius
+		0.05, 0.3, "", "",
+		0.06, 0.2, "","",
+		true, 0.3,0.007);
+	SetLight3DFlicker("genlight1",
+		0,0,0.05,0, //Color
+		2, //Radius
+		0.05, 0.2, "", "",
+		0.07, 0.3, "","",
+		true, 0.3,0.007);
+	
+				
+	//---- LINK INIT ------------
+	SetupLink(	"link01", //Link name
+			"level01_07_lead_mine_shafts_A.dae", //New map
+			"link02", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+			
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("fusearea","01_09_generator_room","DescFuseArea");
+	SetGameEntityDescriptionOnceTrans("batteryarea","01_09_generator_room","DescBatteryArea");
+	SetGameEntityDescriptionOnceTrans("deschole","01_09_generator_room","DescHole");
+	SetGameEntityDescriptionOnceTrans("descmachine1","01_09_generator_room","DescMachine");
+	SetGameEntityDescriptionOnceTrans("generator","01_09_generator_room","DescGenerator");
+	SetGameEntityDescriptionOnceTrans("lever01","01_09_generator_room","DescLever");
+	SetGameEntityDescriptionOnceTrans("wcrate","01_09_generator_room","DescCrate");
+	SetGameEntityDescriptionOnceTrans("glight5","01_09_generator_room","DescPrimary");
+	SetGameEntityDescriptionOnceTrans("glight1","01_09_generator_room","DescSecondary");
+	SetGameEntityDescriptionOnceTrans("glight4","01_09_generator_room","DescGrease");
+	SetGameEntityDescriptionOnceTrans("glight3","01_09_generator_room","DescPressure");
+	SetGameEntityDescriptionOnceTrans("glight2","01_09_generator_room","DescCooling");
+	for(int i=1;i<=5;i++)
+		SetGameEntityDescriptionOnceTrans("valve0"+i,"01_09_generator_room","DescValve");
+	for(int i=1;i<=3;i++)
+		SetGameEntityDescriptionOnceTrans("fence"+i,"01_09_generator_room","DescFence");
+	SetGameEntityDescriptionOnceTrans("descglass1","01_09_generator_room","DescGlass");
+	SetGameEntityDescriptionOnceTrans("descglass2","01_09_generator_room","DescGlass");
+		
+	
+	//---- VARIABLE INIT ------------
+	CreateLocalVar("battery", 0);
+	CreateLocalVar("fuse", 0);
+	CreateLocalVar("lever", 0);
+	CreateLocalVar("settings", 0);
+	CreateLocalVar("correct", 0);
+	
+	
+	SetMapGameNameTrans("SaveNames", "level01_09_generator_room");
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//---- LEVEL INIT ------------
+	StopGameMusic(0.1f, 0);
+	
+	SetAmbientColor(0.1,0.1,0.1);
+	
+	SetSkyboxActive(false);
+	SetSkybox("stevecube");	
+	
+	SetFogActive(false);
+	SetFogCulling(false);
+	SetFogProperties(16, //The distance at which fog start
+			30,  //The distance at which fog has reach max intensity
+			0.0,0.0,0 //Color of fog (r,g,b)
+			);	
+			
+	PreloadSound("horror_3_whisper_generator");
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}

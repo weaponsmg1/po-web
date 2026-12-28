@@ -1,0 +1,1007 @@
+//////////////////////////
+//START LAST RED MESSAGE//
+void LastMessage(string asParent, string asChild)
+{
+	//return;
+	CreateTimer("messagetimer", 1.8f, "MessageTimer",false);
+	CreateTimer("gotocutscene1", 1, "GoToCutScene01",false);
+	
+	SetGameEntityActive("entercomb", false);
+}
+/*Cutscene movement
+ */
+void GoToCutScene01(string asTimer)
+{
+	SetPlayerActive(false);
+	SetWideScreenActive(true);
+	
+	StartPlayerLookAt("lookfurmid",1, 0.6);
+	
+	PlayGameMusic("penumbra_music_E1_C9",0.3f,0.05f,false,7);
+	
+	CreateTimer("gotocutscene2", 3, "GoToCutScene02",false);
+	
+	DestroyTimer("gotocutscene1");
+}
+void GoToCutScene02(string asTimer)
+{
+	StartPlayerLookAt("lookleft",2, 0.6);
+	
+	CreateTimer("gotocutscene3", 2, "GoToCutScene03",false);
+	
+	DestroyTimer("gotocutscene2");
+}
+void GoToCutScene03(string asTimer)
+{
+	StartPlayerLookAt("lookright",1.5, 0.3);
+	
+	CreateTimer("gotocutscene4", 4, "GoToCutScene04",false);
+	
+	DestroyTimer("gotocutscene3");
+}
+void GoToCutScene04(string asTimer)
+{
+	StartPlayerLookAt("lookfurright",0.5, 0.1);
+	
+	CreateTimer("gotocutscene4pre", 8, "GoToCutScene04pre",false);
+	
+	DestroyTimer("gotocutscene4");
+}
+void GoToCutScene04pre(string asTimer)
+{
+	StartPlayerLookAt("lookfurmid",0.1, 0.1);
+	
+	CreateTimer("gotocutscene5", 12, "GoToCutScene05",false);
+	
+	DestroyTimer("gotocutscene4pre");
+}
+void GoToCutScene05(string asTimer)
+{
+	StartPlayerLookAt("lookdown",0.2, 0.2);
+	
+	CreateTimer("gotocutscene6", 8, "GoToCutScene06",false);
+	
+	DestroyTimer("gotocutscene5");
+}
+void GoToCutScene06(string asTimer)
+{
+	StartPlayerLookAt("lookfurleft",0.1, 0.1);
+	
+	CreateTimer("gotocutscene7", 12, "GoToCutScene07",false);
+	
+	DestroyTimer("gotocutscene6");
+}
+void GoToCutScene07(string asTimer)
+{
+	StartPlayerLookAt("lookfurmid",0.1, 0.1);
+	
+	CreateTimer("gotocutscene8", 10, "GoToCutScene08",false);
+	
+	DestroyTimer("gotocutscene7");
+}
+void GoToCutScene08(string asTimer)
+{
+	StartPlayerLookAt("lookfurright",0.1, 0.1);
+	
+	CreateTimer("gotocutscene9pre", 10, "GoToCutScene09pre",false);
+	
+	DestroyTimer("gotocutscene8");
+}
+void GoToCutScene09pre(string asTimer)
+{
+	StartPlayerLookAt("lookfurmid",0.05, 0.05);
+	
+	CreateTimer("gotocutscene9", 23, "GoToCutScene09",false);
+	
+	DestroyTimer("gotocutscene9pre");
+}
+void GoToCutScene09(string asTimer)
+{
+	//SetPlayerActive(true);
+	//SetWideScreenActive(false);
+	//StopPlayerLookAt();
+	
+	DestroyTimer("gotocutscene9");
+}
+/*Radio Message
+ */
+void MessageTimer(string asTimer)
+{
+	SetRadioOnEndCallback("RadioOver");
+	
+	AddRadioMessage("Radio","Red 16.01","voice_red_16_part1.ogg");
+	AddRadioMessage("Radio","Red 16.02","voice_red_16_part2.ogg");
+	AddRadioMessage("Radio","Red 16.03","voice_red_16_part3.ogg");
+	AddRadioMessage("Radio","Red 16.04","voice_red_16_part4.ogg");
+	AddRadioMessage("Radio","Red 16.05","voice_red_16_part5.ogg");
+	AddRadioMessage("Radio","Red 16.06","voice_red_16_part6.ogg");
+	AddRadioMessage("Radio","Red 16.07","voice_red_16_part7.ogg");
+	
+	DestroyTimer("messagetimer");
+}
+
+void RadioOver()
+{
+	SetPlayerActive(true);
+	SetWideScreenActive(false);
+	StopPlayerLookAt();
+}
+//END LAST RED MESSAGE//
+////////////////////////
+
+
+/////////////////////
+//START BURNING RED//
+void InteractButton01(bool abActive)
+{
+	if(abActive)
+	{
+		SetGameEntityActive("furnace01", false);
+		SetGameEntityActive("furnace02", true);
+		SetGameEntityActive("redskey", true);
+			AddBodyImpulse("redskey","world",0.1,0.1,0.1);
+			
+		FadeInSoundEntity("furnburn1", 0.2f);
+		//FadeInSoundEntity("furnburn2", 0.2f);
+		
+		FadeLight3D("furnlight1",1.0f,0.993f,0.914f,0.5f,5.0f,1);	
+		FadeLight3D("furnlight2",1.0f,0.993f,0.914f,0.5f,5.0f,1);
+		
+		AddEntityCallback("PlayerInteract","button01","InteractButton02");
+		
+		CreateSoundEntityAt("Entity","redsounds1","RedVoiceDeath","voice_red_17_part");
+		CreateSoundEntityAt("Entity","redsounds2","RedBangDeath","shaft_red_bangs");
+		
+		CreateTimer("nextstep1", 26.4f, "NextStep01",false);
+		CreateTimer("music1", 2, "Music01",false);
+		
+		SetLocalVar("firstrun", 1);	
+	}
+}
+void Music01(string asTimer)
+{
+	PlayGameMusic("penumbra_music_E1_C8",1,0.1f,false,7);
+	
+	DestroyTimer("music1");
+}
+void NextStep01(string asTimer)
+{
+	CreateSoundEntityAt("Entity","redfinal","RedKeyFall","shaft_debris");
+	
+	SetGameEntityActive("lock1", false);
+	
+	CreateParticleSystem("particle1", "particle_expl_dust", "redfinal",1,1,1);
+	
+	CreateTimer("nextstep2", 1.1f, "NextStep02",false);
+	
+	DestroyTimer("nextstep1");
+}
+void NextStep02(string asTimer)
+{
+	AddBodyImpulse("furnace02_drawerShape","World",0,0,-0.5f);
+	
+	CreateParticleSystem("particle2", "particle_expl_dust", "redfinal",1,1,1);
+	
+	PlayGameMusic("penumbra_music_E1_C10",0.7f,0.1f,false,7);
+	
+	//AddSubTitleTrans("01_19_door_shaft", "EventRedFinished", 3.5f);
+	
+	CreateTimer("turnitalloff", 1, "TurnItOff",false);
+	
+	DestroyTimer("nextstep2");
+}
+void TurnItOff(string asTimer)
+{
+	CreateSoundEntityAt("Entity","redsounds1","furnaceoff","lm_gen_light_on");
+	
+	FadeOutSoundEntity("furnburn1", 0.4f);
+		
+	FadeLight3D("furnlight1",0,0,0,0,5.0f,1);	
+	FadeLight3D("furnlight2",0,0,0,0,5.0f,1);
+	
+	KillParticleSystem("furnace02_furnaceflame02");
+	KillParticleSystem("furnace02_furnaceflame03");
+	
+	AddSubTitleTrans("01_19_door_shaft", "EventRedDead", 7);
+	
+	DestroyTimer("turnitalloff");
+}
+void InteractButton02(string asEntity)
+{
+	CreateTimer("messagetimer2", 0.8f, "MessageTimer2",false);
+}
+void MessageTimer2(string asTimer)
+{
+	AddSubTitleTrans("01_19_door_shaft", "EventOffFail", 3.5f);
+	
+	RemoveEntityCallback("PlayerInteract","button01");
+	
+	DestroyTimer("messagetimer2");
+}
+//STOP BURNING RED//
+////////////////////
+
+
+///////////////////////////////////
+//PLAYER FALLS TO A CERTAIN DEATH//
+void KillPlayerByFall(string asParent, string asChild)
+{
+	PlayGuiSound("player_fall_damage", 1);
+	
+	GivePlayerDamage(1000, "Blood");
+}
+//STOP PLAYER FALLS TO A CERTAIN DEATH//
+////////////////////////////////////////
+
+
+/////////////////////////
+//START CHEMICAL MIXING//
+void PlaceBottle(string asItem, string asEntity)
+{
+	RemoveItem("bottleEmpty");
+	
+	SetGameEntityActive("bottleStatic", true);
+	
+	PlayGuiSound("im_place_bottle", 0.7f);
+	
+	SetLocalVar("bottle", 1);	
+}
+void InteractTurnOnGas01(string asEntity)
+{
+	SetLocalVar("gas", 1);
+	
+	PlayGuiSound("im_gas_on", 1);
+	
+	FadeInSoundEntity("gasrunning", 0.5f);
+	
+	RemoveEntityCallback("PlayerInteract","descgastube");
+}
+/*void InteractTripod(bool abActive)
+{
+	if(abActive && GetLocalVar("gas") == 1)
+	{
+		SetLocalVar("tripod", 1);
+		
+		FadeOutSoundEntity("gasrunning", 1);
+		PlaySoundEntity("gasburning",true);
+	}
+	else
+	{
+		AddSubTitleTrans("01_19_door_shaft", "EventNoGas", 1);
+		
+		SetLampLit("tripod01",false,false);
+	}
+}*/
+void LighterOnTripod(string asItem, string asEntity)
+{
+	if(GetLocalVar("gas") == 0)
+	{
+		AddMessageTrans("01_19_door_shaft", "EventNoGas");
+	
+	}
+	else if(GetLocalVar("tripod") == 0 && GetLocalVar("gas") == 1)
+	{
+		SetLocalVar("tripod", 1);
+		
+		FadeOutSoundEntity("gasrunning", 1);
+		PlaySoundEntity("gasburning",true);
+		
+		SetLampLit("tripod01",true,true);
+		
+		//SetLocalVar("gas",2);
+		//RemoveUseCallback("LighterOnTripod");
+	}
+	else
+	{
+		AddMessageTrans("01_19_door_shaft", "EventLightLitTripod");
+	}
+	
+}
+void AddChemical(string asItem, string asEntity)
+{
+	if(GetLocalVar("bottle") == 1 && GetLocalVar("tripod") == 1 && GetLocalVar("gas") == 1)
+	{
+		/*Check what chemical it was
+	 	 */
+		if(StringContains(asItem, "chemicalA"))
+		{
+			SetLocalVar("chemA", 1);
+			AddLocalVar("chemmix", 1);
+		}
+		if(StringContains(asItem, "chemicalB"))
+		{
+			SetLocalVar("chemB", 1);
+			AddLocalVar("chemmix", 1);
+		}
+		if(StringContains(asItem, "chemicalC"))
+		{
+			SetLocalVar("chemC", 1);
+			AddLocalVar("chemmix", 1);
+		}
+		if(StringContains(asItem, "chemicalD"))
+		{
+			SetLocalVar("chemD", 1);
+			AddLocalVar("chemmix", 1);
+		}
+		if(StringContains(asItem, "chemicalE"))
+		{
+			SetLocalVar("chemE", 1);
+			AddLocalVar("chemmix", 1);
+		}
+		if(StringContains(asItem, "chemicalF"))
+		{
+			SetLocalVar("chemF", 1);
+			AddLocalVar("chemmix", 1);
+		}
+	
+		/*See what 2 chemicals created or prompt for one more
+		 */
+		if(GetLocalVar("chemD") != 1  || GetLocalVar("chemF") != 1)
+		{
+			if(GetLocalVar("chemmix") == 2)
+			{
+				SetLocalVar("chemA", 0);
+				SetLocalVar("chemB", 0);
+				SetLocalVar("chemC", 0);
+				SetLocalVar("chemD", 0);
+				SetLocalVar("chemE", 0);
+				SetLocalVar("chemF", 0);	
+				SetLocalVar("chemmix", 0);
+			
+				PlayGuiSound("im_chem_expl", 1);
+				
+				FadeLight3D("bottlelight",0.801f,1.0f,0.679f,1.0f,1.8f,0.3);
+				
+				CreateTimer("expltimer1", 0.4f, "ExplTimer01",false);
+				
+				CreateParticleSystem("fail_mix","particle_chemical_mix_fail","bottleeffects",1,1,1);
+								
+				SetGameEntityActive("bottleFilled", false);
+				SetGameEntityActive("bottleStatic", true);
+			}
+			else
+			{
+				AddSubTitleTrans("01_19_door_shaft", "EventAddChemical", 1.5f);
+			}
+		}
+	
+		/*Activate the final potion if the two chemicals added are correct
+		 */
+		if(GetLocalVar("chemD") == 1 && GetLocalVar("chemF") == 1)
+		{
+			AddSubTitleTrans("01_19_door_shaft", "EventPotionDone", 6);
+		
+			SetGameEntityActive("bottleFilled", false);
+			SetGameEntityActive("bottleSmoke", true);
+		
+			RemoveItem("chemicalA");
+			RemoveItem("chemicalB");
+			RemoveItem("chemicalC");
+			RemoveItem("chemicalD");
+			RemoveItem("chemicalE");
+			RemoveItem("chemicalF");
+			
+			CreateParticleSystem("fail_succeed","particle_chemical_mix_succed","bottleeffects",1,1,1);
+			
+			SetLocalVar("mixdone", 1);
+			
+			SetGameEntityDescriptionOnceTrans("tripod01","","");
+			
+			AutoSave();
+		}
+	
+		/*Change model if adding chemical first time
+		 */
+		if(GetLocalVar("chemmix") == 1)
+		{
+			SetGameEntityActive("bottleStatic", false);
+			SetGameEntityActive("bottleFilled", true);	
+		}
+	
+		/*Play pour sound everytime you add chemical
+		 */
+		PlayGuiSound("im_pour_chem", 0.5f);
+		
+	}
+	else
+	{
+		AddSubTitleTrans("01_19_door_shaft", "EventPrepFirst", 4.7f);
+	}
+	
+}
+void ExplTimer01(string asTimer)
+{
+	FadeLight3D("bottlelight",0,0,0,0,0,0.6f);
+}
+//STOP CHEMICAL MIXING//
+////////////////////////
+
+
+////////////////////////////
+//START PREP AND EXPLOSION//
+void PlaceBottleOnRubble(string asArea, string asBody)
+{
+	if(StringContains(asBody, "bottleSmoke"))
+	{
+		AllowAttachment();
+		
+		SetPlayerActive(false);
+		
+		StartPlayerLookAt("lookbottle",1.5f, 1.5f);
+		
+		PlayGuiSound("player_ladder_default_attach", 0.5f);
+		
+		CreateTimer("placebottle1pre",0.5f, "PlaceBottle1pre",false);
+		CreateTimer("walk1",0.3f, "Walk01",false);
+		CreateTimer("walk2",0.7f, "Walk02",false);
+		CreateTimer("placebottle1", 1, "PlaceBottle1",false);
+		
+		AddUseCallback("shaftfuse", "bottleSmoke", "PlaceFuse");
+		AddUseCallback("shaftfuse", "descrubble", "PlaceFuse");
+		
+		SetLocalVar("mixdone",0);
+	}
+
+}
+void Walk01(string asTimer)
+{
+	PlayGuiSound("walk_generic_hard", 0.6f);
+	DestroyTimer("walk1");
+}	
+void Walk02(string asTimer)
+{
+	PlayGuiSound("walk_generic_hard", 0.5f);
+	DestroyTimer("walk2");
+}
+void PlaceBottle1pre(string asTimer)
+{
+	PlayGuiSound("player_ladder_default_attach", 0.3f);
+	
+	StartPlayerLookAt("lookbottle2",1.5f, 1.5f);
+	
+	DestroyTimer("placebottle1pre");
+}	
+void PlaceBottle1(string asTimer)
+{
+	SetPlayerActive(true);
+	StopPlayerLookAt();
+	
+	CreateSoundEntityAt("Entity","lookbottle","BottleSound1","im_place_bottle");
+	
+	DestroyTimer("placebottle1");
+	
+	AutoSave();
+}	
+void PlaceFuse(string asItem, string asEntity)
+{
+	RemoveItem("shaftfuse");
+	
+	PlayGuiSound("pick_string", 0.5f);
+	
+	SetGameEntityActive("staticfuse", true);
+	
+	AddUseCallback("zippofire", "bottleSmoke", "IgniteFuse");
+	AddUseCallback("zippofire", "staticfuse", "IgniteFuse");
+	AddUseCallback("zippofire", "rubble01", "IgniteFuse");
+	AddUseCallback("zippofire", "descrubble", "IgniteFuse");
+}
+void IgniteFuse(string asItem, string asEntity)
+{
+	PlayGuiSound("lighter_burst", 0.8f);
+	
+	RemoveUseCallback( "IgniteFuse");
+	
+	CreateTimer("explode1", 0.1f, "Explode01",false);
+	
+	RemoveNotebookTask("01_19_rubble_need_blowing");
+}
+void Explode01(string asTimer)
+{
+	CreateParticleSystem("spark1", "particle_spark", "fuseeffect1",1,1,1);
+	
+	CreateSoundEntityAt("Entity","fuseeffect1","fuse1s","item_fuse_loop");
+	
+	CreateTimer("explode2", 1.2f, "Explode02",false);
+	
+	DestroyTimer("explode1");
+}
+void Explode02(string asTimer)
+{
+	CreateParticleSystem("spark2", "particle_spark", "fuseeffect2",1,1,1);
+	KillParticleSystem("spark1");
+	
+	CreateTimer("explode3", 1.2f, "Explode03",false);
+	
+	DestroyTimer("explode2");
+}
+void Explode03(string asTimer)
+{
+	CreateParticleSystem("spark3", "particle_spark", "fuseeffect3",1,1,1);
+	KillParticleSystem("spark2");
+	
+	CreateSoundEntityAt("Entity","fuseeffect3","fuse2s","item_fuse_loop");
+	
+	CreateTimer("explode4", 1.2f, "Explode04",false);
+	
+	DestroyTimer("explode3");
+}
+void Explode04(string asTimer)
+{
+	CreateParticleSystem("spark4", "particle_spark", "fuseeffect4",1,1,1);
+	KillParticleSystem("spark3");
+	
+	CreateTimer("explode5", 1.2f, "Explode05",false);
+	
+	DestroyTimer("explode4");
+}
+void Explode05(string asTimer)
+{
+	CreateParticleSystem("spark5", "particle_spark", "fuseeffect5",1,1,1);
+	KillParticleSystem("spark4");
+	
+	CreateSoundEntityAt("Entity","fuseeffect5","fuse3s","item_fuse_loop");
+	
+	CreateTimer("explode6", 1.2f, "Explode06",false);
+	
+	DestroyTimer("explode5");
+}
+void Explode06(string asTimer)
+{
+	CreateParticleSystem("explo1", "particle_stonedust_trans", "fuseeffect6",1,1,1);
+	
+	CreateSoundEntityAt("Entity","fuseeffect1","explosion1","explosion_barrel_wood");
+	
+	PlayGameMusic("penumbra_music_E1_PS2",1,0.2f,false,7);
+	
+	StartScreenShake(0.04f, 0.7f,0,0);
+	
+	StopSoundEntity("fuse1s",false);
+	StopSoundEntity("fuse2s",false);
+	StopSoundEntity("fuse3s",false);
+	
+	KillParticleSystem("spark5");
+	
+	SetEntityHealth("rubble01", 0);
+	
+	SetGameEntityActive("bottleSmoke", false);
+	SetGameEntityActive("staticfuse", false);
+	SetGameEntityActive("explosion", true);
+	
+	
+	for(int i=1;i<=5;i++)
+	{
+		SetGameEntityActive("rock0"+i, true);
+		AddBodyImpulse("rock0"+i,"world",0.1,0.1,0.1);
+	}
+		
+	SetGameEntityDescription("descrubble","");
+	SetGameEntityActive("descrubble",false);
+	
+	CreateTimer("death1", 0.1f, "DeathTimer01",false);
+	
+	DestroyTimer("explode6");
+}
+void DeathTimer01(string asTimer)
+{
+	SetGameEntityActive("explosion", false);
+	
+	StopGameMusic(0.01f, 0);
+	
+	SetLocalVar("nomusic", 1);
+	
+	DestroyTimer("death1");
+}
+//END PREP AND EXPLOSION//
+//////////////////////////
+
+
+//////////////////
+//START END DOOR//
+void InteractDoorEnd01(string asEntity)
+{
+	AddMessageTrans("01_19_door_shaft", "EventEndDoorInteract01");
+	
+	AddNotebookTask("01_19_last_door", "PersonalNotes", "01_19_last_door");
+	
+	PlayGuiSound("interact_locked_metal_door", 0.8f);
+}
+void PryDoorOpen(string asItem, string asEntity)
+{
+	if(GetLocalVar("enddoorpower") == 1)
+	{
+		RemoveNotebookTask("01_19_last_door");
+		
+		ChangeMap(	"level01_20_base_entrance.dae", //New map
+				"link01", //Positon on new map
+				"shaft_force_door_open","", //Stop and end sound.
+				0.5f , 0.5f, //Fade out and in time (seconds).
+				"LoadTexts", "01_19_to_01_20"); //Load text (cat and entry)
+
+	}
+	else
+	{
+		AddMessageTrans("01_19_door_shaft", "EventEndDoor01");
+		
+		PlayGuiSound("interact_locked_metal_door", 0.8f);
+	}
+	
+}
+//STOP END DOOR//
+/////////////////
+
+//////////////////////////
+//START REDS LOCKED DOOR//
+void InteractDoorRedsDoor(string asEntity)
+{
+	CreateTimer("doordelay1", 0.5f, "Doordelay01",false);
+	
+	PlayGuiSound("interact_closed_door", 0.6f);
+}
+void Doordelay01(string asTimer)
+{
+	AddSubTitleTrans("01_19_door_shaft", "EventLockedDoor", 1.8f);
+	
+	RemoveEntityCallback("PlayerInteract","mrdoor03");
+	
+	DestroyTimer("doordelay1");
+}
+void UnlockRedsDoor(string asItem, string asEntity)
+{
+	PlayGuiSound("key_unlock", 1);
+	
+	SetDoorLocked("mrdoor03", false);
+	
+	PlayGameMusic("penumbra_music_E1_C7",0.9f,0.1f,false,7);
+	
+	PlayGuiSound("horror_2_whisper_storage", 0.3f);
+	
+	CreateTimer("whisperdelay1", 8, "WhisperDelay01",false);
+	
+	RemoveItem("redskey");
+	
+	RemoveEntityCallback("PlayerInteract","mrdoor03");
+}
+void WhisperDelay01(string asTimer)
+{
+	PlayGuiSound("horror_1_whisper_entrance", 0.6f);
+	
+	CreateTimer("whisperdelay2", 5, "WhisperDelay02",false);
+}
+void WhisperDelay02(string asTimer)
+{
+	PlayGuiSound("horror_2_whisper_storage", 0.8f);
+}
+//END REDS LOCKED DOOR//
+////////////////////////
+
+
+////////////////////////
+//START ELECTRIC PANEL//
+void RemovePanel(string asItem, string asEntity)
+{
+	SetPlayerActive(false);
+	SetWideScreenActive(true);
+	
+	PlayGuiSound("shaft_unscrew_lid", 1);
+	
+	SetGameEntityActive("cords01", true);
+	
+	CreateTimer("losepanel", 2.9f, "LosePanel01",false);
+}
+void LosePanel01(string asTimer)
+{
+	SetPlayerActive(true);
+	SetWideScreenActive(false);
+	
+	SetBodyProperty("panel01", "Mass", 20);
+	
+	AddBodyImpulse("panel01","world",0.1,0.1,0.1);
+	
+	DestroyTimer("losepanel");
+}
+void TearCord01(string asEntity)
+{
+	SetLocalVar("enddoorpower", 1);
+	
+	FadeOutSoundEntity("hydsound", 1);
+}
+void DestroyCords(string asItem, string asEntity)
+{
+	SetEntityHealth("cords01", 0);
+}
+//STOP ELECTRIC PANEL//
+///////////////////////
+
+////////////////////////////
+//START CARRY MIX
+
+int lExplodeCount=0;
+float fPrevSpeed=0;
+void UpdateCarryMix()
+{
+	if(GetLocalVar("mixdone")!=1) return;
+	
+	float fSpeed = GetBodyProperty("bottleSmoke","LinearSpeed");
+	float fDiff = fSpeed - fPrevSpeed;
+	
+	if(fSpeed > 6 || fDiff < -4 || fDiff > 4)
+	{
+		lExplodeCount++;
+		//if(fDiff < -4 || fDiff > 4) lExplodeCount += 10;
+		if(lExplodeCount < 10) return;
+		
+		SetGameEntityActive("bottleSmoke", false);
+		for(int i=0; i<6;++i)
+			CreateParticleSystemOnCamera("player_ps"+i,"particle_stonedust_trans");
+	
+	
+		StartFlash(1,2.3,2);
+		StartScreenShake(0.065, 1,1.3,1);
+		PlayGuiSound("explosion_tnt",1);
+	
+		CreateTimer("MixExplodes02", 2.3f, "MixExplodesDamage",false);
+	
+		SetLocalVar("mixdone",0);
+		SetPlayerActive(false);
+	}
+	else
+	{
+		lExplodeCount--;
+		if(lExplodeCount <0) lExplodeCount =0;
+	}
+	fPrevSpeed = fSpeed;
+	
+}
+
+void MixExplodesDamage(string asTimer)
+{
+	for(int i=0; i<6;++i)
+		CreateParticleSystemOnCamera("player_ps"+i,"particle_stonedust_trans");
+	
+	
+	SetPlayerActive(true);
+	GivePlayerDamage(200,"BloodSplash");
+}
+
+//STOP CARRY MIX
+////////////////////////////
+
+
+////////////////////////
+//START EXAMINE RUBBLE//
+void ExamineRubble01(string asEntity)
+{
+	AddNotebookTask("01_19_rubble_need_blowing", "PersonalNotes", "01_19_rubble_need_blowing");
+	
+	RemoveEntityCallback("PlayerExamine","rubble01");
+	RemoveEntityCallback("PlayerExamine","descrubble");
+}
+//STOP EXAMINE RUBBLE//
+///////////////////////
+
+
+////////////////////////
+//START PICK REDS NOTE//
+void PickRedsNote(string asEntity)
+{
+	PlayGameMusic("penumbra_music_E1_C11",0.8f,0.2f,false,7);
+}
+//STOP PICK REDS NOTE//
+///////////////////////
+
+
+/////////////////////////
+//START FOUND CHEM ROOM//
+void FoundChemRoom(string asParent, string asChild)
+{
+	AddSubTitleTrans("01_19_door_shaft", "EventFoundChemRoom", 5);
+	
+	RemoveEntityCollideCallback("Enter","Player","eventfoundchem");
+}
+//STOP FOUND CHEM ROOM//
+////////////////////////
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	SetMapGameNameTrans("SaveNames", "level01_19_door_shaft");
+	
+	
+	//---- LEVEL INIT ------------
+	SetSkyboxActive(true);
+	SetSkyboxColor(	0, 	//Red 
+			0, 	//Green
+			0, 	//Blue
+			1); 	//Alpha, always set this to 1.
+	//SetSkybox("stevecube");	
+	
+	SetAmbientColor(0.09f,0.09f,0.09f);
+	SetFogActive(true);
+	SetFogProperties(2, //The distance at which fog start
+			29,  //The distance at which fog has reach max intensity
+			0.112f,0.084f,0.072f //Color of fog (r,g,b)
+			);	
+
+	//---- LINK INIT -----------
+	SetupLink(	"link01", //Link name
+			"level01_13_C_iron_base_tunnels.dae", //New map
+			"link06", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+	
+			
+	//---- AREA INIT -----------
+	AddEntityCollideCallback("Enter","Player","entercomb","LastMessage");
+	AddEntityCollideCallback("Enter","Player","deathzone","KillPlayerByFall");
+	AddEntityCollideCallback("Enter","Player","eventfoundchem","FoundChemRoom");
+	
+	SetupDamageArea("explosion",1000,10,100,false,false);
+	
+	
+	//---- AUDIO INIT ---------
+	StopSoundEntity("furnburn1",false);
+	//StopSoundEntity("furnburn2",false);
+	StopSoundEntity("gasrunning",false);
+	StopSoundEntity("gasburning",false);
+
+	
+	//---- ENTITY INIT --------
+	SetGameEntityActive("bottleStatic", false);
+	SetGameEntityActive("bottleFilled", false);
+	SetGameEntityActive("bottleSmoke", false);
+	SetGameEntityActive("staticfuse", false);
+	SetGameEntityActive("furnace02", false);
+	SetGameEntityActive("redskey", false);
+	SetGameEntityActive("explosion", false);
+	SetGameEntityActive("cords01", false);
+	
+	for(int i=1;i<=5;i++)
+		SetGameEntityActive("rock0"+i, false);
+		
+	SetDoorLocked("mrdoor03", true);
+	
+	FadeLight3D("furnlight1",0,0,0,0,0,0.01f);	
+	FadeLight3D("furnlight2",0,0,0,0,0,0.01f);
+	FadeLight3D("bottlelight",0,0,0,0,0,0.01f);
+	
+	
+	//---- INTERACT INIT ------------
+	AddEntityCallback("PlayerInteract","doorend","InteractDoorEnd01");
+	AddEntityCallback("PlayerInteract","mrdoor03","InteractDoorRedsDoor");
+	AddEntityCallback("PlayerInteract","descgastube","InteractTurnOnGas01");
+	
+	AddEntityCallback("PlayerExamine","rubble01","ExamineRubble01");
+	AddEntityCallback("PlayerExamine","descrubble","ExamineRubble01");
+	
+	SetAreaCustomIcon("doorend","DoorLink");
+	
+	AddEntityCallback("OnBreak","cords01","TearCord01");
+	
+	AddUseCallback("bottleEmpty", "tripod01", "PlaceBottle");
+	AddUseCallback("crowbar", "doorend", "PryDoorOpen");
+	AddUseCallback("screwdriver", "panel01", "RemovePanel");
+	AddUseCallback("redskey", "mrdoor03", "UnlockRedsDoor");
+	AddUseCallback("zippofire", "tripod01","LighterOnTripod");
+	AddUseCallback("boltcutter", "cords01","DestroyCords");
+	AddUseCallback("saw01", "cords01","DestroyCords");
+	
+	AddPickupCallback("redsnote", "PickRedsNote");	
+	
+	string[] chems={"A","B","C","D","E","F"};
+	
+	for(int i=0;i<6;i++)
+	{
+		AddUseCallback("chemical"+chems[i], "tripod01", "AddChemical");
+		AddUseCallback("chemical"+chems[i], "bottleStatic", "AddChemical");
+		AddUseCallback("chemical"+chems[i], "bottleFilled", "AddChemical");
+	}
+	
+	SetLampLit("tripod01",false,false);
+	//	SetLampLitChangeCallback("tripod01", "InteractTripod");
+	SetLampLit("button01",false,false);		
+		SetLampLitChangeCallback("button01", "InteractButton01");	
+		
+	
+	
+	//---- STICK AREA ---------
+	SetupStickArea("blowarea", 		//Name of the area
+			false, 			//If it is possible to detach the object
+			true, true,		//If the body should 1) moved 2)rotated into place.
+			false,			//If the centre must be in the area
+			1,			//Time for setting pose, 0 = instant.
+			"",
+			"",			//Attach and Detach Sound
+			"",
+			"", 			//Attach and Detach particle system
+			"PlaceBottleOnRubble",
+			"");			//Attach and Detach callback function
+			
+					
+	//---- TEXT INIT ----------
+	SetGameEntityDescriptionOnceTrans("descrubble","01_19_door_shaft","DescRubble");
+	SetGameEntityDescriptionOnceTrans("descpassage","01_19_door_shaft","DescPassage");
+	SetGameEntityDescriptionOnceTrans("deathzone","01_19_door_shaft","DescPassageDeath");
+		SetGameEntityMaxExamineDist("deathzone",10);
+	SetGameEntityDescriptionOnceTrans("tripod01","01_19_door_shaft","DescTripod");
+	SetGameEntityDescriptionOnceTrans("descgastube","01_19_door_shaft","DescGasTube");
+	SetGameEntityDescriptionOnceTrans("descglass","01_19_door_shaft","DescGlass");
+	SetGameEntityDescriptionOnceTrans("descshelf","01_19_door_shaft","DescShelf");
+	SetGameEntityDescriptionOnceTrans("biologytable01","01_19_door_shaft","DescTable");
+	SetGameEntityDescriptionOnceTrans("doorend","01_19_door_shaft","DescEndDoor");
+	SetGameEntityDescriptionOnceTrans("panel01","01_19_door_shaft","DescPanel01");
+	SetGameEntityDescriptionOnceTrans("cords01","01_19_door_shaft","DescCords01");
+	SetGameEntityDescriptionOnceTrans("furnace01","01_19_door_shaft","DescFurnance");
+	SetGameEntityDescriptionOnceTrans("descmachines","01_19_door_shaft","DescMachines");
+	SetGameEntityDescriptionOnceTrans("descpipes","01_19_door_shaft","DescPipes");	
+	SetGameEntityDescriptionOnceTrans("descmeat","01_19_door_shaft","DescMeat");
+	SetGameEntityDescriptionOnceTrans("descredtable","01_19_door_shaft","DescRedTable");
+	SetGameEntityDescriptionOnceTrans("descredshelf","01_19_door_shaft","DescRedShelf");
+	SetGameEntityDescriptionOnceTrans("descfeases","01_19_door_shaft","DescFeases");
+	SetGameEntityDescriptionOnceTrans("desccage","01_19_door_shaft","DescCage");
+	SetGameEntityDescriptionOnceTrans("madrass01","01_19_door_shaft","DescMadrass");
+	SetGameEntityDescriptionOnceTrans("ash","01_19_door_shaft","DescAshes");
+	SetGameEntityDescriptionOnceTrans("descnoose","01_19_door_shaft","DescNoose");
+	SetGameEntityDescriptionOnceTrans("descwallwriting","01_19_door_shaft","DescWallWriting");
+	SetGameEntityDescriptionOnceTrans("deschooks","01_19_door_shaft","DescHooks");
+	SetGameEntityDescriptionOnceTrans("deschooks1","01_19_door_shaft","DescHooks");
+	
+	
+	//---- SAVE INIT ------------
+	SetupSaveArea("redsave1","Save", "Flashback05","");
+	
+	
+	//---- VARIABLES ----------
+	CreateLocalVar("radioplay",0);
+	CreateLocalVar("bottle", 0);
+	CreateLocalVar("tripod", 0);
+	CreateLocalVar("gas", 0);
+	CreateLocalVar("chemmix", 0);
+	CreateLocalVar("enddoorpower", 0);
+	CreateLocalVar("mixdone", 0);
+	CreateLocalVar("firstrun", 0);
+	CreateLocalVar("nomusic", 0);
+	
+	for(int i=0;i<6;i++)
+		CreateLocalVar("chem"+chems[i], 0);
+		
+	
+	AutoSave();
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//RADIO MESSAGE//
+	/*if(GetLocalVar("radioplay") == 0 && HasItem("chemicalA") == true && HasItem("chemicalB") == true
+					 && HasItem("chemicalC") == true && HasItem("chemicalD") == true 
+					 && HasItem("chemicalE") == true)*/
+	if(GetLocalVar("radioplay") == 0 && HasItem("chemicalD") == true && HasItem("chemicalF") == true)
+	{
+		AddRadioMessage("Radio","Red 15.01","voice_red_15_part1.ogg");
+		AddRadioMessage("Radio","Red 15.02","voice_red_15_part2.ogg");
+	
+		SetLocalVar("radioplay",1);
+	}
+	
+	if(GetLocalVar("nomusic") == 0)
+		PlayGameMusic("penumbra_music_E1_A12", 0.8f,0.4f,true, 0);
+	if(GetLocalVar("nomusic") == 1)
+		StopGameMusic(0.2f, 0);
+	
+	PreloadSound("shaft_red_bangs");
+	
+	PreloadSound("horror_2_whisper_storage");
+	PreloadSound("horror_1_whisper_entrance");
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+	UpdateCarryMix();
+}

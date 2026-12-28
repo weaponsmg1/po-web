@@ -1,0 +1,100 @@
+<ENTITY>
+	<MAIN 
+		Name="furniture_locker02" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<SUBMESH
+		Name="lockerShape"
+		MaterialFile="furniture_locker02"	
+	/>
+	<SUBMESH
+		Name="lockerdoorShape"
+		MaterialFile="furniture_lockerdoor02"	
+	/>
+	
+	<PHYSICS
+		SubName = "lockerShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		MaxAngularSpeed = "0.5"
+		MaxLinearSpeed = "0.5"
+		BlocksSound = "false"
+	/>
+	
+	<PHYSICS
+		SubName = "lockerdoorShape"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = "door_locker_max"
+		MaxLimit_MinSpeed = "0.1"
+		MaxLimit_MaxSpeed = "1"
+		
+		MinLimit_Sound = "door_locker_min"
+		MinLimit_MinSpeed = "0.1"
+		MinLimit_MaxSpeed = "1"
+		
+		MoveSound = "door_locker_move"
+		MinMoveSpeed = "0.05"
+		MaxMoveSpeed = "1"
+			
+		MinMoveFreq = "0.9"
+		MinMoveVolume = "0.4"
+		MinMoveFreqSpeed = "0.2"
+		
+		MaxMoveFreq = "1.1"
+		MaxMoveVolume = "0.8"
+		MaxMoveFreqSpeed = "0.7"
+				
+		MiddleMoveSpeed = "0.5"
+		MiddleMoveVolume = "0.6"
+	>
+		<Controller
+			Name = "slowdown"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "1" B="0" C="0"
+			IntegralSize = "10"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "Y"
+			DestValue = "0"
+			
+			Output = "Torque"
+			OutputAxis = "Y"
+			MaxOutput = "0"
+			MulMassWithOutput = "false"
+			LogInfo = "false"
+		/>
+	</JOINT>
+	
+	<GRAPHICS
+		ModelFile = "furniture_locker"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Move"
+	/>
+	
+</ENTITY>

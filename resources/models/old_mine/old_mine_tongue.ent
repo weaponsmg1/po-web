@@ -1,0 +1,57 @@
+<ENTITY>
+	<MAIN 
+		Name="old_mine_tongue" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "joint1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Organic"
+		Mass="0.8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Organic"
+		Mass="0.8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint3"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Organic"
+		Mass="0.8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+
+
+		
+	<GRAPHICS
+		ModelFile = "old_mine_tongue"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		GrabMassMul = "6"
+	/>
+	
+</ENTITY>

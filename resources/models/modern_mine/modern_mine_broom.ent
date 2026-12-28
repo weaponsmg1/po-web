@@ -1,0 +1,45 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_broom" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Wood"
+		Mass="4"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		MaxAngularSpeed = "5"
+		MaxLinearSpeed = "5"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "modern_mine_broom"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		ImageFile ="inventory_broom.bmp"
+		
+		NameCat="Items" NameEntry ="Broom"
+		DescCat="Items" DescEntry ="BroomDesc"
+		
+		ItemType = "WeaponMelee"
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_broom"
+		
+		HudModelFile = "hud_object_broom.hud"
+		HudModelName = "BroomWeapon"
+		
+		UseNormalMass = "true"
+	/>
+	
+</ENTITY>

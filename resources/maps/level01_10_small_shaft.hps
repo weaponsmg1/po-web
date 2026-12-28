@@ -1,0 +1,572 @@
+///////////////////////
+//START CONTROL PANEL//
+/*Attach and detach for connecting cable to electric central
+ */
+void AttachWall(string asArea, string asBody)
+{
+	if(StringContains(asBody, "contact01_joint10"))
+	{
+		AllowAttachment();
+		
+		if(GetLocalVar("pattach") == 1)
+		{	
+			SetLampLit("Controlltable01", true, true);
+			SetLocalVar("control", 1);
+		}
+		
+		SetLocalVar("wattach", 1);		
+	}
+}	
+void DetachWall(string asArea, string asBody)
+{
+	SetLampLit("Controlltable01", false, true);
+		
+	SetLocalVar("wattach", 0);
+	SetLocalVar("control", 0);	
+}
+
+/*Attach and detach for connecting cable to control panel
+ */
+void AttachPanel(string asArea, string asBody)
+{
+	if(StringContains(asBody, "contact01_joint1x"))
+	{
+		AllowAttachment();
+		
+		if(GetLocalVar("wattach") == 1)
+		{	
+			SetLampLit("Controlltable01", true, true);
+			SetLocalVar("control", 1);
+		}
+			
+		SetLocalVar("pattach", 1);		
+	}
+}	
+void DetachPanel(string asArea, string asBody)
+{
+	SetLampLit("Controlltable01", false, true);
+	
+	SetLocalVar("pattach", 0);
+	SetLocalVar("control", 0);
+}
+//STOP CONTROL PANEL//
+//////////////////////
+
+
+/////////////////////////////
+//START USING CONTROL PANEL//
+/*Pull lever functions
+ */
+void LeverTimer01(string asTimer)
+{
+	SetLocalVar("levermess",0);	
+}
+ 
+void LeverMax01(string asJoint)
+{
+	if(GetLocalVar("levermess")==1) return;
+	
+	SetLocalVar("levermess",1);
+	CreateTimer("levertimer",3,"LeverTimer01",false);
+	
+	if(GetLocalVar("control") == 0)
+		AddSubTitleTrans("01_10_small_shaft", "EventPanelOff", 2.7f);
+	
+	if(GetLocalVar("control") == 1)
+	{
+		if(GetLocalVar("fuel") == 0 && GetLocalVar("key") == 0)
+		{
+			AddSubTitleTrans("01_10_small_shaft", "EventNoFuelNoKey", 2.7f);
+			AddNotebookTask("01_10_need_key","PersonalNotes", "01_10_need_key");
+		}
+	
+		if(GetLocalVar("fuel") == 1 && GetLocalVar("key") == 0 )
+		{
+			AddSubTitleTrans("01_10_small_shaft", "EventYesFuelNoKey", 3.8f);
+			AddNotebookTask("01_10_need_key","PersonalNotes", "01_10_need_key");
+		}
+	
+		if(GetLocalVar("fuel") == 0 && GetLocalVar("key") == 1)
+			AddSubTitleTrans("01_10_small_shaft", "EventNoFuelYesKey", 2.7f);
+	
+		if(GetLocalVar("fuel") == 1 && GetLocalVar("key") == 1 && GetLocalVar("keyturned") == 0)
+			AddSubTitleTrans("01_10_small_shaft", "EventYesFuelYesKey", 2.7f);
+		
+		if(GetLocalVar("fuel") == 1 && GetLocalVar("key") == 1 && GetLocalVar("keyturned") == 1)
+		{		
+			//MOVE MACHINE FORWARD
+		}
+	}
+}
+/*Turn Ignition key functions
+ */
+void InteractKey01(string asEntity)
+{
+	if(GetLocalVar("key") == 1)
+		{
+		//Turn key but no power
+		if(GetLocalVar("control") == 0 && GetLocalVar("fuel") == 1)
+		{
+			SetGameEntityActive("keystatic1",false);
+			SetGameEntityActive("keystatic2",true);
+			
+			CreateSoundEntity("keyturn","key_turn", "keyin");
+			
+			CreateTimer("turnkey1", 1.5f, "TurnKey01",false); //To turn back key
+					
+			AddSubTitleTrans("01_10_small_shaft", "EventKeyInNoPower", 2.7f);
+		}
+		//Turn key but no fuel
+		if(GetLocalVar("control") == 1 && GetLocalVar("fuel") == 0)
+		{
+			SetGameEntityActive("keystatic1",false);
+			SetGameEntityActive("keystatic2",true);
+			
+			PlaySoundEntity("fail",false);
+				
+			CreateSoundEntity("keyturn","key_turn", "keyin");
+			
+			CreateTimer("turnkey1", 1.3f, "TurnKey01",false); //To turn back key
+			
+			AddSubTitleTrans("01_10_small_shaft", "EventKeyInNoFuel", 3.2f);
+			
+			AddNotebookTask("01_10_need_gas","PersonalNotes", "01_10_need_gas");
+		}
+		//Turn key in vain
+		if(GetLocalVar("control") == 0 && GetLocalVar("fuel") == 0)
+		{
+			SetGameEntityActive("keystatic1",false);
+			SetGameEntityActive("keystatic2",true);
+			
+			CreateSoundEntity("keyturn","key_turn", "keyin");
+			
+			CreateTimer("turnkey1", 1.8f, "TurnKey01",false); //To turn back key
+			
+			AddSubTitleTrans("01_10_small_shaft", "EventKeyInNothing", 1.8f);
+		}
+		//Turn key and start machine
+		if(GetLocalVar("control") == 1 && GetLocalVar("fuel") == 1 && GetLocalVar("keyturned")==0)
+		{	
+			SetLocalVar("keyturned", 1);
+			
+			SetGameEntityActive("keystatic1",false);
+			SetGameEntityActive("keystatic2",true);
+			
+			PlaySoundEntity("start",false);
+	
+			CreateSoundEntity("keyturn","key_turn", "keyin");
+			
+			SetObjectInteractMode("contact01","Static");
+			
+			AddSubTitleTrans("01_10_small_shaft", "EventKeyTurned", 2.5f);
+			
+			SetLampLit("machine",true,true);
+			
+			StopSoundEntity("machine_idle",false);
+			StopSoundEntity("machine_run",false);
+			
+			CreateTimer("idlesound1", 1, "IdleSound01",false);
+		}
+	}
+	else
+	{
+		AddSubTitleTrans("01_10_small_shaft", "EventShouldPlaceKey", 2);
+		
+		CreateTimer("nokey1", 2, "NoKey01",false);
+	}
+	
+	RemoveEntityCallback("PlayerInteract","keyin");	
+}
+void TurnKey01(string asTimer)
+{
+	SetGameEntityActive("keystatic2",false);
+	SetGameEntityActive("keystatic1",true);
+	
+	CreateSoundEntity("keyback","key_turn_back", "keyin");
+	
+	AddEntityCallback("PlayerInteract","keyin","InteractKey01");
+	
+	DestroyTimer("turnkey1");
+}
+void NoKey01(string asTimer)
+{
+	AddEntityCallback("PlayerInteract","keyin","InteractKey01");
+	
+	DestroyTimer("nokey1");
+}
+//STOP USING CONTROL PANEL//
+////////////////////////////
+
+
+////////////////////////////
+//START PREPAIRING MACHINE//
+void FillFuel01(string asItem, string asEntity)
+{
+	if(GetGlobalVar("gasolinebrute") == 1)
+	{
+		SetLocalVar("fuel", 1);
+	
+		CreateSoundEntity("fuels","interact_fuel_pour", "fuelin");
+	
+		CreateTimer("sounddelay1", 1.1f, "SoundDelay01",false);
+		
+		CreateTimer("radiotimer1", 7.5f, "RadioTimer01",false); //RADIO MESSAGE
+		
+		RemoveItem("gasoline");
+		
+		RemoveNotebookTask("01_10_need_gas");
+	}
+	else
+	{
+		AddMessageTrans("01_10_small_shaft", "EventForceGasoline");	
+	}
+}
+void SoundDelay01(string asTimer)
+{
+	AddSubTitleTrans("01_10_small_shaft", "EventFillFuel", 3);
+	
+	DestroyTimer("sounddelay1");
+}
+void UseKey01(string asItem, string asEntity)
+{
+	//Inserts the key but power is needed
+	if(GetLocalVar("control") == 0 && GetLocalVar("fuel") == 0)
+	{
+		SetLocalVar("key", 1);
+		
+		SetGameEntityActive("keystatic1",true);
+		
+		//AddSubTitleTrans("01_10_small_shaft", "EventKeyInNoPowerNoFuel", 3);
+		AddSubTitleTrans("01_10_small_shaft", "EventKeyInNoPower", 3);
+	}
+	//Inserts the key but power is needed
+	else if(GetLocalVar("control") == 0 && GetLocalVar("fuel") == 1)
+	{
+		SetLocalVar("key", 1);
+		
+		SetGameEntityActive("keystatic1",true);
+		
+		AddSubTitleTrans("01_10_small_shaft", "EventKeyInNoPower", 3);
+	}
+	//Inserts the key but fuel is needed
+	else if(GetLocalVar("control") == 1 && GetLocalVar("fuel") == 0)
+	{
+		SetLocalVar("key", 1);
+		
+		SetGameEntityActive("keystatic1",true);
+		
+		AddSubTitleTrans("01_10_small_shaft", "EventKeyInNoFuel", 3);
+		
+		AddNotebookTask("01_10_need_gas","PersonalNotes", "01_10_need_gas");
+	}
+	//Starts the machine directly if player fixed everything before using key.
+	else if(GetLocalVar("control") == 1 && GetLocalVar("fuel") == 1)
+	{
+		SetLocalVar("key", 1);
+		SetLocalVar("keyturned", 1);
+		
+		CreateSoundEntity("keyturn","key_turn", "keyin");
+		
+		PlaySoundEntity("start",false);
+		
+		SetGameEntityActive("keystatic1",false);
+		SetGameEntityActive("keystatic2",true);
+		
+		SetObjectInteractMode("contact01","Static");
+		
+		SetLampLit("machine",true,true);
+		
+		StopSoundEntity("machine_idle",false);
+		StopSoundEntity("machine_run",false);
+		
+		AddSubTitleTrans("01_10_small_shaft", "EventKeyTurned", 2.5f);
+		
+		CreateTimer("idlesound2", 1, "IdleSound02",false);
+	}
+	
+	CreateSoundEntity("keyin","key_insert", "keyin");
+	
+	SetGameEntityDescriptionOnceTrans("keyin","","");
+	
+	RemoveItem("machinekey");
+	
+	RemoveNotebookTask("01_10_need_key");
+}
+//STOP PREPAIRING MACHINE//
+///////////////////////////
+
+
+//////////////////
+//MACHINE SOUNDS//
+void IdleSound01(string asTimer)
+{
+	FadeInSoundEntity("machine_idle", 4);
+	
+	DestroyTimer("idlesound1");
+}
+void IdleSound02(string asTimer)
+{
+	FadeInSoundEntity("machine_idle", 4);
+	
+	DestroyTimer("idlesound2");
+}
+//STOP MACHINE SOUNDS//
+///////////////////////
+
+
+////////////////////////////
+//START BREAK WALLS
+void OnMachineSmash(string asParent, string asChild)
+{
+	if(GetLocalVar("machinestate")==1)
+	{
+		string sName = "wall0"+GetGameEntityVar(asParent,"num");
+		SetEntityHealth(sName, 0);
+		//Print("Breaking wall "+sName+"\n");
+		
+		StartScreenShake(0.04, 1,0.1,0.4);
+		
+		RemoveEntityCollideCallback("During",asParent,asChild);
+	}
+}
+//STOP BREAK WALLS
+///////////////////////////
+
+
+///////////////////////
+//START RADIO MESSAGE//
+void RadioTimer01(string asTimer)
+{
+	PlayGuiSound("item_radio_noise", 0.9f);
+	
+	AddSubTitleTrans("Radio", "Start", 1.1f);
+		
+	CreateTimer("radiotimer2", 1.1f, "RadioTimer02",false);
+	
+	DestroyTimer("radiotimer1");
+}
+void RadioTimer02(string asTimer)
+{
+	AddRadioMessage("Radio","Red 7.01","voice_red_07_part1.ogg");
+	AddRadioMessage("Radio","Red 7.02","voice_red_07_part2.ogg");
+	AddRadioMessage("Radio","Red 7.03","voice_red_07_part3.ogg");
+	
+	DestroyTimer("radiotimer2");
+}
+//STOP RADIO MESSAGE//
+//////////////////////
+
+
+//////////////////////
+//START HELP MESSAGE//
+void RemoveHelp(string asTimer)
+{
+	AddSubTitleTrans("01_10_small_shaft", "EventFoundWallHole", 3);
+	
+	RemoveNotebookTask("01_07_red_directions");
+	
+	DestroyTimer("removehelp");
+}
+//STOP HELP MESSAGE//
+/////////////////////
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	SetMapGameNameTrans("SaveNames", "level01_10_small_shaft");
+	
+
+	//---- AREA INIT ------------
+	SetupStickArea("stickwall", 		//Name of the area
+			true, 			//If it is possible to detach the object
+			true, true,		//If the body should 1) moved 2)rotated into place.
+			false,			//If the centre must be in the area
+			0,			//Time for setting pose, 0 = instant.
+			"metal_drawer_min",
+			"metal_drawer_min",	//Attach and Detach Sound
+			"particle_spark_burst",
+			"particle_spark_burst", //Attach and Detach particle system
+			"AttachWall",
+			"DetachWall");		//Attach and Detach callback function
+
+	SetupStickArea("stickpanel", 		//Name of the area
+			true, 			//If it is possible to detach the object
+			true, true,		//If the body should 1) moved 2)rotated into place.
+			false,			//If the centre must be in the area
+			0,			//Time for setting pose, 0 = instant.
+			"metal_drawer_min",
+			"metal_drawer_min",	//Attach and Detach Sound
+			"particle_spark_burst",
+			"particle_spark_burst", //Attach and Detach particle system
+			"AttachPanel",
+			"DetachPanel");		//Attach and Detach callback function
+
+	SetAreaCustomIcon("keyin", "Active");
+	
+	
+	//---- AUDIO INIT ------------
+	StopSoundEntity("fail",false);
+	StopSoundEntity("start",false);
+	
+	
+	//---- ENTITY INIT ------------
+	/*Gives the cable a slightly less static look
+	 */
+	AddBodyImpulse("contact01_joint5","world",6,0,0);
+	AddBodyImpulse("contact01_joint3","world",4,2,0);
+	AddBodyImpulse("contact01_joint4","world",2,0,4);
+	
+	SetGameEntityActive("keystatic1",false);
+	SetGameEntityActive("keystatic2",false);
+	
+	SetLampLit("machine",false,false);
+	
+	//Init breakable walls
+	for(int i=1; i<=3; ++i)
+	{
+		AddEntityCollideCallback("During","wallarea0"+i,"machine","OnMachineSmash");
+		CreateGameEntityVar("wallarea0"+i,"num",i);
+	}
+	
+	
+	//---- INTERACT INIT ------------
+	AddUseCallback("gasoline", "fuelin", "FillFuel01");
+	AddUseCallback("gasoline", "machine", "FillFuel01");
+	AddUseCallback("machinekey", "keyin", "UseKey01");
+	AddUseCallback("machinekey", "Controlltable01", "UseKey01");
+	
+	AddEntityCallback("PlayerInteract","keyin","InteractKey01");
+	
+	SetJointCallback("stick01_joint1","OnMax", "LeverMax01");
+	SetJointCallback("stick01_joint1","OnMin", "LeverMax01");
+	
+	
+	//---- LIGHT INIT ------------
+	SetLampLit("Controlltable01", false, false);
+	
+	
+	//---- LINK INIT ------------
+	SetupLink(	"link01", //Link name
+			"level01_07_lead_mine_shafts_C.dae", //New map
+			"link05", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+	SetupLinkLoadText("link02", //Link name
+			"level01_13_A_iron_mine_shafts.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f,//Fade out and in time (seconds).		
+			"LoadTexts", "01_10_to_01_13"); //Load text (cat and entry)
+	
+	
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("machine","01_10_small_shaft","DescMachine");
+	SetGameEntityDescriptionOnceTrans("Controlltable01","01_10_small_shaft","DescPanel");
+	SetGameEntityDescriptionOnceTrans("stick01","01_10_small_shaft","DescLever");
+	SetGameEntityDescriptionOnceTrans("contact01","01_10_small_shaft","DescCable");
+	SetGameEntityDescriptionOnceTrans("powerarea","01_10_small_shaft","DescPower");
+	SetGameEntityDescriptionOnceTrans("fuelin","01_10_small_shaft","DescFuelIn");
+	SetGameEntityDescriptionOnceTrans("keyin","01_10_small_shaft","DescKeyIn");
+	SetGameEntityDescriptionOnceTrans("desctransformer","01_10_small_shaft","DescTransformer");
+	SetGameEntityDescriptionOnceTrans("descrubble","01_10_small_shaft","DescRubble");
+	
+	
+	//--- SPECIAL TIMER ----
+	CreateTimer("removehelp", 1.5f, "RemoveHelp",false);
+	
+	
+	//---- SAVE INIT ------------
+	SetupSaveArea("save01","Save", "Flashback03","");
+	
+	
+	//---- VARIABLE INIT ------------
+	CreateLocalVar("wattach",0);	//Check if cable attached to wall
+	CreateLocalVar("pattach",0);	//Check if cable attached to panel
+	CreateLocalVar("control",0);	//IS there power in the panel?
+	CreateLocalVar("fuel",0);	//Is there any fuel in the machine?
+	CreateLocalVar("key",0);	//Is the key inserted?
+	CreateLocalVar("keyturned",0);	//Is the key turned?
+	CreateLocalVar("machinestate",0);//State of the machine
+	CreateLocalVar("levermess",0);//Has a message been shown by lever
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//---- MAP INIT ------------
+	PlayGameMusic("penumbra_music_E1_A5", 0.8f,0.4f,true, 0);
+	
+	PreloadSound("lm_digger_run.snt");
+	
+	SetAmbientColor(0.1,0.1,0.1);
+	
+	SetSkyboxActive(false);
+	SetSkybox("stevecube");	
+	
+	SetFogActive(false);
+	SetFogCulling(false);
+	SetFogProperties(16, //The distance at which fog start
+			30,  //The distance at which fog has reach max intensity
+			0.0,0.0,0 //Color of fog (r,g,b)
+			);
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+	//////////////////////////////////
+	//Check lever angle
+	if(GetLocalVar("control") == 1 && GetLocalVar("fuel") == 1 && GetLocalVar("key") == 1 && GetLocalVar("keyturned") == 1)
+	{
+		float fAngle = GetJointProperty("stick01_joint1","Angle");
+	
+		if(fAngle < -20)
+		{
+			AddBodyForce("machine","Local",0,0,4000);
+			if(GetLocalVar("machinestate")!=1)
+			{
+				ChangeEntityAnimation("machine","Forward",true);		
+			
+				SetLocalVar("machinestate",1);
+				
+				FadeInSoundEntity("machine_run", 2);
+				FadeOutSoundEntity("machine_idle", 1);
+			}
+		}
+		else if(fAngle > 20)
+		{
+			AddBodyForce("machine","Local",0,0,-4000);
+			if(GetLocalVar("machinestate")!=2)
+			{
+				ChangeEntityAnimation("machine","Backward",true);
+				
+				SetLocalVar("machinestate",2);
+				
+				FadeInSoundEntity("machine_run", 2);
+				FadeOutSoundEntity("machine_idle", 1);
+			}
+			
+			
+		}
+		else
+		{
+			if(GetLocalVar("machinestate")!=0)
+			{
+				ChangeEntityAnimation("machine","Off",true);
+				
+				SetLocalVar("machinestate",0);
+				
+				FadeInSoundEntity("machine_idle", 2);
+				FadeOutSoundEntity("machine_run", 1);
+			}
+		}
+	}
+	
+}

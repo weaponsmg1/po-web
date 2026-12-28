@@ -1,0 +1,33 @@
+<ENTITY>
+	<MAIN 
+		Name="boat_bed" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<SUBMESH
+		Name="boatbed"
+		MaterialFile="boat_bed"
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "false"
+		Material="Wood"
+		Mass="30"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "boat_bed"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Push"
+	/>
+	
+</ENTITY>

@@ -1,0 +1,61 @@
+<ENTITY>
+	<MAIN 
+		Name="office_folderholder" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "holderShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Paper_Box"
+		Mass="1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		MaxLinearSpeed = "8"
+		BlocksSound = "false"
+	/>
+	
+	<PHYSICS
+		SubName = "pCubeShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Paper"
+		Mass="0.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.1"
+		MaxLinearSpeed = "2"
+		BlocksSound = "false"
+	/>
+	
+	<PHYSICS
+		SubName = "folderShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Paper"
+		Mass="0.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.1"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+	/>
+	
+	
+	
+	<GRAPHICS
+		ModelFile = "office_folderholder"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		
+		ForceMul = "2"
+		UseNormalMass = "true"
+	/>
+	
+</ENTITY>

@@ -1,0 +1,528 @@
+///////////////////////
+//START RADIO MESSAGE//
+void PickSaw01(string asItem)
+{
+	//CreateTimer("radiotimer1", 5, "RadioTimer01",false);
+	
+	PlayGuiSound("horror_deep_thump", 0.6f);
+	
+	AutoSave();
+}
+void RadioTimer01(string asTimer)
+{
+	PlayGuiSound("item_radio_noise", 0.9f);
+	
+	AddSubTitleTrans("Radio", "Start", 1.1f);
+		
+	CreateTimer("radiotimer2", 1.1f, "RadioTimer02",false);
+	
+	DestroyTimer("radiotimer1");
+}
+void RadioTimer02(string asTimer)
+{
+	AddRadioMessage("Radio","Red 2.01","voice_red_02_part1.ogg");
+	AddRadioMessage("Radio","Red 2.02","voice_red_02_part2.ogg");
+	
+	SetRadioOnEndCallback("RadioOver");
+	
+	DestroyTimer("radiotimer2");
+}
+void RadioOver()
+{
+	CreateTimer("radioover2", 2, "RadioOver02",false);
+}
+void RadioOver02(string asTimer)
+{	
+	AddRadioMessage("Radio","Red 2.03","voice_red_02_part3.ogg");
+}
+//STOP RADIO MESSAGE//
+//////////////////////
+
+
+///////////////////////
+//START SAW BEAM DOOR//
+void UseSaw01(string asItem, string asEntity)
+{		
+	SetPlayerActive(false);
+	SetWideScreenActive(true);
+	
+	CreateSoundEntity("sawsound","interact_wood_saw", "woodbeam2");
+	
+	CreateParticleSystem("sawparticle1", "particle_dust_wood", "woodbeam1", 1, 1, 1);
+	
+	CreateTimer("timer1", 1, "Timer01",false);
+	CreateTimer("timer2", 2, "Timer02",false);
+	CreateTimer("timer3", 3.2f, "Timer03",false);
+	CreateTimer("timer4", 5.8f, "Timer04",false);
+	
+	CreateTimer("horrortimer1", 11.5f, "HorrorTimer01",false);
+	
+	//Remove callbacks and task
+	RemoveEntityCallback("PlayerInteract","wiredoor");
+	RemoveEntityCallback("PlayerExamine","wiredoor");
+	
+	SetGameEntityDescriptionOnceTrans("wiredoor","","");
+	
+	RemoveNotebookTask("01_07_beam_door");
+}
+void Timer01(string asTimer)
+{
+	StartPlayerLookAt("woodlook1",1, 1);
+	
+	CreateParticleSystem("sawparticle2", "particle_dust_wood", "woodbeam2", 1, 1, 1);
+	KillParticleSystem("sawparticle1");
+	
+	DestroyTimer("timer1");
+}
+void Timer02(string asTimer)
+{
+	StartPlayerLookAt("woodlook1",1, 1);
+	
+	CreateParticleSystem("sawparticle3", "particle_dust_wood", "woodbeam3", 1, 1, 1);
+	KillParticleSystem("sawparticle2");
+	
+	DestroyTimer("timer2");
+}
+void Timer03(string asTimer)
+{
+	StartPlayerLookAt("woodbeam3",1, 1);
+	KillParticleSystem("sawparticle3");
+	
+	DestroyTimer("timer3");
+}
+void Timer04(string asTimer)
+{
+	SetWideScreenActive(false);
+	StopPlayerLookAt();
+	SetPlayerActive(true);
+
+	CreateSoundEntity("breaksound","interact_wood_break", "woodbeam2");
+	
+	SetDoorLocked("wiredoor", false);
+	
+	SetGameEntityActive("beam1",false);
+	SetGameEntityActive("beam2",true);
+	
+	AddBodyImpulse("beam2_pieceShape1", "local" ,1,2,0);
+	AddBodyImpulse("beam2_pieceShape2", "local" ,2,1,0);
+	
+	//SetGameEntityActive("dog04",true);
+	
+	//PlaySoundEntity("oddamb1",false);
+	
+	SetGlobalVar("sawdoor", 1);
+	
+	DestroyTimer("timer4");
+	
+	//Skip this and save in C
+	//AutoSave();
+}	
+
+void HorrorTimer01(string asTimer)
+{
+	PlayGuiSound("horror_1_rock_worm", 0.9f);
+	
+	StartScreenShake(0.02f, 0.2f,2,0.8f);
+	
+	CreateParticleSystemOnCamera("player_ps_horror","particle_horror_dust");
+}
+//START SAW BEAM DOOR//
+///////////////////////
+
+////////////////////////
+//START BEAM DOOR TASK
+
+void AddBeamDoorTask(string asEntity)
+{
+	AddNotebookTask("01_07_beam_door","PersonalNotes", "01_07_beam_door");
+}
+
+//END BEAM DOOR TASK
+////////////////////////
+
+
+////////////////////////
+//START LOCKED STORAGE//
+void StorageLocked01(string asEntity)
+{
+	//AddSubTitleTrans("01_07_lead_mine_shafts", "EventStorageLocked", 4.1f);
+	AddMessageTrans("01_07_lead_mine_shafts", "EventStorageLocked");
+	AddNotebookTask("01_07_storage_locked","PersonalNotes", "01_07_storage_locked");
+	
+	PlayGuiSound("interact_locked_metal_door", 0.8f);
+	
+	if(GetLocalVar("radiosecond")==1)
+	{
+		CreateTimer("radio2timer1", 3.5f, "@Radio02Timer01",true);
+		
+		SetLocalVar("radiosecond",2);
+	}
+	
+	if(GetGlobalVar("new_storage_room_door_checked")==0)
+	{
+		SetGlobalVar("new_storage_room_door_checked",1);
+	}
+}
+/*void Radio02Timer01(string asTimer)
+{
+	PlayGuiSound("item_radio_noise", 0.9f);
+	
+	AddSubTitleTrans("Radio", "Start", 1.1f);
+		
+	CreateTimer("radio2timer2", 1.1f, "@Radio02Timer02",true);
+	
+	DestroyTimer("radio2timer1");
+}
+void Radio02Timer02(string asTimer)
+{
+	AddRadioMessage("Radio","Red 3.01","voice_red_03_part1.ogg");
+	AddRadioMessage("Radio","Red 3.02","voice_red_03_part2.ogg");
+	AddRadioMessage("Radio","Red 3.03","voice_red_03_part3.ogg");
+	
+	SetRadioOnEndCallback("@ComplicatedRadio");
+	
+	//CreateTimer("radio3timer1", 55, "Radio03Timer01",false);
+	
+	//CreateTimer("activateradioareas1", 38, "ActivateRadioAreas01",false);
+	
+	DestroyTimer("radio2timer2");
+}
+void Radio03Timer01(string asTimer)
+{
+	PlayGuiSound("item_radio_noise", 0.9f);
+	
+	AddSubTitleTrans("Radio", "Start", 1.1f);
+		
+	CreateTimer("radio3timer2", 1.1f, "Radio03Timer02",false);
+	
+	DestroyTimer("radio3timer1");
+}
+void Radio03Timer02(string asTimer)
+{
+	AddRadioMessage("Radio","Red 4.01","voice_red_04_part1.ogg");
+	AddRadioMessage("Radio","Red 4.02","voice_red_04_part2.ogg");
+	
+	PlayGuiSound("item_radio_noise", 0.8f);
+	
+	SetLocalVar("radiosecond",2);
+	
+	DestroyTimer("radio3timer2");
+}
+void ActivateRadioAreas01(string asTimer)
+{
+	if(GetLocalVar("radiosecond") ==1)
+	{
+		for(int i=1;i<=4;i++)
+			SetGameEntityActive("triggerradio"+i, true);
+		
+		DestroyTimer("activateradioareas1");
+	}
+}*/
+
+/*Make sure Radio03 is played before player leaves level
+ */
+void TriggerRadio03(string asParent, string asChild)
+{
+	if(GetLocalVar("radiosecond") ==0)
+	{
+		SetLocalVar("radiosecond",1);
+		
+		DestroyTimer("radio3timer1");
+	}
+	
+	for(int i=1;i<=2;i++)
+		SetGameEntityActive("triggerradio"+i, false);
+}
+//STOP LOCKED STORAGE//
+///////////////////////
+
+
+//////////////////
+//START DOG DIES//
+void DogDie(string asEntity)
+{
+	if(StringContains(asEntity, "dog01"))
+		CreateTimer("horrortimer2", 6, "HorrorTimer02",false);
+	if(StringContains(asEntity, "dog02"))
+		CreateTimer("horrortimer2", 8, "HorrorTimer02",false);
+	if(StringContains(asEntity, "dog03"))
+		CreateTimer("horrortimer2", 10, "HorrorTimer02",false);
+		
+	SetEnemyDeathCallback("dog01","");
+	SetEnemyDeathCallback("dog02","");
+	SetEnemyDeathCallback("dog03","");
+}
+
+void HorrorTimer02(string asTimer)
+{
+	PlayGuiSound("horror_2_rock_worm", 0.8f);
+	
+	StartScreenShake(0.015f, 0.2f,1.5f,0.7f);
+	
+	CreateParticleSystemOnCamera("player_ps_horror","particle_horror_dust");
+}
+//STOP DOG DIES//
+/////////////////
+
+
+/*
+////////////////////////////
+//START FOUND HOLE IN WALL//
+void HoleInWall(string asParent, string asChild)
+{
+	AddSubTitleTrans("01_07_lead_mine_shafts", "EventFoundHoleInWall", 4);
+	
+	RemoveNotebookTask("01_07_red_directions");
+	
+	RemoveEntityCollideCallback("Enter","Player","holeinwall1");
+	RemoveEntityCollideCallback("Enter","Player","holeinwall2");
+}
+//STOP FOUND HOLE IN WALL//
+///////////////////////////
+*/
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	//---- MAP INIT ------------
+	SetMapGameNameTrans("SaveNames", "level01_07_lead_mine_shafts_B");
+	
+	PreloadSound("item_radio_noise");
+
+	
+	//---- AREA INIT ------------
+	//for(int i=1;i<=2;i++)
+			//SetGameEntityActive("triggerradio"+i, false);
+	for(int i=1;i<=2;i++)
+		AddEntityCollideCallback("Enter","Player","triggerradio"+i,"TriggerRadio03");
+		
+	//AddEntityCollideCallback("Enter","Player","holeinwall1","HoleInWall");
+	//AddEntityCollideCallback("Enter","Player","holeinwall2","HoleInWall");
+	
+	//---- AUDIO INIT ------------
+	StopSoundEntity("oddamb1",false);
+	
+	
+	//---- ENTITY INIT ------------
+	AddEntityCallback("PlayerInteract","wiredoor","AddBeamDoorTask");
+	AddEntityCallback("PlayerExamine","wiredoor","AddBeamDoorTask");
+	
+	
+	//---- ENEMY INIT ------------
+	//SetGameEntityActive("dog02",false);
+	//SetGameEntityActive("dog03",false);
+	
+	AddEnemyPatrolNode("dog01","Node217",5,"");
+	AddEnemyPatrolNode("dog01","Node749",3,"");
+	AddEnemyPatrolNode("dog01","Node164",8,"");
+	AddEnemyPatrolNode("dog01","Node165",3,"");
+	AddEnemyPatrolNode("dog01","Node211",1,"");
+	AddEnemyPatrolNode("dog01","Node207",0.5f,"");
+	AddEnemyPatrolNode("dog01","Node210",3,"");
+	
+	
+	AddEnemyPatrolNode("dog02","Node242",3,"");
+	AddEnemyPatrolNode("dog02","Node244",4,"");
+	AddEnemyPatrolNode("dog02","Node192",6,"");
+	AddEnemyPatrolNode("dog02","Node170",1,"");
+	AddEnemyPatrolNode("dog02","Node179",3,"");
+	AddEnemyPatrolNode("dog02","Node190",4,"");
+	AddEnemyPatrolNode("dog02","Node176",6,"");
+	AddEnemyPatrolNode("dog02","Node192",3,"");
+	
+	AddEnemyPatrolNode("dog03","Node380",4,"");
+	AddEnemyPatrolNode("dog03","Node365",2,"");
+	AddEnemyPatrolNode("dog03","Node364",3,"");
+	AddEnemyPatrolNode("dog03","Node323",3,"");
+	AddEnemyPatrolNode("dog03","Node321",6,"");
+	AddEnemyPatrolNode("dog03","Node317",5,"");
+
+	
+	//---- ENTITY INIT ------------
+	SetDoorLocked("wiredoor", true);
+	
+	SetGameEntityActive("beam2",false);
+	
+	SetEnemyDeathCallback("dog01","DogDie");
+	SetEnemyDeathCallback("dog02","DogDie");
+	SetEnemyDeathCallback("dog03","DogDie");
+	
+	
+	//SetGameEntityActive("dog02",false);
+	//SetGameEntityActive("dog03",false);
+	
+
+	//---- LIGHT INIT ------------
+		SetAmbientColor(0.18,0.18,0.19);
+		
+		/*Turn ON all lights if generator is running
+		*/
+		for(int i=1;i<=4;i++)
+		{
+			SetLampLit("searchfade0"+i, true, true);
+		}
+		for(int i=1;i<=8;i++)
+		{
+			SetLampLit("tunnelfade0"+i, true, true);
+		}
+		for(int i=1;i<=2;i++)
+		{
+			SetLampLit("flourfade0"+i, true, true);
+		}
+		SetLampLit("fadelight5", true, true);
+		
+		for(int i=1;i<=4;i++)
+		{
+			PlaySoundEntity("light"+i,false);
+		}
+		//Special radius on certain lights + some "broke"//
+		for(int i=1;i<=4;i++)
+		{
+			FadeLight3D("fadelight"+i+"_light1", 1,0.809,0.601,0.6, 0.9,0.1);
+		}
+		FadeLight3D("fadelight5_pointLight1", 0.967,1,0.809,0.6, 3.6,0.1);
+	
+		for(int i=1;i<=8;i++)
+		{
+		SetLight3DFlickerActive("lightbroke"+i+"_light1",true);	
+		SetLight3DFlicker("lightbroke"+i+"_light1",
+			0,0,0,0, //Color
+			0, //Radius
+			0.3, 4, "wm_electric_spark", "particle_spark_burst",
+			0.3, 4, "","",
+			false, 0,0);
+		}
+	
+	
+	//---- INTERACT INIT ------------
+	AddUseCallback("saw01", "wiredoor", "UseSaw01");
+	AddPickupCallback("saw01", "PickSaw01");
+	
+	
+	//---- LINK INIT ------------
+	SetupLink(	"link02", //Link name
+			"level01_09_generator_room.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+	SetupLink(	"link03", //Link name
+			"level01_08_water_cave.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+	SetupLink(	"link05", //Link name
+			"level01_10_small_shaft.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).	
+	
+	SetupLink(	"linkx1", //Link name
+			"level01_07_lead_mine_shafts_A.dae", //New map
+			"linkx1", //Positon on new map
+			"door_metal_boat_open","door_metal_boat_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).			
+	
+	SetupLink(	"linkx2", //Link name
+			"level01_07_lead_mine_shafts_A.dae", //New map
+			"linkx2", //Positon on new map
+			"door_metal_boat_open","door_metal_boat_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).	
+	
+	SetupLink(	"linkx3", //Link name
+			"level01_07_lead_mine_shafts_C.dae", //New map
+			"linkx1", //Positon on new map
+			"door_metal_boat_open","door_metal_boat_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).		
+		
+					
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("wiredoor","01_07_lead_mine_shafts","DescWiredoor");
+	SetGameEntityDescriptionOnceTrans("gate01","01_07_lead_mine_shafts","DescGate01");
+	SetGameEntityDescriptionOnceTrans("descmachine","01_07_lead_mine_shafts","DescMachine01");
+	SetGameEntityDescriptionOnceTrans("descstairs1","01_07_lead_mine_shafts","DescStairs01");
+	SetGameEntityDescriptionOnceTrans("descstairs2","01_07_lead_mine_shafts","DescStairs02");
+	SetGameEntityDescriptionOnceTrans("descthing1","01_07_lead_mine_shafts","DescThing01");
+	SetGameEntityDescriptionOnceTrans("descthing2","01_07_lead_mine_shafts","DescThing02");
+	SetGameEntityDescriptionOnceTrans("descmap","01_07_lead_mine_shafts","DescMap");
+	SetGameEntityDescriptionOnceTrans("descshelfs","01_07_lead_mine_shafts","DescShelfs01");
+	SetGameEntityDescriptionOnceTrans("descshelfbook","01_07_lead_mine_shafts","DescShelfBook");
+	SetGameEntityDescriptionOnceTrans("descshelfbackup","01_07_lead_mine_shafts","DescShelfBackup");
+	for(int i=5;i<=13;i++)
+		SetGameEntityDescriptionOnceTrans("gas0"+i,"01_07_lead_mine_shafts","DescGasCan");
+	
+	//---- VARIABLES ------------
+	CreateLocalVar("radiosecond",0);
+	
+	//---- EVENTS ------------
+	CreateTimer("radiotimer1", 5, "RadioTimer01",false);
+	
+	
+	
+	AutoSave();
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//---- LINK INIT -------------
+	if(GetGlobalVar("new_storage_room_door_open") == 1)
+	{
+		SetupLink(	"link04", //Link name
+		"level01_11_new_storage_room.dae", //New map
+		"link01", //Positon on new map
+		"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+		0.5f , 0.5f);//Fade out and in time (seconds).	
+		
+		RemoveEntityCallback("PlayerInteract","link04");
+		
+		AutoSave();
+	}
+	else
+	{
+		AddEntityCallback("PlayerInteract","link04","StorageLocked01");
+	}
+	
+	
+	//---- MAP INIT ------------
+	PlayGameMusic("penumbra_music_E1_A7", 0.7f,0.4f,true, 0);
+	
+	SetSkyboxActive(false);
+	SetSkybox("");	
+	
+	SetFogActive(true);
+	SetFogCulling(true);
+	SetFogProperties(8, //The distance at which fog start
+			28,  //The distance at which fog has reach max intensity
+			0,0,0 //Color of fog (r,g,b)
+			);
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is unloaded */
+void OnExit()
+{
+	/*It's here incase player some how would manage to leave level 
+	  without triggering last radio message
+	 */
+	if(GetLocalVar("radiosecond")==1)
+	{
+		CreateTimer("radio2timer1", 2.5f, "@Radio02Timer01",true);
+		
+		SetLocalVar("radiosecond",2);
+	}
+}

@@ -1,0 +1,65 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_cart" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "cartShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Metal_Cart"
+		Mass="40"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.01"
+		LinearDamping = "0.01"
+		MaxAngularSpeed = "0"
+		MaxLinearSpeed = "0"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	<PHYSICS
+		SubName = "wheel0Shape1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Metal_Cart"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.01"
+		LinearDamping = "0.01"
+		MaxAngularSpeed = "0"
+		MaxLinearSpeed = "0"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	<PHYSICS
+		SubName = "wheel0Shape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Metal_Cart"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.9"
+		LinearDamping = "0.9"
+		MaxAngularSpeed = "0"
+		MaxLinearSpeed = "0"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+
+
+	<GRAPHICS
+		ModelFile = "modern_mine_cart"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Push"
+		MaxInteractDist = "1.5"
+		CanBePulled = "false"
+	/>
+	
+</ENTITY>

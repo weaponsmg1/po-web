@@ -1,0 +1,94 @@
+<ENTITY>
+	<MAIN 
+		Name="water_cave_wall_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "pCubeShape1"
+		Collides = "false"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+	<PHYSICS
+		SubName = "pCubeShape2"
+		Collides = "false"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+	<PHYSICS
+		SubName = "pCubeShape3"
+		Collides = "false"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+<PHYSICS
+		SubName = "pCubeShape4"
+		Collides = "false"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+
+
+<PHYSICS
+		SubName = "pCubeShape5"
+		Collides = "false"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+
+
+	<GRAPHICS
+		ModelFile = "water_cave_wall_broken.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"	
+	/>
+	
+</ENTITY>

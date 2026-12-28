@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Additive" PhysicsMaterial="Glass" UseAlpha="False" DepthTest="True" Value="1" />
+  <TextureUnits>
+    <Diffuse File="item_glass_container.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

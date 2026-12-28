@@ -1,0 +1,39 @@
+<ENTITY>
+	<MAIN 
+		Name="item_map_folder" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Paper"
+		Mass="1.2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_map_folder"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		ImageFile ="inventory_map_folder.bmp"
+		NameCat="Items" NameEntry ="MapFolder"
+		DescCat="Items" DescEntry ="MapFolderDesc"
+		
+		ItemType = "Normal"
+		
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_note"
+	/>
+	
+</ENTITY>

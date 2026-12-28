@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="gui_notebook_open" StartSound="" StopSound="" />
+  <PROPERTIES Volume="0.22" MinDistance="10" MaxDistance="10" Random="1" Interval="0" FadeEnd="False" FadeStart="False" Stream="False" Loop="False" Use3D="False" Blockable="False" BlockVolumeMul="0.5" Priority="0" />
+</SOUNDENTITY>

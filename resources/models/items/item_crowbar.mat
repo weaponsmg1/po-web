@@ -1,0 +1,8 @@
+<Material>
+  <Main Type="Bump" PhysicsMaterial="Metal" UseAlpha="False" DepthTest="True" Value="1" />
+  <TextureUnits>
+    <Diffuse File="item_crowbar.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="" />
+    <NMap File="item_crowbar_bump.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Illumination File="item_crowbar_illum.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

@@ -1,0 +1,98 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_lever" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "holderShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "6"
+		MaxLinearSpeed = "6"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+
+	<PHYSICS
+		SubName = "leverShape"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxAngularSpeed = "6"
+		MaxLinearSpeed = "6"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "1"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "1"
+		
+		MoveSound = "door_furniture"
+		MoveType = "Angular"
+		
+		MinMoveSpeed = "0.5"
+		MinMoveFreq = "0.85"
+		MinMoveVolume = "0.01"
+		MinMoveFreqSpeed = "0.9"
+		
+		MaxMoveSpeed = "1.8"
+		MaxMoveFreq = "1.1"
+		MaxMoveVolume = "0.8"
+		MaxMoveFreqSpeed = "1.3"
+				
+		MiddleMoveSpeed = "1.1"
+		MiddleMoveVolume = "0.5"
+	>
+		<Controller
+			Name = "slowdown"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "3" B="0" C="0"
+			IntegralSize = "20"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "Y"
+			DestValue = "1"
+			
+			Output = "Torque"
+			OutputAxis = "Z"
+			MaxOutput = "3"
+			MulMassWithOutput = "true"
+			LogInfo = "false"
+		/>
+	</JOINT>
+
+
+	<GRAPHICS
+		ModelFile = "modern_mine_lever"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "move"
+	/>
+	
+</ENTITY>

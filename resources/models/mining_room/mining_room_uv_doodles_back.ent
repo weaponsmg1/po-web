@@ -1,0 +1,23 @@
+<ENTITY>
+	<MAIN 
+		Name="mining_room_uv_doodles_back" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "false"
+		CollideCharacter = "false"
+		HasPhysics = "false"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "mining_room_uv_doodles_back"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+	/>
+	
+</ENTITY>

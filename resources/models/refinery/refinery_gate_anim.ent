@@ -1,0 +1,37 @@
+<ENTITY>
+	<MAIN 
+		Name="refinery_gate_static" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "doorShape"
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		HasGravity = "true"
+		Material="Metal_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.9"
+		LinearDamping = "0.9"
+		BlocksSound = "false"
+	/>
+		
+	<GRAPHICS
+		ModelFile = "refinery_gate_closed.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+	<ANIMATIONS>
+		<Animation File="refinery_gate_closed.dae" Name="Closed" Speed="1" />
+		<Animation File="refinery_gate_opening.dae" Name="Opening" Speed="1" />	
+		<Animation File="refinery_gate_closing.dae" Name="Closing" Speed="1" />	
+	</ANIMATIONS>
+	
+</ENTITY>

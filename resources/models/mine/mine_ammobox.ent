@@ -1,0 +1,31 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_ammobox" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "mine_ammobox"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+	/>
+	
+</ENTITY>

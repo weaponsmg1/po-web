@@ -1,0 +1,35 @@
+<ENTITY>
+	<MAIN 
+		Name="water_cave_big_boulder" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Rock"
+		Mass="80"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		MaxAngularSpeed = "9"
+		MaxLinearSpeed = "9"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+		AutoDisableLinearThreshold = "0.01"
+		AutoDisableAngularThreshold = "0.01"
+		AutoDisableNumSteps = "10"
+	/>
+
+	<GRAPHICS
+		ModelFile = "water_cave_big_boulder"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

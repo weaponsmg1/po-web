@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="horror_save" StartSound="" StopSound="" />
+  <PROPERTIES Volume="1" MinDistance="20" MaxDistance="100" Random="0" Interval="1" FadeEnd="False" FadeStart="False" Stream="False" Loop="False" Use3D="True" Blockable="False" BlockVolumeMul="0.8" Priority="0" />
+</SOUNDENTITY>

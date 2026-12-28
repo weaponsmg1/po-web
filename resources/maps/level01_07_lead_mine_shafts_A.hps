@@ -1,0 +1,617 @@
+////////////////////
+//START MORSE CODE//
+
+int[] gvMorseArray = {	1,1,1,1,1,2,
+			0,0,1,1,1,2,
+			1,1,1,0,0,2,
+			0,0,0,1,1,2,
+			-1};
+int glToneNum = 0;
+
+void StartMorse()
+{
+	CreateTimer("Tone", 1, "MorseTone",false);	
+}
+
+void StopMorse()
+{
+	DestroyTimer("Tone");	
+}
+
+void MorseTone(string asMorsTone)
+{
+	int lTone = gvMorseArray[glToneNum];
+	glToneNum++;
+	
+	//Long
+	if(lTone == 0)
+	{
+		//AddSubTitle("Zero",1);
+		CreateTimer("Tone", 0.7f, "MorseTone",false);
+		CreateSoundEntityAt("Entity","morsesignal","LongMorse","lm_morse_long");
+	}
+	//Short
+	else if(lTone == 1)
+	{
+		//AddSubTitle("One",1);
+		CreateTimer("Tone", 0.4f, "MorseTone",false);
+		CreateSoundEntityAt("Entity","morsesignal","LongMorse","lm_morse_short");
+	}
+	//Paus
+	else if(lTone == 2)
+	{
+		CreateTimer("Tone", 1.2f, "MorseTone",false);
+	}
+	//Restart
+	else if(lTone == -1)
+	{
+		glToneNum =0;
+		CreateTimer("Tone", 4.2f, "MorseTone",false);		
+	}
+	
+}
+
+//END MORSE CODE
+////////////////////
+
+
+
+////////////////////
+//START RADIO ROOM//
+void InteractNoiseRadio(string asEntity)
+{
+	if(GetLocalVar("radioon") == 0)
+	{
+		FadeOutSoundEntity("radio2", 2);
+		
+		PlayGuiSound("lm_gen_light_off", 0.3);
+		
+		SetLocalVar("radioon", 1);
+	}
+	else if(GetLocalVar("radioon") == 1)
+	{
+		FadeInSoundEntity("radio2", 2);
+		
+		PlayGuiSound("lm_gen_light_off", 0.3);
+		
+		SetLocalVar("radioon", 0);
+	}
+}
+void PickRadio01(string asItem)
+{	
+	CreateTimer("radiotimer1", 1.7f, "RadioTimer01",false);
+	CreateTimer("radiotimer2", 3.3f, "RadioTimer02",false);
+	
+	AutoSave();
+}
+void RadioTimer01(string asTimer)
+{
+	StartMorse();
+	
+	SetGameEntityDescriptionOnceTrans("descsvariousradios","","");	//Removes contra. desc
+	
+	DestroyTimer("radiotimer1");
+}
+void RadioTimer02(string asTimer)
+{
+	AddMessageTrans("01_07_lead_mine_shafts", "EventMorseCodeStart");
+		
+	DestroyTimer("radiotimer2");
+}
+//STOP RADIO ROOM//
+///////////////////
+
+
+////////////////////
+//START LARGE GATE//
+void InteractPanel01(string asEntity)
+{
+	if(GetGlobalVar("generator") == 1)
+	{
+		StartNumericalPanel("code1",5,7,3,8,10.0f,"PanelCode");
+	}
+	else
+	{
+		//AddSubTitleTrans("01_07_lead_mine_shafts", "EventPanelNoPower", 3.5f);
+		AddMessageTrans("01_07_lead_mine_shafts", "EventPanelNoPower");
+		
+		AddNotebookTask("01_07_no_panel_power", "PersonalNotes", "01_07_no_panel_power");
+	}
+}
+void PanelCode(string asName, bool abCodeWasCorrect)
+{
+	if(abCodeWasCorrect)
+	{
+		PlayGuiSound("door_code_correct", 0.8);
+		
+		SetBodyProperty("gate01_rightgShape", "Mass", 50);
+		SetBodyProperty("gate01_leftgShape", "Mass", 50);
+	
+		SetJointControllerActive("gate01_joint1","Move", true);
+		SetJointControllerActive("gate01_joint2","Move", true);
+		
+		StopMorse();
+		
+		MoveDog();
+		
+		SetGameEntityActive("InteractPanel01",false);
+		
+		AutoSave();
+	}
+	else
+	{
+		PlayGuiSound("door_code_incorrect", 0.8);
+	}
+		
+}
+void EnterGateStop(string asParent, string asChild)
+{
+	SetJointControllerActive("gate01_joint1","Move", false);
+	SetJointControllerActive("gate01_joint2","Move", false);
+	SetBodyProperty("gate01_rightgShape", "Mass", 0);
+	SetBodyProperty("gate01_leftgShape", "Mass", 0);
+}
+//STOP LARGE GATE//
+///////////////////
+
+
+/////////////////////
+//START RADIO VOICE//
+void TriggerRadioVoice(string asParent, string asChild)
+{
+	if(HasItem("radio") == true)
+	{
+		PlayGuiSound("item_radio_noise", 0.9f);
+	
+		AddSubTitleTrans("Radio", "Start", 1.1f);
+		
+		CreateTimer("radiovoice1", 1.1f, "RadioVoice01",false);
+	
+		SetGameEntityActive("triggerradiovoice",false);
+	}
+}
+void RadioVoice01(string asTimer)
+{
+	AddRadioMessage("Radio","Red 1.01","voice_red_01_part1.ogg");
+	
+	SetRadioOnEndCallback("RadioOver");
+	
+	DestroyTimer("radiovoice1");
+}
+void RadioOver()
+{
+	CreateTimer("radioover2", 2.5f, "RadioOver02",false);
+}
+void RadioOver02(string asTimer)
+{	
+	AddRadioMessage("Radio","Red 1.02","voice_red_01_part2.ogg");
+	AddRadioMessage("Radio","Red 1.03","voice_red_01_part3.ogg");
+	AddRadioMessage("Radio","Red 1.04","voice_red_01_part4.ogg");
+	
+	SetRadioOnEndCallback("RadioOverAgain");
+}
+void RadioOverAgain()
+{
+	AddNotebookTask("01_07_red_directions", "PersonalNotes", "01_07_red_directions");
+	
+	CreateTimer("radioover3", 0.6f, "RadioOver03",false);
+}
+void RadioOver03(string asTimer)
+{
+	AddSubTitleTrans("01_07_lead_mine_shafts", "EventRadioOver", 5);
+}
+//STOP RADIO VOICE//
+////////////////////
+
+
+////////////////////
+//START SPARE FUSE//
+void DuringFuseForce(string asParent, string asChild)
+{
+	AddBodyForce("fuse01", "world" ,0,0,-20);
+}
+void LeaveSpareFuse(string asParent, string asChild)
+{
+	SetGameEntityMaxInteractDist("fuse01",2);
+	
+	SetGameEntityDescriptionOnceTrans("sparefuse","","");
+}
+//STOP SPARE FUSE//
+///////////////////
+
+
+////////////////////////
+//START PICK CODE BOOK//
+void PickCodeBook(string asItem)
+{
+	SetGameEntityDescriptionOnceTrans("descshelfbook","","");
+}
+//STOP PICK CODE BOOK//
+///////////////////////
+
+
+/////////////////////////
+//START WORM ENCOUNTERS//
+void EnterWormEnc01(string asParent, string asChild)
+{
+	PlaySoundEntity("worm1voice1",false);
+	
+	CreateTimer("worm1enc1", 3.3f, "Worm01Enc01",false);
+	
+	RemoveEntityCollideCallback("Enter","Player","wormenc01");
+}
+void Worm01Enc01(string asTimer)
+{
+	FadeInSoundEntity("worm1rumble", 0.2f);
+	
+	StartScreenShake(0.03f, 6,2,4);
+	
+	CreateTimer("worm1enc2", 4, "Worm01Enc02",false);
+	CreateTimer("worm1enc3", 2, "Worm01Enc03",false);
+	CreateTimer("worm1enc4", 4, "Worm01Enc04",false);
+	CreateTimer("worm1enc5", 6, "Worm01Enc05",false);
+	
+	DestroyTimer("worm1enc1");
+}
+void Worm01Enc02(string asTimer)
+{
+	FadeOutSoundEntity("worm1rumble", 0.1f);
+		
+	DestroyTimer("worm1enc2");	
+}
+void Worm01Enc03(string asTimer)
+{
+	CreateParticleSystem("worm1part1", "particle_dust_falling", "worm1part1",1.1,0.9,1.2);
+	CreateParticleSystem("worm1part2", "particle_dust_small", "worm1part2",1,1.1,0.9);
+	
+	AddSubTitleTrans("01_07_lead_mine_shafts", "EventWormEnc01", 6);
+	
+	DestroyTimer("worm1enc3");
+}
+void Worm01Enc04(string asTimer)
+{
+	CreateParticleSystem("worm1part1", "particle_dust_small", "worm1part1",1.1,0.9,1.2);
+	CreateParticleSystem("worm1part11", "particle_dust_falling", "worm1part11",1.1,0.9,1.2);
+	CreateParticleSystem("worm1part22", "particle_dust_small", "worm1part22",1.1,0.9,1.2);
+	
+	DestroyTimer("worm1enc4");
+}
+void Worm01Enc05(string asTimer)
+{
+	CreateParticleSystem("worm1part2", "particle_dust_falling", "worm1part2",1,1.1,0.9);
+	CreateParticleSystem("worm1part11", "particle_dust_small", "worm1part11",1.1,0.9,1.2);
+	
+	DestroyTimer("worm1enc5");
+}
+//STOP WORM ENCOUNTERS//
+////////////////////////
+
+
+///////////////////
+//START DOG NOISE//
+void TriggerDogNoise(string asParent, string asChild)
+{
+	SetGameEntityActive("triggerdognoise",false);
+	
+	SetGameEntityActive("dog01",true);
+	
+	StartScreenShake(0.01f, 0.5f,0.5f,0.5f);
+	
+	PlaySoundEntity("dognoise1",false);
+	
+	CreateTimer("dognoise1timer", 0.4f, "DogNoise1",false);
+}
+void DogNoise1(string asTimer)
+{
+	PlaySoundEntity("dognoise2",false);
+	
+	CreateTimer("dognoise2timer", 0.2f, "DogNoise2",false);
+	
+	DestroyTimer("dognoise1timer");
+}
+void DogNoise2(string asTimer)
+{
+	PlaySoundEntity("dognoise3",false);
+	
+	CreateTimer("dognoise3timer", 0.4f, "DogNoise3",false);
+	
+	DestroyTimer("dognoise2timer");
+}
+void DogNoise3(string asTimer)
+{
+	PlaySoundEntity("dognoise4",false);
+	
+	DestroyTimer("dognoise3timer");
+}
+//STOP DOG NOISE//
+//////////////////
+
+
+//////////////////
+//START MOVE DOG//
+void MoveDog()
+{
+	ClearEnemyPatrolNodes("dog01");
+	
+	SetEnemyUseTriggers("dog01", true);
+	
+	AddEnemyPatrolNode("dog01","Node56",4,"");
+	AddEnemyPatrolNode("dog01","Node55",1,"");
+	AddEnemyPatrolNode("dog01","Node61",1,"");
+	AddEnemyPatrolNode("dog01","Node65",10,"");
+	AddEnemyPatrolNode("dog01","Node756",3,"");
+	AddEnemyPatrolNode("dog01","Node773",12,"");
+}
+//STOP MOVE DOG//
+/////////////////
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	//---- MAP INIT ------------
+	SetMapGameNameTrans("SaveNames", "level01_07_lead_mine_shafts_A");
+	SetGlobalVar("lead_mine_shafts_visited",1);
+	if(GetGlobalVar("old_mine_shafts_visited")==1) ClearSavedMaps();
+	
+	PreloadSound("item_radio_noise");
+	
+	
+	//---- AREA INIT ------------
+	SetAreaCustomIcon("panel1", "Active");
+	SetAreaCustomIcon("descssingleradio", "Active");
+	
+	
+	//---- AUDIO INIT ------------
+	StopSoundEntity("worm1voice1",false);
+	StopSoundEntity("worm1rumble",false);
+	StopSoundEntity("ambon",false);
+	StopSoundEntity("oddamb1",false);
+	StopSoundEntity("mShort",false);
+	StopSoundEntity("mLong",false);
+	StopSoundEntity("dognoise1",false);
+	StopSoundEntity("dognoise2",false);
+	
+	
+	//---- ENEMY INIT ------------
+	SetEnemyUseTriggers("dog01", false);
+	AddEnemyPatrolNode("dog01","Node131",4,"");
+	AddEnemyPatrolNode("dog01","Node151",1,"");
+	AddEnemyPatrolNode("dog01","Node136",1,"");
+	AddEnemyPatrolNode("dog01","Node141",10,"");
+	AddEnemyPatrolNode("dog01","Node137",6,"");
+	AddEnemyPatrolNode("dog01","Node152",12,"");
+	AddEnemyPatrolNode("dog01","Node727",3,"");
+	AddEnemyPatrolNode("dog01","Node151",8,"");
+	
+	
+	//---- ENTITY INIT ------------
+	SetGameEntityActive("beam2",false);
+	
+	SetGameEntityActive("dog01",false);
+	
+	SetGameEntityMaxInteractDist("fuse01",1.2f);
+	
+	SetGameEntityActive("triggerradiovoice",false);
+	
+	SetBodyProperty("gate01_rightgShape", "Mass", 0);
+	SetBodyProperty("gate01_leftgShape", "Mass", 0);
+	
+	
+	//---- INTERACT INIT ------------
+	AddPickupCallback("radio", "PickRadio01");
+	
+	AddEntityCallback("PlayerInteract","panel1","InteractPanel01");
+	AddEntityCallback("PlayerInteract","descssingleradio","InteractNoiseRadio");
+	
+	AddEntityCollideCallback("Enter","Player","triggerdognoise","TriggerDogNoise");
+	AddEntityCollideCallback("Enter","Player","triggerradiovoice","TriggerRadioVoice");
+	AddEntityCollideCallback("Enter","gate01","gatestop","EnterGateStop");
+	AddEntityCollideCallback("During","fuse01","fuseforce","DuringFuseForce");
+	AddEntityCollideCallback("Leave","fuse01","sparefuse","LeaveSpareFuse");
+	AddEntityCollideCallback("Enter","Player","wormenc01","EnterWormEnc01");
+	
+	AddPickupCallback("codebook", "PickCodeBook");
+	
+	
+	//---- LINK INIT ------------
+	SetupLink(	"link02", //Link name
+			"level01_09_generator_room.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+	SetupLink(	"link03", //Link name
+			"level01_08_water_cave.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+	SetupLink(	"link05", //Link name
+			"level01_10_small_shaft.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).	
+	
+	SetupLink(	"linkx1", //Link name
+			"level01_07_lead_mine_shafts_B.dae", //New map
+			"linkx1", //Positon on new map
+			"door_metal_boat_open","door_metal_boat_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+	SetupLink(	"linkx2", //Link name
+			"level01_07_lead_mine_shafts_B.dae", //New map
+			"linkx2", //Positon on new map
+			"door_metal_boat_open","door_metal_boat_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).			
+			
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("fusebox","01_07_lead_mine_shafts","DescFusebox");
+	SetGameEntityDescriptionOnceTrans("sparefuse","01_07_lead_mine_shafts","DescSpareFuse");
+	SetGameEntityDescriptionOnceTrans("wiredoor","01_07_lead_mine_shafts","DescWiredoor");
+	SetGameEntityDescriptionOnceTrans("gate01","01_07_lead_mine_shafts","DescGate01");
+	SetGameEntityDescriptionOnceTrans("descmachine","01_07_lead_mine_shafts","DescMachine01");
+	SetGameEntityDescriptionOnceTrans("descstairs1","01_07_lead_mine_shafts","DescStairs01");
+	SetGameEntityDescriptionOnceTrans("descstairs2","01_07_lead_mine_shafts","DescStairs02");
+	SetGameEntityDescriptionOnceTrans("descthing1","01_07_lead_mine_shafts","DescThing01");
+	SetGameEntityDescriptionOnceTrans("descthing2","01_07_lead_mine_shafts","DescThing02");
+	SetGameEntityDescriptionOnceTrans("descmap","01_07_lead_mine_shafts","DescMap");
+	SetGameEntityDescriptionOnceTrans("descpowercabine","01_07_lead_mine_shafts","DescPowerCabin01");
+	SetGameEntityDescriptionOnceTrans("descpowercables1","01_07_lead_mine_shafts","DescPowerCables01");
+	SetGameEntityDescriptionOnceTrans("descpowercables2","01_07_lead_mine_shafts","DescPowerCables01");
+	SetGameEntityDescriptionOnceTrans("descshelfs","01_07_lead_mine_shafts","DescShelfs01");
+	SetGameEntityDescriptionOnceTrans("descshelfbook","01_07_lead_mine_shafts","DescShelfBook");
+	SetGameEntityDescriptionOnceTrans("descshelfbackup","01_07_lead_mine_shafts","DescShelfBackup");
+	SetGameEntityDescriptionOnceTrans("descsvariousradios","01_07_lead_mine_shafts","DescVariousRadios");
+	SetGameEntityDescriptionOnceTrans("descssingleradio","01_07_lead_mine_shafts","DescSingleRadio");
+	for(int i=1;i<=3;i++)
+		SetGameEntityDescriptionOnceTrans("gas0"+i,"01_07_lead_mine_shafts","DescGasCan");
+	SetGameEntityDescriptionOnceTrans("descsrailing1","01_07_lead_mine_shafts","DescRailings");
+	SetGameEntityDescriptionOnceTrans("descsrailing2","01_07_lead_mine_shafts","DescRailings");
+	
+	
+	//---- VARIABLE INIT ------------
+	CreateLocalVar("gateopen", 0);
+	CreateLocalVar("radioon", 0);
+	CreateLocalVar("save", 0);
+	CreateLocalVar("lightcheck", 0);
+	CreateLocalVar("radiovoice", 0);
+	
+	AutoSave();
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//---- AUDIO INIT ------------
+	if(GetGlobalVar("sawdoor") == 1)
+	{
+		PlaySoundEntity("oddamb1",false);
+	}
+	
+	//---- LIGHT INIT ------------
+	if(GetGlobalVar("generator") == 1 && GetLocalVar("lightcheck") == 0)
+	{
+		//SetGameEntityActive("dog01",true);
+		SetGameEntityActive("triggerradiovoice",true);
+			
+		SetAmbientColor(0.18,0.18,0.19);
+		
+		StopSoundEntity("amboff",false);
+		PlaySoundEntity("ambon",false);
+		
+		/*Turn ON all lights if generator is running
+		*/
+		for(int i=1;i<=4;i++)
+		{
+			SetLampLit("searchfade0"+i, true, true);
+		}
+		for(int i=1;i<=8;i++)
+		{
+			SetLampLit("tunnelfade0"+i, true, true);
+		}
+		for(int i=1;i<=2;i++)
+		{
+			SetLampLit("flourfade0"+i, true, true);
+		}
+		SetLampLit("fadelight5", true, true);
+		
+		for(int i=1;i<=4;i++)
+		{
+			PlaySoundEntity("light"+i,false);
+		}
+		//Special radius on certain lights + some "broke"//
+		for(int i=1;i<=4;i++)
+		{
+			FadeLight3D("fadelight"+i+"_light1", 1,0.809,0.601,0.6, 0.9,0.1);
+		}
+		FadeLight3D("fadelight5_pointLight1", 0.967,1,0.809,0.6, 3.6,0.1);
+	
+		for(int i=1;i<=8;i++)
+		{
+		SetLight3DFlickerActive("lightbroke"+i+"_light1",true);	
+		SetLight3DFlicker("lightbroke"+i+"_light1",
+			0,0,0,0, //Color
+			0, //Radius
+			0.3, 4, "wm_electric_spark", "particle_spark_burst",
+			0.3, 4, "","",
+			false, 0,0);
+		}
+		
+		SetGameEntityDescriptionOnceTrans("descpowercables1","01_07_lead_mine_shafts","DescPowerCables02");
+		SetGameEntityDescriptionOnceTrans("descpowercables2","01_07_lead_mine_shafts","DescPowerCables02");
+	
+		SetLocalVar("lightcheck", 1);
+		
+		if(GetLocalVar("save") == 0)
+		{
+			SetLocalVar("save", 1);
+			
+			AutoSave();
+		}
+	}
+	if(GetGlobalVar("generator") == 0)
+	{
+		SetAmbientColor(0.1,0.1,0.1);
+		
+		/*Turn OFF all lights if generator is not running
+		*/
+		for(int i=1;i<=4;i++)
+		{
+			SetLampLit("searchfade0"+i, false, false);
+		}
+		for(int i=1;i<=8;i++)
+		{
+			SetLampLit("tunnelfade0"+i, false, false);
+		}
+		for(int i=1;i<=2;i++)
+		{
+			SetLampLit("flourfade0"+i, false, false);
+		}
+		SetLampLit("fadelight5", false, false);
+		
+		for(int i=1;i<=4;i++)
+		{
+			StopSoundEntity("light"+i,false);
+		}
+	}
+	
+	//---- MAP INIT ------------
+	PlayGameMusic("penumbra_music_E1_A7", 0.7f,0.4f,true, 0);
+	
+	SetSkyboxActive(false);
+	SetSkybox("");	
+	
+	SetFogActive(true);
+	SetFogCulling(true);
+	SetFogProperties(8, //The distance at which fog start
+			28,  //The distance at which fog has reach max intensity
+			0,0,0 //Color of fog (r,g,b)
+			);
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is unloaded */
+void OnExit()
+{
+	/*Incase player leaves before rumble timer activated fade out.
+	 */
+	StopSoundEntity("worm1rumble",false);
+	
+	/*Might be needed incase player maybe lease during a radio message
+	 */
+	DestroyTimer("radiovoice1");
+	DestroyTimer("radiovoice2");
+}

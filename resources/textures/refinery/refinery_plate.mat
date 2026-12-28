@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Alpha" PhysicsMaterial="Metal_Loose" UseAlpha="False" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="refinery_plate.tga" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="" />
+  </TextureUnits>
+</Material>

@@ -1,0 +1,11 @@
+<BILLBOARD>
+	<MAIN
+		Material = "halo_base_entrance.mat"
+		Type = "point"
+		UseOffset = "False"
+		
+		IsHalo = "True"
+		HaloSourceIsParent = "False"
+		HaloSourceSize = "2 2 2"		
+	/>
+</BILLBOARD>

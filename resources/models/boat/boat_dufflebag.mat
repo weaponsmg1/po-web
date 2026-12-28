@@ -1,0 +1,7 @@
+<Material>
+  <Main Type="Diffuse" PhysicsMaterial="Dyn_Generic_Soft" UseAlpha="False" DepthTest="True" Value="" />
+  <TextureUnits>
+    <Diffuse File="boat_dufflebag.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="" AnimFrameTime="" />
+    <Illumination File="" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="" AnimFrameTime="" />
+  </TextureUnits>
+</Material>

@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.0">
+  <asset>
+    <contributor>
+      <author>jens</author>
+      <authoring_tool>Maya 7.0 | ColladaMaya v0.86</authoring_tool>
+      <source_data>file://C|/penumbra2/work_models/water_cave/military box/wc_military_box.mb</source_data>
+    </contributor>
+    <created>2006-10-16T17:57:37Z</created>
+    <modified>2006-10-16T17:57:37Z</modified>
+    <unit name="meter" meter="1.000000"/>
+    <up_axis>Y_UP</up_axis>
+  </asset>
+  <library_images>
+    <image id="pasted__file27-image" name="pasted__file27">
+      <init_from>file://C|/penumbra2/redist/models/water_cave/water_cave_military_box.jpg</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="pasted__lambert137" name="pasted__lambert137">
+      <instance_effect url="#pasted__lambert137-fx"/>
+    </material>
+    <material id="lambert1" name="lambert1">
+      <instance_effect url="#lambert1-fx"/>
+    </material>
+  </library_materials>
+  <library_effects>
+    <effect id="pasted__lambert137-fx" name="pasted__lambert137">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <texture texture="pasted__file27-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="lambert1-fx" name="lambert1">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <color sid="diffuse">0.500000 0.500000 0.500000 1.000000</color>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="milimobShape-lib" name="milimobShape">
+      <mesh>
+        <source id="milimobShape-lib-Position">
+          <float_array count="72" id="milimobShape-lib-Position-array">
+22.615544 37.896313 -21.222678
+22.615549 -37.896117 -21.222680
+-22.615568 -37.896117 -21.222680
+-22.615573 37.896313 -21.222678
+22.615541 37.896310 21.222705
+-22.615566 37.896310 21.222709
+-22.615568 -37.896120 21.222705
+22.615549 -37.896120 21.222702
+22.615546 -38.896120 20.222701
+-22.615566 -38.896120 20.222703
+-22.615568 -38.896115 -20.222681
+22.615541 -38.896115 -20.222684
+23.615544 37.896310 20.222707
+23.615541 -37.896115 20.222702
+23.615546 -37.896117 -20.222683
+23.615544 37.896308 -20.222680
+-22.615568 38.896310 20.222703
+22.615541 38.896310 20.222703
+22.615541 38.896315 -20.222679
+-22.615571 38.896315 -20.222677
+-23.615568 -37.896115 20.222699
+-23.615571 37.896310 20.222702
+-23.615571 37.896308 -20.222678
+-23.615566 -37.896117 -20.222683
+</float_array>
+          <technique_common>
+            <accessor source="#milimobShape-lib-Position-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="milimobShape-lib-Normal">
+          <float_array count="288" id="milimobShape-lib-Normal-array">
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+0 0 -1.000000
+0 0 -1.000000
+-1.000000 0 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 1.000000 0
+1.000000 0 0
+0 0 -1.000000
+0 0 -1.000000
+1.000000 0 0
+0 -1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 0 1.000000
+0 0 1.000000
+0 -1.000000 0
+1.000000 0 0
+0 0 1.000000
+0 0 1.000000
+1.000000 0 0
+0 1.000000 0
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+-1.000000 0 0
+0 0 1.000000
+0 0 1.000000
+-1.000000 0 0
+1.000000 0 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+-1.000000 0 0
+0 -1.000000 0
+0 -1.000000 0
+-1.000000 0 0
+0 1.000000 0
+1.000000 0 0
+1.000000 0 0
+0 1.000000 0
+-1.000000 0 0
+0 1.000000 0
+0 1.000000 0
+-1.000000 0 0
+0 -1.000000 0
+-1.000000 0 0
+0 0 -1.000000
+0 0 -1.000000
+1.000000 0 0
+0 -1.000000 0
+-1.000000 0 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 1.000000 0
+1.000000 0 0
+0 -1.000000 0
+0 0 1.000000
+-1.000000 0 0
+1.000000 0 0
+0 0 1.000000
+0 -1.000000 0
+-1.000000 0 0
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 0 1.000000
+1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#milimobShape-lib-Normal-array" count="96" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="milimobShape-lib-map1" name="map1">
+          <float_array count="96" id="milimobShape-lib-map1-array">
+0.470682 0.642071
+0.036825 0.642071
+0.036825 0.388044
+0.470682 0.388044
+0.484633 0.058006
+0.484633 0.332186
+0.025199 0.332186
+0.025199 0.058006
+0.907978 0.302908
+0.627501 0.302908
+0.627501 0.049907
+0.907978 0.049907
+0.035743 0.937041
+0.481877 0.937041
+0.481877 0.697742
+0.035743 0.697742
+0.625875 0.625196
+0.908398 0.625196
+0.908398 0.371008
+0.625875 0.371008
+0.978297 0.939454
+0.524693 0.939454
+0.524693 0.694523
+0.978297 0.694523
+0.524693 0.688467
+0.978297 0.688467
+0.908398 0.364723
+0.625875 0.364723
+0.481877 0.691826
+0.035743 0.691826
+0.627501 0.043651
+0.907978 0.043651
+0.907978 0.309164
+0.627501 0.309164
+0.035743 0.942958
+0.481877 0.942958
+0.625875 0.631481
+0.908398 0.631481
+0.978297 0.945510
+0.524693 0.945510
+0.487763 0.937041
+0.487763 0.697742
+0.984282 0.694523
+0.984282 0.939454
+0.029857 0.937041
+0.029857 0.697742
+0.518708 0.939454
+0.518708 0.694523
+</float_array>
+          <technique_common>
+            <accessor source="#milimobShape-lib-map1-array" count="48" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="milimobShape-lib-Vertex">
+          <input semantic="POSITION" source="#milimobShape-lib-Position"/>
+        </vertices>
+        <triangles material="pasted__lambert137" count="44">
+          <input semantic="VERTEX" offset="0" source="#milimobShape-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#milimobShape-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#milimobShape-lib-map1"/>
+          <p>0 0 0 1 1 1 3 3 3 1 1 1 2 2 2 3 3 3 4 4 4 5 5 5 7 7 7 5 5 5 6 6 6 7 7 7 8 8 8 9 9 9 11 11 11 9 9 9 10 10 10 11 11 11 12 12 12 13 13 13 15 15 15 13 13 13 14 14 14 15 15 15 16 16 16 17 17 17 19 19 19 17 17 17 18 18 18 19 19 19 20 20 20 21 21 21 23 23 23 21 21 21 22 22 22 23 23 23 22 24 22 3 25 24 23 27 23 3 25 24 2 26 25 23 27 23 18 28 18 0 29 26 19 31 19 0 29 26 3 30 27 19 31 19 14 32 14 1 33 28 15 35 15 1 33 28 0 34 29 15 35 15 10 36 10 2 37 30 11 39 11 2 37 30 1 38 31 11 39 11 8 40 8 7 41 32 9 43 9 7 41 32 6 42 33 9 43 9 12 44 12 4 45 34 13 47 13 4 45 34 7 46 35 13 47 13 16 48 16 5 49 36 17 51 17 5 49 36 4 50 37 17 51 17 20 52 20 6 53 38 21 55 21 6 53 38 5 54 39 21 55 21 13 56 13 8 57 40 14 59 14 8 57 40 11 58 41 14 59 14 23 60 23 10 61 42 20 63 20 10 61 42 9 62 43 20 63 20 17 64 44 12 65 12 18 67 45 12 65 12 15 66 15 18 67 45 21 68 21 16 69 46 22 71 22 16 69 46 19 70 47 22 71 22 10 72 42 23 73 23 2 74 25 1 75 28 14 76 14 11 77 41 22 78 22 19 79 47 3 80 24 0 81 29 18 82 45 15 83 15 9 84 43 6 85 38 20 86 20 13 87 13 7 88 35 8 89 40 21 90 21 5 91 39 16 92 46 17 93 44 4 94 34 12 95 12</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_collider_box_Shape1-lib" name="_collider_box_Shape1">
+      <mesh>
+        <source id="_collider_box_Shape1-lib-Position">
+          <float_array count="24" id="_collider_box_Shape1-lib-Position-array">
+-0.500000 -0.500000 0.500000
+0.500000 -0.500000 0.500000
+-0.500000 0.500000 0.500000
+0.500000 0.500000 0.500000
+-0.500000 0.500000 -0.500000
+0.500000 0.500000 -0.500000
+-0.500000 -0.500000 -0.500000
+0.500000 -0.500000 -0.500000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_Shape1-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_Shape1-lib-Normal">
+          <float_array count="72" id="_collider_box_Shape1-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_Shape1-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_collider_box_Shape1-lib-map1" name="map1">
+          <float_array count="28" id="_collider_box_Shape1-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_Shape1-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_collider_box_Shape1-lib-Vertex">
+          <input semantic="POSITION" source="#_collider_box_Shape1-lib-Position"/>
+        </vertices>
+        <triangles material="lambert1" count="12">
+          <input semantic="VERTEX" offset="0" source="#_collider_box_Shape1-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_collider_box_Shape1-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_collider_box_Shape1-lib-map1"/>
+          <p>0 0 0 1 1 1 2 3 2 1 1 1 3 2 3 2 3 2 2 4 2 3 5 3 4 7 4 3 5 3 5 6 5 4 7 4 4 8 4 5 9 5 6 11 6 5 9 5 7 10 7 6 11 6 6 12 6 7 13 7 0 15 8 7 13 7 1 14 9 0 15 8 1 16 1 7 17 10 3 19 3 7 17 10 5 18 11 3 19 3 6 20 12 0 21 0 4 23 13 0 21 0 2 22 2 4 23 13</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="DefaultScene" name="wc_military_box">
+      <node id="milimob" name="milimob" sid="milimob">
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <scale sid="scale">0.024739 0.024739 0.024739</scale>
+        <instance_geometry url="#milimobShape-lib">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="pasted__lambert137" target="#pasted__lambert137">
+                <bind semantic="UVSET0" target="#milimobShape-lib-map1"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="_collider_box_1" name="_collider_box_1" sid="_collider_box_1">
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <scale sid="scale">1.168676 1.941084 1.054497</scale>
+        <instance_geometry url="#_collider_box_Shape1-lib">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="lambert1" target="#lambert1"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <extra>
+        <technique profile="MAYA">
+          <start_time>0.041667</start_time>
+          <end_time>2.000000</end_time>
+        </technique>
+      </extra>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#DefaultScene"/>
+  </scene>
+</COLLADA>

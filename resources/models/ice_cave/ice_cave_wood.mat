@@ -1,0 +1,8 @@
+<Material>
+  <Main Type="Bump" PhysicsMaterial="Wood" UseAlpha="False" DepthTest="True" Value="1" />
+  <TextureUnits>
+    <Diffuse File="ice_cave_wood.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <NMap File="ice_cave_wood_bump.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Illumination File="" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

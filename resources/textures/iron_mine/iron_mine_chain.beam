@@ -1,0 +1,12 @@
+<BEAM>
+	<MAIN
+		Material = "iron_mine_chain"
+		Size = "0.8 0.8"
+		
+		TileHeight = "true"
+		MultiplyAlphaWithColor = "false"
+		
+		StartColor = "1 1 1 1"
+		EndColor = "1 1 1 1"
+	/>
+</BEAM>

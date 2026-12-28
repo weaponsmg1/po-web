@@ -1,0 +1,38 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_wood_plank" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		CollideCharacter = "true"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Wood"
+		Mass="2.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "3.5"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+		PushedByCharacterGravity = "false"
+	/>
+
+	<GRAPHICS
+		ModelFile = "mine_wood_plank"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		PickAtPoint = "True"
+		MaxInteractDist = "2"
+	/>
+	
+</ENTITY>

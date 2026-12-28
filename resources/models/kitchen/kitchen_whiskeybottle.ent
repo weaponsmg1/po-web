@@ -1,0 +1,51 @@
+<ENTITY>
+	<MAIN 
+		Name="kitchen_whiskeybottle" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Glass"
+		Mass="1.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxLinearSpeed = "80"
+		MaxAngularSpeed = "80"
+		BlocksSound = "false"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "kitchen_whiskeybottle"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		
+		Health = "1"
+		
+		Breakable = "true"
+		BreakSound = "break_glass_bottle"
+		BreakEntity = "kitchen_whiskeybottle_broken.ent"
+		BreakPS = "particle_glass_crash"
+		BreakImpulse = "6"
+		BreakPlayerImpulse = "9000"
+		BreakNormalSpeed = "1"
+		BreakCenterForce = "160"
+		
+		BreakExplosion = "false"
+		BreakExpl_Radius = "5"
+		BreakExpl_MinDamage = "0"
+		BreakExpl_MaxDamage = "0"
+		BreakExpl_MinForce = "5000"
+		BreakExpl_MaxForce = "10000"
+		BreakExpl_MaxImpulse = "2000"
+		BreakExpl_MinMass = "0"
+	/>
+	
+</ENTITY>

@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="mine_deep_rumb" StartSound="" StopSound="" />
+  <PROPERTIES Volume="0.5" MinDistance="4" MaxDistance="15" Random="0.2" Interval="2" FadeEnd="False" FadeStart="False" Stream="False" Loop="True" Use3D="True" Blockable="False" BlockVolumeMul="0.5" Priority="0" />
+</SOUNDENTITY>

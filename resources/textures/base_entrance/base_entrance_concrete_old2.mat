@@ -1,0 +1,8 @@
+<Material>
+  <Main Type="Bump" PhysicsMaterial="Rock" UseAlpha="True" DepthTest="True" Value="1" />
+  <TextureUnits>
+    <Diffuse File="base_entrance_concrete_old2.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="" />
+    <NMap File="base_entrance_concrete_old_bump.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Illumination File="" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

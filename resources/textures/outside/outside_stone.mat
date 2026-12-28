@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Alpha" PhysicsMaterial="Dyn_Rock" UseAlpha="True" DepthTest="True" Value="1" />
+  <TextureUnits>
+    <Diffuse File="outside_stone.tga" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

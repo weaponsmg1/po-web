@@ -1,0 +1,7 @@
+<Material>
+  <Main Type="EnvironmentMapReflect" PhysicsMaterial="Ice_Heavy" UseAlpha="False" DepthTest="True" Value="4" />
+  <TextureUnits>
+    <Diffuse File="ice_cave_env_reflect.tga" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <CubeMap File="ice_cave_cube1" Compress="false" Type="Cube" Mipmaps="false" Wrap="ClampToEdge" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

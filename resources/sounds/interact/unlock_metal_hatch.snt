@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="unlock_metal_hatch" StartSound="" StopSound="" />
+  <PROPERTIES Volume="1" MinDistance="2" MaxDistance="6" Random="1" Interval="0" FadeEnd="False" FadeStart="False" Stream="False" Loop="False" Use3D="True" Blockable="False" BlockVolumeMul="0.4" Priority="0" />
+</SOUNDENTITY>

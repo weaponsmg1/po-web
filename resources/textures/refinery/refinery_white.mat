@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Flat" PhysicsMaterial="Generic_Hard" UseAlpha="False" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="refinery_white.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="" />
+  </TextureUnits>
+</Material>

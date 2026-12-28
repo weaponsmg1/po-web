@@ -1,0 +1,60 @@
+<ENTITY>
+	<MAIN 
+		Name="door_wiredoor" 
+		Type="SwingDoor" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "doorShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.9"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "1"
+		MaxLinearSpeed = "7"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+		
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = "door_metal_fence_squeak"
+		MoveType = "Angular"
+		
+		MinMoveSpeed = "0.1"
+		MinMoveFreq = "0.95"
+		MinMoveVolume = "0.01"
+		MinMoveFreqSpeed = "0.2"
+		
+		MaxMoveSpeed = "2"
+		MaxMoveFreq = "1.1"
+		MaxMoveVolume = "0.8"
+		MaxMoveFreqSpeed = "0.7"
+				
+		MiddleMoveSpeed = "0.5"
+		MiddleMoveVolume = "0.5"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "door_wiredoor"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Move"
+	/>
+	
+</ENTITY>

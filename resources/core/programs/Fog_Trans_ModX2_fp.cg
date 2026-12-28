@@ -1,0 +1,20 @@
+///////////////////////////////////////////////////////
+/// SIMPLE DIFFUSE COLOR VERTEX PROGRAM ////////////
+///////////////////////////////////////////////////////
+
+void main(half4 pos : POSITION, //in projection space
+		  half4 color : COLOR0,
+		  half2 uv	: TEXCOORD0,
+		  half fogUv	: TEXCOORD1,
+		              
+		 out half4 oColor : COLOR,
+
+		 uniform sampler2D diffuseMap			: TEXUNIT0,
+		 uniform sampler1D fogMap			: TEXUNIT1
+         )
+{
+	float4 diffuse = tex2D(diffuseMap, uv);
+	float alpha = tex1D(fogMap, fogUv).w;
+	oColor.xyz = diffuse.xyz * alpha + float3(0.5,0.5,0.5)*(1 - alpha);
+	oColor.w = diffuse.w;
+}

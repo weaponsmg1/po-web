@@ -1,0 +1,7 @@
+<Material>
+  <Main Type="Diffuse" PhysicsMaterial="Dyn_book" UseAlpha="False" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="item_book_code.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Illumination File="" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

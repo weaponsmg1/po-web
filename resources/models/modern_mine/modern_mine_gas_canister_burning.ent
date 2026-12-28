@@ -1,0 +1,64 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_gas_canister_burning" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="15"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.15"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "modern_mine_gas_canister_burning"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		
+		Health = "45"
+		Toughness = "1"
+		
+		Disappear = "true"		
+		DisappearMaxTime = "4.5"
+		DisappearMinTime = "3.9"
+		DisappearMinDist = "0"	
+		
+		BreakSound = "explosion_gas_canister"
+		BreakEntity = "modern_mine_gas_canister_broken.ent"
+		BreakPS = "particle_dynamite_explosion"
+		BreakCenterForce = "0"
+		
+		BreakExplosion = "true"
+		BreakExpl_Radius = "6.5"
+		BreakExpl_MinDamage = "10"
+		BreakExpl_MaxDamage = "100"
+		BreakExpl_MinForce = "300"
+		BreakExpl_MaxForce = "4000"
+		BreakExpl_MaxImpulse = "1000"
+		BreakExpl_MinMass = "0.9"
+		BreakExpl_Strength = "6"
+		
+		LightFlash = "true"
+		LightFlash_Color = "1 1 1 0.7"
+		LightFlash_Radius = "9"
+		LightFlash_AddTime = "0.4"
+		LightFlash_NegTime = "1.5"
+		LightFlash_Offset = "0 0.7 0"
+		
+		EarRing = "true"
+		EarRing_MaxDist = "5.5"
+		EarRing_Time = "7"
+	/>
+	
+</ENTITY>

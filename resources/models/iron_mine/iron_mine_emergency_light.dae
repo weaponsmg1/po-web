@@ -1,0 +1,836 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.0">
+  <asset>
+    <contributor>
+      <author>Laptop</author>
+      <authoring_tool>Maya 7.0 | ColladaMaya v0.88</authoring_tool>
+      <comments>Collada Maya Export Options: bakeTransforms=0;exportPolygonMeshes=1;bakeLighting=0;isSampling=0;
+curveConstrainSampling=0;exportCameraAsLookat=0;relativePaths=0;
+exportLights=1;exportCameras=1;exportJointsAndSkin=1;
+exportAnimations=1;exportTriangles=1;exportInvisibleNodes=1;
+exportNormals=1;exportTexCoords=1;exportVertexColors=1;exportTangents=0;
+exportTexTangents=0;exportConstraints=1;exportPhysics=0;exportXRefs=1;
+dereferenceXRefs=0;cameraXFov=0;cameraYFov=1</comments>
+      <source_data>file://C|/penumbra2/work_models/modern_mine/emergency_light/emergency_light_strong.mb</source_data>
+    </contributor>
+    <created>2006-11-10T13:43:33Z</created>
+    <modified>2006-11-10T13:43:33Z</modified>
+    <unit name="meter" meter="1.000000"/>
+    <up_axis>Y_UP</up_axis>
+  </asset>
+  <library_images>
+    <image id="file4-image" name="file4">
+      <init_from>file://C|/penumbra2/redist/models/modern_mine/modern_mine_emergency_light.jpg</init_from>
+    </image>
+    <image id="file5-image" name="file5">
+      <init_from>file://C|/penumbra2/redist/billboards/light_orange_halo.jpg</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="lambert1" name="lambert1">
+      <instance_effect url="#lambert1-fx"/>
+    </material>
+    <material id="lambert5" name="lambert5">
+      <instance_effect url="#lambert5-fx"/>
+    </material>
+    <material id="lambert6" name="lambert6">
+      <instance_effect url="#lambert6-fx"/>
+    </material>
+  </library_materials>
+  <library_effects>
+    <effect id="lambert1-fx" name="lambert1">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <color sid="diffuse">0.500000 0.500000 0.500000 1.000000</color>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="lambert5-fx" name="lambert5">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <texture texture="file4-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="lambert6-fx" name="lambert6">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <texture texture="file5-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="_collider_box_bShape1-lib" name="_collider_box_bShape1">
+      <mesh>
+        <source id="_collider_box_bShape1-lib-Position">
+          <float_array count="24" id="_collider_box_bShape1-lib-Position-array">
+-0.500000 -0.500000 0.500000
+0.500000 -0.500000 0.500000
+-0.500000 0.500000 0.500000
+0.500000 0.500000 0.500000
+-0.500000 0.500000 -0.500000
+0.500000 0.500000 -0.500000
+-0.500000 -0.500000 -0.500000
+0.500000 -0.500000 -0.500000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape1-lib-Normal">
+          <float_array count="72" id="_collider_box_bShape1-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>false</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_collider_box_bShape1-lib-map1" name="map1">
+          <float_array count="28" id="_collider_box_bShape1-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_collider_box_bShape1-lib-Vertex">
+          <input semantic="POSITION" source="#_collider_box_bShape1-lib-Position"/>
+        </vertices>
+        <triangles material="lambert1" count="12">
+          <input semantic="VERTEX" offset="0" source="#_collider_box_bShape1-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_collider_box_bShape1-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_collider_box_bShape1-lib-map1"/>
+          <p>0 0 0 1 1 1 2 3 2 1 1 1 3 2 3 2 3 2 2 4 2 3 5 3 4 7 4 3 5 3 5 6 5 4 7 4 4 8 4 5 9 5 6 11 6 5 9 5 7 10 7 6 11 6 6 12 6 7 13 7 0 15 8 7 13 7 1 14 9 0 15 8 1 16 1 7 17 10 3 19 3 7 17 10 5 18 11 3 19 3 6 20 12 0 21 0 4 23 13 0 21 0 2 22 2 4 23 13</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="lampShape-lib" name="lampShape">
+      <mesh>
+        <source id="lampShape-lib-Position">
+          <float_array count="63" id="lampShape-lib-Position-array">
+0.016938 0.070389 -0.024654
+-0.010422 0.070389 -0.030899
+-0.032364 0.070389 -0.013401
+-0.032364 0.070389 0.014663
+-0.010422 0.070389 0.032160
+0.016938 0.070389 0.025916
+0.029115 0.070389 0.000631
+0.025305 0.066566 -0.035145
+-0.013408 0.066566 -0.043981
+-0.044453 0.066566 -0.019223
+-0.044453 0.066566 0.020485
+-0.013408 0.066566 0.045242
+0.025305 0.066566 0.036407
+0.042533 0.066566 0.000631
+0.025305 -0.002327 -0.035145
+-0.013408 -0.002327 -0.043981
+-0.044453 -0.002327 -0.019223
+-0.044453 -0.002327 0.020485
+-0.013408 -0.002327 0.045242
+0.025305 -0.002327 0.036407
+0.042533 -0.002327 0.000631
+</float_array>
+          <technique_common>
+            <accessor source="#lampShape-lib-Position-array" count="21" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="lampShape-lib-Normal">
+          <float_array count="117" id="lampShape-lib-Normal-array">
+-0.060970 0.961730 -0.267129
+0.170835 0.961730 -0.214220
+0.170835 0.961730 -0.214220
+-0.060970 0.961730 -0.267129
+-0.246864 0.961730 -0.118883
+-0.246864 0.961730 -0.118883
+-0.246864 0.961730 0.118883
+-0.246864 0.961730 0.118883
+-0.060970 0.961730 0.267128
+-0.060970 0.961730 0.267128
+0.170835 0.961730 0.214220
+0.170835 0.961730 0.214220
+0.273998 0.961730 0
+0.273998 0.961730 0
+-0.222521 0 -0.974928
+0.623490 0 -0.781831
+0.623490 0 -0.781831
+-0.222521 0 -0.974928
+-0.900969 0 -0.433884
+-0.900969 0 -0.433884
+-0.900969 0 0.433884
+-0.900969 0 0.433884
+-0.222521 0 0.974928
+-0.222521 0 0.974928
+0.623490 0 0.781831
+0.623490 0 0.781831
+1.000000 0 0.000000
+1.000000 0 0.000000
+0 -1.000000 -0.000000
+0 -1.000000 -0.000000
+0 -1.000000 -0.000000
+0 -1.000000 -0.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0.000000 -1.000000 0.000001
+0.000000 -1.000000 0.000001
+0.000000 -1.000000 0.000001
+</float_array>
+          <technique_common>
+            <accessor source="#lampShape-lib-Normal-array" count="39" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>false</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="lampShape-lib-map1" name="map1">
+          <float_array count="74" id="lampShape-lib-map1-array">
+0.684164 0.192301
+0.684163 0.096784
+0.725310 0.079659
+0.725310 0.209426
+0.684163 0.314696
+0.684164 0.219180
+0.725310 0.325298
+0.684163 0.438786
+0.684163 0.343270
+0.725310 0.447664
+0.684163 0.544805
+0.684163 0.449289
+0.725310 0.547094
+0.684163 0.652815
+0.684163 0.557299
+0.725310 0.669271
+0.684163 0.779576
+0.684163 0.684060
+0.725310 0.792699
+0.684163 0.901339
+0.684163 0.805822
+0.725310 0.917808
+0.959786 0.082349
+0.959786 0.214107
+0.959786 0.319769
+0.959786 0.454916
+0.959786 0.539178
+0.959786 0.670936
+0.959786 0.792699
+0.959786 0.914462
+0.242404 0.517524
+0.015011 0.569424
+0.060049 0.475902
+0.161248 0.452804
+0.242404 0.621325
+0.060049 0.662947
+0.161248 0.686045
+</float_array>
+          <technique_common>
+            <accessor source="#lampShape-lib-map1-array" count="37" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="lampShape-lib-Vertex">
+          <input semantic="POSITION" source="#lampShape-lib-Position"/>
+        </vertices>
+        <triangles material="lambert5" count="33">
+          <input semantic="VERTEX" offset="0" source="#lampShape-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#lampShape-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#lampShape-lib-map1"/>
+          <p>7 2 2 8 3 3 0 1 1 1 0 0 0 1 1 8 3 3 8 3 3 9 5 6 1 0 5 2 4 4 1 0 5 9 5 6 9 5 6 10 7 9 2 4 8 3 6 7 2 4 8 10 7 9 10 7 9 11 9 12 3 6 11 4 8 10 3 6 11 11 9 12 11 9 12 12 11 15 4 8 14 5 10 13 4 8 14 12 11 15 12 11 15 13 13 18 5 10 17 6 12 16 5 10 17 13 13 18 13 13 18 7 2 21 6 12 20 0 1 19 6 12 20 7 2 21 8 14 3 7 15 2 15 17 23 7 15 2 14 16 22 15 17 23 9 18 6 8 14 3 16 19 24 8 14 3 15 17 23 16 19 24 10 20 9 9 18 6 17 21 25 9 18 6 16 19 24 17 21 25 11 22 12 10 20 9 18 23 26 10 20 9 17 21 25 18 23 26 12 24 15 11 22 12 19 25 27 11 22 12 18 23 26 19 25 27 13 26 18 12 24 15 20 27 28 12 24 15 19 25 27 20 27 28 7 15 21 13 26 18 14 16 29 13 26 18 20 27 28 14 16 29 17 28 30 20 29 31 18 31 33 20 29 31 19 30 32 18 31 33 20 34 31 17 35 30 14 33 35 16 32 34 14 33 35 17 35 30 15 36 36 14 37 35 16 38 34</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="bulbShape-lib" name="bulbShape">
+      <mesh>
+        <source id="bulbShape-lib-Position">
+          <float_array count="87" id="bulbShape-lib-Position-array">
+0.016938 0.125184 -0.024654
+-0.010422 0.125184 -0.030899
+-0.032364 0.125184 -0.013401
+-0.032364 0.125184 0.014663
+-0.010422 0.125184 0.032160
+0.016938 0.125184 0.025916
+0.029115 0.125184 0.000631
+0.012945 0.134002 -0.019646
+-0.008997 0.134002 -0.024654
+-0.026593 0.134002 -0.010622
+-0.026593 0.134002 0.011884
+-0.008997 0.134002 0.025916
+0.012945 0.134002 0.020908
+0.022710 0.134002 0.000631
+0.005748 0.140104 -0.010622
+-0.006429 0.140104 -0.013401
+-0.016193 0.140104 -0.005614
+-0.016193 0.140104 0.006876
+-0.006429 0.140104 0.014663
+0.005748 0.140104 0.011884
+0.011167 0.140104 0.000631
+-0.003226 0.142282 0.000631
+0.016938 0.070389 -0.024654
+-0.010422 0.070389 -0.030899
+-0.032364 0.070389 -0.013401
+-0.032364 0.070389 0.014663
+-0.010422 0.070389 0.032160
+0.016938 0.070389 0.025916
+0.029115 0.070389 0.000631
+</float_array>
+          <technique_common>
+            <accessor source="#bulbShape-lib-Position-array" count="29" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="bulbShape-lib-Normal">
+          <float_array count="87" id="bulbShape-lib-Normal-array">
+0.588934 0.328289 -0.738500
+-0.210188 0.328289 -0.920895
+-0.851035 0.328289 -0.409837
+-0.851035 0.328288 0.409837
+-0.210188 0.328289 0.920895
+0.588934 0.328289 0.738500
+0.944577 0.328289 0
+0.396201 0.772136 -0.496820
+-0.141402 0.772136 -0.619525
+-0.572527 0.772136 -0.275715
+-0.572527 0.772136 0.275715
+-0.141403 0.772136 0.619525
+0.396201 0.772136 0.496820
+0.635457 0.772136 0
+0.187746 0.953586 -0.235426
+-0.067006 0.953586 -0.293572
+-0.271301 0.953586 -0.130652
+-0.271301 0.953586 0.130652
+-0.067006 0.953586 0.293572
+0.187746 0.953586 0.235427
+0.301122 0.953586 0
+0 1.000000 0
+0.623490 0 -0.781831
+-0.222521 0 -0.974928
+-0.900969 0 -0.433884
+-0.900969 0 0.433884
+-0.222521 0 0.974928
+0.623490 0 0.781832
+1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#bulbShape-lib-Normal-array" count="29" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>false</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="bulbShape-lib-map1" name="map1">
+          <float_array count="86" id="bulbShape-lib-map1-array">
+0.374546 0.338141
+0.374546 0.470283
+0.331958 0.463399
+0.331958 0.357429
+0.374546 0.576253
+0.331958 0.548380
+0.374546 0.711794
+0.331958 0.708288
+0.331958 0.589676
+0.374546 0.796302
+0.331958 0.784663
+0.374546 0.928444
+0.331958 0.909156
+0.374547 0.093905
+0.374546 0.216023
+0.331958 0.216023
+0.331959 0.118092
+0.331958 0.313954
+0.302486 0.449053
+0.302486 0.391808
+0.302486 0.501446
+0.302486 0.719113
+0.302486 0.625643
+0.302486 0.809678
+0.302487 0.874777
+0.302486 0.216023
+0.302486 0.160182
+0.302486 0.271864
+0.239857 0.421590
+0.239857 0.474575
+0.239857 0.667585
+0.239857 0.768448
+0.239857 0.844995
+0.239857 0.188849
+0.239857 0.243197
+0.639187 0.338141
+0.639187 0.470283
+0.639186 0.576253
+0.639186 0.711794
+0.639186 0.796302
+0.639186 0.928444
+0.639186 0.093905
+0.639186 0.216023
+</float_array>
+          <technique_common>
+            <accessor source="#bulbShape-lib-map1-array" count="43" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="bulbShape-lib-Vertex">
+          <input semantic="POSITION" source="#bulbShape-lib-Position"/>
+          <input semantic="NORMAL" source="#bulbShape-lib-Normal"/>
+        </vertices>
+        <triangles material="lambert5" count="49">
+          <input semantic="VERTEX" offset="0" source="#bulbShape-lib-Vertex"/>
+          <input semantic="TEXCOORD" offset="1" set="0" source="#bulbShape-lib-map1"/>
+          <p>0 0 1 1 7 3 1 1 8 2 7 3 1 1 2 4 8 2 2 4 9 5 8 2 2 4 3 6 9 8 3 6 10 7 9 8 3 6 4 9 10 7 4 9 11 10 10 7 4 9 5 11 11 10 5 11 12 12 11 10 5 13 6 14 12 16 6 14 13 15 12 16 6 14 0 0 13 15 0 0 7 17 13 15 7 3 8 2 14 19 8 2 15 18 14 19 8 2 9 5 15 18 9 5 16 20 15 18 9 8 10 7 16 22 10 7 17 21 16 22 10 7 11 10 17 21 11 10 18 23 17 21 11 10 12 12 18 23 12 12 19 24 18 23 12 16 13 15 19 26 13 15 20 25 19 26 13 15 7 17 20 25 7 17 14 27 20 25 14 19 15 18 21 28 15 18 16 20 21 29 16 22 17 21 21 30 17 21 18 23 21 31 18 23 19 24 21 32 19 26 20 25 21 33 20 25 14 27 21 34 1 1 0 0 23 36 0 0 22 35 23 36 2 4 1 1 24 37 1 1 23 36 24 37 3 6 2 4 25 38 2 4 24 37 25 38 4 9 3 6 26 39 3 6 25 38 26 39 5 11 4 9 27 40 4 9 26 39 27 40 6 14 5 13 28 42 5 13 27 41 28 42 0 0 6 14 22 35 6 14 28 42 22 35</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_bb_light_white_halo05_halo0Shape1-lib" name="_bb_light_white_halo05_halo0Shape1">
+      <mesh>
+        <source id="_bb_light_white_halo05_halo0Shape1-lib-Position">
+          <float_array count="12" id="_bb_light_white_halo05_halo0Shape1-lib-Position-array">
+0 -0.239173 0.237921
+0 0.229574 0.237921
+0 -0.239173 -0.230826
+0 0.229574 -0.230826
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_light_white_halo05_halo0Shape1-lib-Position-array" count="4" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_light_white_halo05_halo0Shape1-lib-Normal">
+          <float_array count="12" id="_bb_light_white_halo05_halo0Shape1-lib-Normal-array">
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_light_white_halo05_halo0Shape1-lib-Normal-array" count="4" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>false</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_bb_light_white_halo05_halo0Shape1-lib-map1" name="map1">
+          <float_array count="8" id="_bb_light_white_halo05_halo0Shape1-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_light_white_halo05_halo0Shape1-lib-map1-array" count="4" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_bb_light_white_halo05_halo0Shape1-lib-Vertex">
+          <input semantic="POSITION" source="#_bb_light_white_halo05_halo0Shape1-lib-Position"/>
+          <input semantic="NORMAL" source="#_bb_light_white_halo05_halo0Shape1-lib-Normal"/>
+        </vertices>
+        <triangles material="lambert6" count="2">
+          <input semantic="VERTEX" offset="0" source="#_bb_light_white_halo05_halo0Shape1-lib-Vertex"/>
+          <input semantic="TEXCOORD" offset="1" set="0" source="#_bb_light_white_halo05_halo0Shape1-lib-map1"/>
+          <p>0 0 1 1 2 2 1 1 3 3 2 2</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_lights>
+    <light id="lightShape1-lib" name="lightShape1">
+      <technique_common>
+        <point>
+          <color sid="color">1.000000 0.771118 0.565000</color>
+          <constant_attenuation>1.000000</constant_attenuation>
+          <linear_attenuation>0</linear_attenuation>
+          <quadratic_attenuation>0</quadratic_attenuation>
+        </point>
+      </technique_common>
+      <technique profile="MAYA">
+        <intensity sid="intensity">1.000000</intensity>
+      </technique>
+    </light>
+  </library_lights>
+  <library_cameras>
+    <camera id="perspShape-lib" name="perspShape">
+      <optics>
+        <technique_common>
+          <perspective>
+            <yfov sid="yfov">37.849251</yfov>
+            <aspect_ratio>1.500000</aspect_ratio>
+            <znear sid="znear">0.001000</znear>
+            <zfar sid="zfar">10000.000000</zfar>
+          </perspective>
+        </technique_common>
+        <technique profile="MAYA">
+          <vertical_aperture>2.399995</vertical_aperture>
+          <horizontal_aperture sid="haperture">3.599993</horizontal_aperture>
+          <lens_squeeze sid="lenssqueeze">1.000000</lens_squeeze>
+        </technique>
+      </optics>
+    </camera>
+    <camera id="topShape-lib" name="topShape">
+      <optics>
+        <technique_common>
+          <orthographic>
+            <xmag sid="xmag">15.000000</xmag>
+            <aspect_ratio>1.500000</aspect_ratio>
+            <znear sid="znear">0.001000</znear>
+            <zfar sid="zfar">10.000000</zfar>
+          </orthographic>
+        </technique_common>
+        <technique profile="MAYA">
+          <vertical_aperture>2.399995</vertical_aperture>
+          <horizontal_aperture sid="haperture">3.599993</horizontal_aperture>
+          <lens_squeeze sid="lenssqueeze">1.000000</lens_squeeze>
+        </technique>
+      </optics>
+    </camera>
+    <camera id="frontShape-lib" name="frontShape">
+      <optics>
+        <technique_common>
+          <orthographic>
+            <xmag sid="xmag">15.000000</xmag>
+            <aspect_ratio>1.500000</aspect_ratio>
+            <znear sid="znear">0.001000</znear>
+            <zfar sid="zfar">10.000000</zfar>
+          </orthographic>
+        </technique_common>
+        <technique profile="MAYA">
+          <vertical_aperture>2.399995</vertical_aperture>
+          <horizontal_aperture sid="haperture">3.599993</horizontal_aperture>
+          <lens_squeeze sid="lenssqueeze">1.000000</lens_squeeze>
+        </technique>
+      </optics>
+    </camera>
+    <camera id="sideShape-lib" name="sideShape">
+      <optics>
+        <technique_common>
+          <orthographic>
+            <xmag sid="xmag">15.000000</xmag>
+            <aspect_ratio>1.500000</aspect_ratio>
+            <znear sid="znear">0.001000</znear>
+            <zfar sid="zfar">10.000000</zfar>
+          </orthographic>
+        </technique_common>
+        <technique profile="MAYA">
+          <vertical_aperture>2.399995</vertical_aperture>
+          <horizontal_aperture sid="haperture">3.599993</horizontal_aperture>
+          <lens_squeeze sid="lenssqueeze">1.000000</lens_squeeze>
+        </technique>
+      </optics>
+    </camera>
+  </library_cameras>
+  <library_visual_scenes>
+    <visual_scene id="DefaultScene" name="emergency_light_strong">
+      <node id="persp" name="persp" sid="persp">
+        <translate sid="translate">-0.374883 0.288999 0.239285</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 -64.200058</rotate>
+        <rotate sid="rotateX">1 0 0 336.861938</rotate>
+        <instance_camera url="#perspShape-lib"/>
+        <extra>
+          <technique profile="MAYA">
+            <visibility sid="visibility0">false</visibility>
+          </technique>
+        </extra>
+      </node>
+      <node id="top" name="top" sid="top">
+        <translate sid="translate">0 100.099998 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 -90.000076</rotate>
+        <instance_camera url="#topShape-lib"/>
+        <extra>
+          <technique profile="MAYA">
+            <visibility sid="visibility0">false</visibility>
+          </technique>
+        </extra>
+      </node>
+      <node id="front" name="front" sid="front">
+        <translate sid="translate">0 0 100.099998</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <instance_camera url="#frontShape-lib"/>
+        <extra>
+          <technique profile="MAYA">
+            <visibility sid="visibility0">false</visibility>
+          </technique>
+        </extra>
+      </node>
+      <node id="side" name="side" sid="side">
+        <translate sid="translate">100.099998 0 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 90.000076</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <instance_camera url="#sideShape-lib"/>
+        <extra>
+          <technique profile="MAYA">
+            <visibility sid="visibility0">false</visibility>
+          </technique>
+        </extra>
+      </node>
+      <node id="light1" name="light1" sid="light1">
+        <translate sid="translate">0 0.142188 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <scale sid="scale">3.000000 0.600000 0.000000</scale>
+        <instance_light url="#lightShape1-lib"/>
+      </node>
+      <node id="group2" name="group2" sid="group2">
+        <translate sid="rotatePivot">-0.000970 0.130021 0.003547</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <translate sid="rotatePivotInverse">0.000970 -0.130021 -0.003547</translate>
+        <translate sid="scalePivot">-0.000970 0.130021 0.003547</translate>
+        <translate sid="scalePivotInverse">0.000970 -0.130021 -0.003547</translate>
+        <node id="_collider_box_b1" name="_collider_box_b1" sid="_collider_box_b1">
+          <translate sid="translate">-0.002405 0.071265 0</translate>
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <scale sid="scale">0.084136 0.146844 0.084136</scale>
+          <instance_geometry url="#_collider_box_bShape1-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert1" target="#lambert1"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="lamp" name="lamp" sid="lamp">
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <instance_geometry url="#lampShape-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert5" target="#lambert5">
+                  <bind semantic="UVSET0" target="#lampShape-lib-map1"/>
+                </instance_material>
+                <instance_material symbol="lambert1" target="#lambert1"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="bulb" name="bulb" sid="bulb">
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <instance_geometry url="#bulbShape-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert5" target="#lambert5">
+                  <bind semantic="UVSET0" target="#bulbShape-lib-map1"/>
+                </instance_material>
+                <instance_material symbol="lambert1" target="#lambert1"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+          <node id="_bb_light_white_halo05_halo01" name="_bb_light_white_halo05_halo01" sid="_bb_light_white_halo05_halo01">
+            <translate sid="translate">0 0.149582 0</translate>
+            <translate sid="rotatePivot">0 -0.004800 0.003547</translate>
+            <rotate sid="rotateZ">0 0 1 0</rotate>
+            <rotate sid="rotateY">0 1 0 0</rotate>
+            <rotate sid="rotateX">1 0 0 0</rotate>
+            <translate sid="rotatePivotInverse">0 0.004800 -0.003547</translate>
+            <translate sid="scalePivot">0 -0.004800 0.003547</translate>
+            <scale sid="scale">0.723101 0.723101 0.723101</scale>
+            <translate sid="scalePivotInverse">0 0.004800 -0.003547</translate>
+            <instance_geometry url="#_bb_light_white_halo05_halo0Shape1-lib">
+              <bind_material>
+                <technique_common>
+                  <instance_material symbol="lambert6" target="#lambert6">
+                    <bind semantic="UVSET0" target="#_bb_light_white_halo05_halo0Shape1-lib-map1"/>
+                  </instance_material>
+                </technique_common>
+              </bind_material>
+            </instance_geometry>
+          </node>
+        </node>
+      </node>
+      <extra>
+        <technique profile="MAYA">
+          <start_time>0.041667</start_time>
+          <end_time>2.000000</end_time>
+        </technique>
+      </extra>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#DefaultScene"/>
+  </scene>
+</COLLADA>

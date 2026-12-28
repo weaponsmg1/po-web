@@ -1,0 +1,80 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_flourlight_flickering" 
+		Type="Lamp" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "fluorescentShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+
+	<PHYSICS
+		SubName = "lampShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+
+	<GRAPHICS
+		ModelFile = "modern_mine_flourlight_flickering"	
+		CastShadows = "false"	
+	/>
+
+	
+	<ATTACH_BILLBOARDS>
+		<Pair Light="pointLight1" Billboard="halo01" />
+		<Pair Light="pointLight1" Billboard="halo01" />
+	</ATTACH_BILLBOARDS>
+
+<GAME
+		InteractDist = "2.1f"
+
+		TurnOnTime = "2"
+		TurnOffTime = "1"
+
+		InteractOff = "false"
+		InteractOn = "false"
+
+		TurnOnSound = ""
+		
+		OffMaterial = "modern_mine_flour_light_off"
+		OffSubMesh = ""
+		
+		Flickering = "true"
+		
+		FlickerOffSound = "lm_light_flicker"
+		FlickerOnSound = "lm_light_flicker_lower"
+		
+		FlickerOnMinLength = "0.1"
+		FlickerOnMaxLength = "0.5"
+		FlickerOffMinLength = "0.2"
+		FlickerOffMaxLength = "0.7"
+		FlickerOffColor = "0 0 0 0"
+		FlickerOffRadius = "3.7"
+		FlickerFade = "false"
+		FlickerOnFadeLength = "1"
+		FlickerOffFadeLength = "1"
+	/>
+
+
+
+
+
+	
+	
+	
+</ENTITY>

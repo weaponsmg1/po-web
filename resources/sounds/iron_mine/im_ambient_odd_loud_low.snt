@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="im_ambient_odd_loud_low" StartSound="" StopSound="" />
+  <PROPERTIES Volume="1" MinDistance="5" MaxDistance="35" Random="1" Interval="0" FadeEnd="False" FadeStart="False" Stream="False" Loop="True" Use3D="False" Blockable="False" BlockVolumeMul="0.5" Priority="0" />
+</SOUNDENTITY>

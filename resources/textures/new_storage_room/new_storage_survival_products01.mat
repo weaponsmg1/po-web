@@ -1,0 +1,8 @@
+<Material>
+  <Main Type="Bump" PhysicsMaterial="Generic_Hard" UseAlpha="False" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="new_storage_survival_products01.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <NMap File="item_meat_bump.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Illumination File="" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

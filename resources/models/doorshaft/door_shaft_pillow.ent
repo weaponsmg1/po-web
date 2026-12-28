@@ -1,0 +1,92 @@
+<ENTITY>
+	<MAIN 
+		Name="door_shaft_pillow" 
+		Type="Object" 
+		Subtype="Normal" 
+		
+	/>
+	
+	<PHYSICS
+		SubName = "joint1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint3"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint4"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint5"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint6"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+		
+	<GRAPHICS
+		ModelFile = "furniture_pillow01"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		GrabMassMul = "8"
+	/>
+	
+</ENTITY>

@@ -1,0 +1,47 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_container_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+
+	<PHYSICS
+		SubName = "doorShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "12"
+		MaxLinearSpeed = "12"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+	<PHYSICS
+		SubName = "hullShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0"
+		LinearDamping = "0"
+		MaxAngularSpeed = "0"
+		MaxLinearSpeed = "0"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+	<GRAPHICS
+		ModelFile = "modern_mine_container_broken"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

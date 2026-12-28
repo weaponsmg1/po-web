@@ -1,0 +1,53 @@
+<ENTITY>
+	<MAIN 
+		Name="water_cave_wall" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.15"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "water_cave_wall"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+		
+		CanBeThrown = "False"
+		
+		Health = "26"
+		Toughness = "14"
+		
+		Breakable = "true"
+		BreakSound = "lm_event_break_wall_lower"
+		BreakEntity = "water_cave_wall_broken.ent"
+		BreakPS = "particle_stonedust_small"
+		BreakImpulse = "400"
+		BreakPlayerImpulse = "9000"
+		BreakNormalSpeed = "2"
+		BreakCenterForce = "400"
+		
+		BreakExplosion = "false"
+		BreakExpl_Radius = "5"
+		BreakExpl_MinDamage = "0"
+		BreakExpl_MaxDamage = "0"
+		BreakExpl_MinForce = "10"
+		BreakExpl_MaxForce = "4800"
+		BreakExpl_MaxImpulse = "2000"
+		BreakExpl_MinMass = "0"
+	/>
+	
+</ENTITY>

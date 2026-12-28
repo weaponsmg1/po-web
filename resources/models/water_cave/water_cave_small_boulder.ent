@@ -1,0 +1,35 @@
+<ENTITY>
+	<MAIN 
+		Name="water_cave_small_boulder" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		CollideCharacter = "true"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Rock_Roll"
+		Mass="24"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.7"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "1.5"
+		MaxLinearSpeed = "1.5"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+		AutoDisableLinearThreshold = "2"
+		AutoDisableAngularThreshold = "2"
+		AutoDisableNumSteps = "5"
+	/>
+
+	<GRAPHICS
+		ModelFile = "water_cave_small_boulder"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+	/>
+	
+</ENTITY>

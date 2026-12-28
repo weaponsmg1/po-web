@@ -1,0 +1,721 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.0">
+  <asset>
+    <contributor>
+      <author>jens</author>
+      <authoring_tool>Maya 7.0 | ColladaMaya v0.86</authoring_tool>
+      <source_data>file://C|/penumbra2/work_models/modern_mine/searchlight/searchlight.mb</source_data>
+    </contributor>
+    <created>2006-10-20T22:00:49Z</created>
+    <modified>2006-10-20T22:00:49Z</modified>
+    <unit name="meter" meter="1.000000"/>
+    <up_axis>Y_UP</up_axis>
+  </asset>
+  <library_images>
+    <image id="file4-image" name="file4">
+      <init_from>file://C|/penumbra2/redist/models/modern_mine/modern_mine_searchlight.jpg</init_from>
+    </image>
+    <image id="file3-image" name="file3">
+      <init_from>file://C|/penumbra2/redist/billboards/light_blue_halo.jpg</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="lambert5" name="lambert5">
+      <instance_effect url="#lambert5-fx"/>
+    </material>
+    <material id="lambert4" name="lambert4">
+      <instance_effect url="#lambert4-fx"/>
+    </material>
+  </library_materials>
+  <library_effects>
+    <effect id="lambert5-fx" name="lambert5">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <texture texture="file4-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="lambert4-fx" name="lambert4">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <texture texture="file3-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="searchlightShape-lib" name="searchlightShape">
+      <mesh>
+        <source id="searchlightShape-lib-Position">
+          <float_array count="180" id="searchlightShape-lib-Position-array">
+0.099917 0.141674 -0.076171
+0.038165 0.186539 -0.076171
+-0.038165 0.186539 -0.076171
+-0.099917 0.141674 -0.076171
+-0.123504 0.069080 -0.076171
+-0.099917 -0.003514 -0.076171
+-0.038165 -0.048379 -0.076171
+0.038165 -0.048379 -0.076171
+0.099917 -0.003514 -0.076171
+0.123504 0.069080 -0.076171
+0.099917 0.141674 0.076171
+0.038165 0.186539 0.076171
+-0.038165 0.186539 0.076171
+-0.099917 0.141674 0.076171
+-0.123504 0.069080 0.076171
+-0.099917 -0.003514 0.076171
+-0.038165 -0.048379 0.076171
+0.038165 -0.048379 0.076171
+0.099917 -0.003514 0.076171
+0.123504 0.069080 0.076171
+0.086345 0.131813 0.076171
+0.032981 0.170584 0.076171
+-0.032981 0.170584 0.076171
+-0.086345 0.131813 0.076171
+-0.106728 0.069080 0.076171
+-0.086345 0.006347 0.076171
+-0.032981 -0.032425 0.076171
+0.032981 -0.032425 0.076171
+0.086345 0.006347 0.076171
+0.106728 0.069080 0.076171
+0.086345 0.131813 0.054831
+0.032981 0.170584 0.054831
+-0.032981 0.170584 0.054831
+-0.086345 0.131813 0.054831
+-0.106728 0.069080 0.054831
+-0.086345 0.006347 0.054831
+-0.032981 -0.032425 0.054831
+0.032981 -0.032425 0.054831
+0.086345 0.006347 0.054831
+0.106728 0.069080 0.054831
+0.100862 0.069080 -0.076171
+0.081599 0.128365 -0.076171
+0.081599 0.009795 -0.076171
+0.031168 -0.026845 -0.076171
+-0.031168 -0.026845 -0.076171
+-0.081599 0.009795 -0.076171
+-0.100862 0.069080 -0.076171
+-0.081599 0.128365 -0.076171
+-0.031168 0.165005 -0.076171
+0.031168 0.165005 -0.076171
+0.100862 0.069080 -0.124927
+0.081599 0.128365 -0.124927
+0.081599 0.009795 -0.124927
+0.031168 -0.026845 -0.124927
+-0.031168 -0.026845 -0.124927
+-0.081599 0.009795 -0.124927
+-0.100862 0.069080 -0.124927
+-0.081599 0.128365 -0.124927
+-0.031168 0.165005 -0.124927
+0.031168 0.165005 -0.124927
+</float_array>
+          <technique_common>
+            <accessor source="#searchlightShape-lib-Position-array" count="60" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="searchlightShape-lib-Normal">
+          <float_array count="360" id="searchlightShape-lib-Normal-array">
+0.809017 0.587785 -0.000000
+0.309017 0.951057 0.000000
+0.309017 0.951057 0.000000
+0.809017 0.587785 -0.000000
+-0.309017 0.951056 -0.000000
+-0.309017 0.951056 -0.000000
+-0.809017 0.587785 -0.000000
+-0.809017 0.587785 -0.000000
+-1.000000 0.000000 -0.000000
+-1.000000 0.000000 -0.000000
+-0.809017 -0.587785 -0.000000
+-0.809017 -0.587785 -0.000000
+-0.309017 -0.951057 0.000000
+-0.309017 -0.951057 0.000000
+0.309017 -0.951057 -0.000000
+0.309017 -0.951057 -0.000000
+0.809017 -0.587785 0.000000
+0.809017 -0.587785 0.000000
+1.000000 -0.000000 -0.000000
+1.000000 -0.000000 -0.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0.000000 -0.000000 1.000000
+0.000000 -0.000000 1.000000
+0.000000 -0.000000 1.000000
+0.000000 -0.000000 1.000000
+0.000000 -0.000000 1.000000
+0.000000 -0.000000 1.000000
+0.000000 -0.000000 1.000000
+0.000000 -0.000000 1.000000
+0.000000 -0.000000 1.000000
+0.000000 -0.000000 1.000000
+0.000001 0.000000 1.000000
+0.000000 0.000001 1.000000
+0.000000 0.000001 1.000000
+0.000001 0.000000 1.000000
+-0.000000 0.000001 1.000000
+-0.000000 0.000001 1.000000
+-0.000001 0.000000 1.000000
+-0.000001 0.000000 1.000000
+-0.000001 0.000000 1.000000
+-0.000001 0.000000 1.000000
+-0.000000 -0.000000 1.000000
+-0.000000 -0.000000 1.000000
+0 -0.000000 1.000000
+0 -0.000000 1.000000
+0 -0.000000 1.000000
+0 -0.000000 1.000000
+0.000000 -0.000000 1.000000
+0.000000 -0.000000 1.000000
+0.000001 0.000000 1.000000
+0.000001 0.000000 1.000000
+-0.809017 -0.587785 0.000000
+-0.309017 -0.951057 0.000000
+-0.309017 -0.951057 0.000000
+-0.809017 -0.587785 0.000000
+0.309017 -0.951056 0.000000
+0.309017 -0.951056 0.000000
+0.809017 -0.587785 -0.000000
+0.809017 -0.587785 -0.000000
+1.000000 -0.000000 -0.000000
+1.000000 -0.000000 -0.000000
+0.809017 0.587785 -0.000000
+0.809017 0.587785 -0.000000
+0.309017 0.951057 0.000000
+0.309017 0.951057 0.000000
+-0.309017 0.951057 -0.000000
+-0.309017 0.951057 -0.000000
+-0.809017 0.587785 0.000000
+-0.809017 0.587785 0.000000
+-1.000000 -0.000000 0.000000
+-1.000000 -0.000000 0.000000
+0 -0.000000 -1.000000
+0 0.000000 -1.000000
+0 0.000000 -1.000000
+0 -0.000000 -1.000000
+0 0.000000 -1.000000
+0 0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 -0.000000 -1.000000
+0 0.000000 -1.000000
+0 0.000000 -1.000000
+0.809017 0.587785 -0.000000
+1.000000 -0.000000 -0.000000
+1.000000 -0.000000 -0.000000
+0.809017 0.587785 -0.000000
+0.809017 -0.587785 -0.000000
+0.809017 -0.587785 -0.000000
+0.309017 -0.951057 -0.000000
+0.309017 -0.951057 -0.000000
+-0.309017 -0.951057 -0.000000
+-0.309017 -0.951057 -0.000000
+-0.809017 -0.587785 -0.000000
+-0.809017 -0.587785 -0.000000
+-1.000000 -0.000000 -0.000000
+-1.000000 -0.000000 -0.000000
+-0.809017 0.587785 -0.000000
+-0.809017 0.587785 -0.000000
+-0.309017 0.951056 -0.000000
+-0.309017 0.951056 -0.000000
+0.309017 0.951057 -0.000000
+0.309017 0.951057 -0.000000
+</float_array>
+          <technique_common>
+            <accessor source="#searchlightShape-lib-Normal-array" count="120" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>false</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="searchlightShape-lib-map1" name="map1">
+          <float_array count="210" id="searchlightShape-lib-map1-array">
+0.055076 0.505973
+0.056886 0.423325
+0.330643 0.424071
+0.331774 0.510020
+0.057894 0.341535
+0.328985 0.339128
+0.055076 0.602753
+0.332240 0.597234
+0.536392 0.326530
+0.057521 0.260488
+0.326826 0.254904
+0.536392 0.227917
+0.055413 0.179805
+0.324177 0.171100
+0.050255 0.097371
+0.321097 0.087405
+0.053285 0.933726
+0.057088 0.849954
+0.330069 0.854125
+0.328395 0.939139
+0.057831 0.768000
+0.331306 0.769009
+0.677123 0.502427
+0.056879 0.685674
+0.332038 0.683476
+0.462708 0.353624
+0.462708 0.200921
+0.672332 0.422695
+0.584981 0.161594
+0.673814 0.130195
+0.762851 0.162489
+0.808342 0.225088
+0.812704 0.324509
+0.761178 0.394875
+0.885035 0.203923
+0.585968 0.392924
+0.811670 0.102454
+0.887122 0.350237
+0.852416 0.630398
+0.910052 0.709726
+0.910052 0.807781
+0.852416 0.887109
+0.759160 0.917410
+0.665904 0.887109
+0.608269 0.807781
+0.608269 0.709726
+0.665904 0.630398
+0.759160 0.600097
+0.876769 0.598816
+0.949097 0.698367
+0.923376 0.706725
+0.860872 0.620695
+0.949097 0.821420
+0.923376 0.813063
+0.759739 0.560790
+0.759739 0.587835
+0.876769 0.920972
+0.860872 0.899092
+0.642709 0.598816
+0.658605 0.620695
+0.759739 0.958997
+0.759739 0.931952
+0.570380 0.698367
+0.596102 0.706725
+0.642709 0.920972
+0.658605 0.899092
+0.570380 0.821420
+0.596102 0.813063
+0.360150 0.879346
+0.360150 0.773303
+0.391873 0.773303
+0.391873 0.879346
+0.360150 0.687512
+0.391873 0.687512
+0.360150 0.965137
+0.391873 0.965137
+0.031012 0.422824
+0.360150 0.586659
+0.391873 0.586659
+0.808153 0.458003
+0.360150 0.485806
+0.391873 0.485806
+0.360150 0.423476
+0.391873 0.423476
+0.536756 0.099929
+0.360150 0.317432
+0.391873 0.317432
+0.032565 0.341393
+0.360150 0.231642
+0.391873 0.231642
+0.539756 0.455139
+0.360150 0.130789
+0.391873 0.130789
+0.673685 0.051190
+0.360150 0.029936
+0.391873 0.029936
+0.030895 0.686183
+0.027614 0.506697
+0.027861 0.923725
+0.027572 0.602035
+0.032420 0.848644
+0.032431 0.768089
+0.025385 0.107652
+0.031144 0.181516
+0.032542 0.260843
+</float_array>
+          <technique_common>
+            <accessor source="#searchlightShape-lib-map1-array" count="105" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="searchlightShape-lib-Vertex">
+          <input semantic="POSITION" source="#searchlightShape-lib-Position"/>
+        </vertices>
+        <triangles material="lambert5" count="116">
+          <input semantic="VERTEX" offset="0" source="#searchlightShape-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#searchlightShape-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#searchlightShape-lib-map1"/>
+          <p>0 0 6 1 1 0 10 3 7 1 1 0 11 2 3 10 3 7 1 1 0 2 4 1 11 2 3 2 4 1 12 5 2 11 2 3 2 4 1 3 6 4 12 5 2 3 6 4 13 7 5 12 5 2 3 6 4 4 8 9 13 7 5 4 8 9 14 9 10 13 7 5 4 8 9 5 10 12 14 9 10 5 10 12 15 11 13 14 9 10 5 10 12 6 12 14 15 11 13 6 12 14 16 13 15 15 11 13 6 12 16 7 14 17 16 13 19 7 14 17 17 15 18 16 13 19 7 14 17 8 16 20 17 15 18 8 16 20 18 17 21 17 15 18 8 16 20 9 18 23 18 17 21 9 18 23 19 19 24 18 17 21 9 18 23 0 0 6 19 19 24 0 0 6 10 3 7 19 19 24 51 20 28 50 21 29 59 29 11 50 21 29 52 22 30 59 29 11 52 22 30 53 23 31 59 29 11 53 23 31 54 24 32 59 29 11 54 24 32 55 25 33 59 29 11 55 25 33 56 26 27 59 29 11 56 26 27 57 27 35 59 29 11 57 27 35 58 28 8 59 29 11 30 30 38 31 31 39 39 39 47 31 31 39 32 32 40 39 39 47 32 32 40 33 33 41 39 39 47 33 33 41 34 34 42 39 39 47 34 34 42 35 35 43 39 39 47 35 35 43 36 36 44 39 39 47 36 36 44 37 37 45 39 39 47 37 37 45 38 38 46 39 39 47 10 40 48 11 41 49 20 43 51 11 41 49 21 42 50 20 43 51 11 41 49 12 44 52 21 42 50 12 44 52 22 45 53 21 42 50 12 44 52 13 46 56 22 45 53 13 46 56 23 47 57 22 45 53 13 46 56 14 48 60 23 47 57 14 48 60 24 49 61 23 47 57 14 48 60 15 50 64 24 49 61 15 50 64 25 51 65 24 49 61 15 50 64 16 52 66 25 51 65 16 52 66 26 53 67 25 51 65 16 52 66 17 54 62 26 53 67 17 54 62 27 55 63 26 53 67 17 54 62 18 56 58 27 55 63 18 56 58 28 57 59 27 55 63 18 56 58 19 58 54 28 57 59 19 58 54 29 59 55 28 57 59 19 58 54 10 40 48 29 59 55 10 40 48 20 43 51 29 59 55 20 60 74 21 61 68 30 63 75 21 61 68 31 62 71 30 63 75 21 61 68 22 64 69 31 62 71 22 64 69 32 65 70 31 62 71 22 64 69 23 66 72 32 65 70 23 66 72 33 67 73 32 65 70 23 66 72 24 68 77 33 67 73 24 68 77 34 69 78 33 67 73 24 68 77 25 70 80 34 69 78 25 70 80 35 71 81 34 69 78 25 70 80 26 72 82 35 71 81 26 72 82 36 73 83 35 71 81 26 72 82 27 74 85 36 73 83 27 74 85 37 75 86 36 73 83 27 74 85 28 76 88 37 75 86 28 76 88 38 77 89 37 75 86 28 76 88 29 78 91 38 77 89 29 78 91 39 79 92 38 77 89 29 78 91 20 60 94 39 79 92 20 60 94 30 63 95 39 79 92 0 80 6 9 81 23 41 83 99 9 81 23 40 82 96 41 83 99 9 81 23 8 84 20 40 82 96 8 84 20 42 85 101 40 82 96 8 84 20 7 86 17 42 85 101 7 86 17 43 87 100 42 85 101 7 86 17 6 88 16 43 87 100 6 88 16 44 89 98 43 87 100 6 88 14 5 90 12 44 89 102 5 90 12 45 91 103 44 89 102 5 90 12 4 92 9 45 91 103 4 92 9 46 93 104 45 91 103 4 92 9 3 94 4 46 93 104 3 94 4 47 95 87 46 93 104 3 94 4 2 96 1 47 95 87 2 96 1 48 97 76 47 95 87 2 96 1 1 98 0 48 97 76 1 98 0 49 99 97 48 97 76 1 98 0 0 80 6 49 99 97 0 80 6 41 83 99 49 99 97 41 100 84 40 101 93 51 103 28 40 101 93 50 102 29 51 103 28 40 101 93 42 104 36 50 102 29 42 104 36 52 105 30 50 102 29 42 104 36 43 106 34 52 105 30 43 106 34 53 107 31 52 105 30 43 106 34 44 108 37 53 107 31 44 108 37 54 109 32 53 107 31 44 108 37 45 110 79 54 109 32 45 110 79 55 111 33 54 109 32 45 110 79 46 112 22 55 111 33 46 112 22 56 113 27 55 111 33 46 112 22 47 114 90 56 113 27 47 114 90 57 115 35 56 113 27 47 114 90 48 116 25 57 115 35 48 116 25 58 117 8 57 115 35 48 116 25 49 118 26 58 117 8 49 118 26 59 119 11 58 117 8 49 118 26 41 100 84 59 119 11 41 100 84 51 103 28 59 119 11</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_bb_light_blue_halo_halo0Shape2-lib" name="_bb_light_blue_halo_halo0Shape2">
+      <mesh>
+        <source id="_bb_light_blue_halo_halo0Shape2-lib-Position">
+          <float_array count="12" id="_bb_light_blue_halo_halo0Shape2-lib-Position-array">
+-0.739205 0.854897 0.016828
+-0.739205 -0.623514 0.016828
+0.739205 0.854897 0.016828
+0.739205 -0.623514 0.016828
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_light_blue_halo_halo0Shape2-lib-Position-array" count="4" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_light_blue_halo_halo0Shape2-lib-Normal">
+          <float_array count="12" id="_bb_light_blue_halo_halo0Shape2-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_light_blue_halo_halo0Shape2-lib-Normal-array" count="4" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>false</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_bb_light_blue_halo_halo0Shape2-lib-map1" name="map1">
+          <float_array count="8" id="_bb_light_blue_halo_halo0Shape2-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_light_blue_halo_halo0Shape2-lib-map1-array" count="4" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_bb_light_blue_halo_halo0Shape2-lib-Vertex">
+          <input semantic="POSITION" source="#_bb_light_blue_halo_halo0Shape2-lib-Position"/>
+          <input semantic="NORMAL" source="#_bb_light_blue_halo_halo0Shape2-lib-Normal"/>
+        </vertices>
+        <triangles material="lambert4" count="2">
+          <input semantic="VERTEX" offset="0" source="#_bb_light_blue_halo_halo0Shape2-lib-Vertex"/>
+          <input semantic="TEXCOORD" offset="1" set="0" source="#_bb_light_blue_halo_halo0Shape2-lib-map1"/>
+          <p>0 0 1 1 2 2 1 1 3 3 2 2</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_collider_box_bShape1-lib" name="_collider_box_bShape1">
+      <mesh>
+        <source id="_collider_box_bShape1-lib-Position">
+          <float_array count="24" id="_collider_box_bShape1-lib-Position-array">
+-0.175897 -0.105036 0.174316
+0.172736 -0.105036 0.174316
+-0.175897 0.243596 0.174316
+0.172736 0.243596 0.174316
+-0.175897 0.243596 -0.174316
+0.172736 0.243596 -0.174316
+-0.175897 -0.105036 -0.174316
+0.172736 -0.105036 -0.174316
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape1-lib-Normal">
+          <float_array count="72" id="_collider_box_bShape1-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>false</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_collider_box_bShape1-lib-map1" name="map1">
+          <float_array count="28" id="_collider_box_bShape1-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_collider_box_bShape1-lib-Vertex">
+          <input semantic="POSITION" source="#_collider_box_bShape1-lib-Position"/>
+        </vertices>
+        <triangles material="lambert5" count="12">
+          <input semantic="VERTEX" offset="0" source="#_collider_box_bShape1-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_collider_box_bShape1-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_collider_box_bShape1-lib-map1"/>
+          <p>0 0 0 1 1 1 2 3 2 1 1 1 3 2 3 2 3 2 2 4 2 3 5 3 4 7 4 3 5 3 5 6 5 4 7 4 4 8 4 5 9 5 6 11 6 5 9 5 7 10 7 6 11 6 6 12 6 7 13 7 0 15 8 7 13 7 1 14 9 0 15 8 1 16 1 7 17 10 3 19 3 7 17 10 5 18 11 3 19 3 6 20 12 0 21 0 4 23 13 0 21 0 2 22 2 4 23 13</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_lights>
+    <light id="water_cave_spotlight_lampaShape-lib" name="water_cave_spotlight_lampaShape">
+      <technique_common>
+        <spot>
+          <color sid="color">0.801000 1.000000 0.981427</color>
+          <constant_attenuation>1.000000</constant_attenuation>
+          <linear_attenuation>0</linear_attenuation>
+          <quadratic_attenuation>0</quadratic_attenuation>
+          <falloff_angle sid="angle">83.306725</falloff_angle>
+          <falloff_exponent>1</falloff_exponent>
+        </spot>
+      </technique_common>
+      <technique profile="MAYA">
+        <intensity sid="intensity">1.405000</intensity>
+        <penumbra_angle sid="penumbra">5.206800</penumbra_angle>
+        <dropoff sid="dropoff">0</dropoff>
+      </technique>
+    </light>
+  </library_lights>
+  <library_visual_scenes>
+    <visual_scene id="DefaultScene" name="searchlight">
+      <node id="group2" name="group2" sid="group2">
+        <translate sid="rotatePivot">0 0.069080 -0.009078</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <translate sid="rotatePivotInverse">-0 -0.069080 0.009078</translate>
+        <translate sid="scalePivot">0 0.069080 -0.009078</translate>
+        <translate sid="scalePivotInverse">-0 -0.069080 0.009078</translate>
+        <node id="searchlight" name="searchlight" sid="searchlight">
+          <translate sid="rotatePivot">0 0.069080 0</translate>
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <translate sid="rotatePivotInverse">-0 -0.069080 -0</translate>
+          <translate sid="scalePivot">0 0.069080 0</translate>
+          <translate sid="scalePivotInverse">-0 -0.069080 -0</translate>
+          <instance_geometry url="#searchlightShape-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert5" target="#lambert5">
+                  <bind semantic="UVSET0" target="#searchlightShape-lib-map1"/>
+                </instance_material>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+          <node id="_bb_light_blue_halo_halo02" name="_bb_light_blue_halo_halo02" sid="_bb_light_blue_halo_halo02">
+            <translate sid="translate">0 0.015257 0.107275</translate>
+            <translate sid="rotatePivot">0 0.115691 0.016828</translate>
+            <rotate sid="rotateZ">0 0 1 0</rotate>
+            <rotate sid="rotateY">0 1 0 0</rotate>
+            <rotate sid="rotateX">1 0 0 0</rotate>
+            <translate sid="rotatePivotInverse">-0 -0.115691 -0.016828</translate>
+            <translate sid="scalePivot">0 0.115691 0.016828</translate>
+            <scale sid="scale">1.124960 1.124960 1.124960</scale>
+            <translate sid="scalePivotInverse">-0 -0.115691 -0.016828</translate>
+            <instance_geometry url="#_bb_light_blue_halo_halo0Shape2-lib">
+              <bind_material>
+                <technique_common>
+                  <instance_material symbol="lambert4" target="#lambert4">
+                    <bind semantic="UVSET0" target="#_bb_light_blue_halo_halo0Shape2-lib-map1"/>
+                  </instance_material>
+                </technique_common>
+              </bind_material>
+            </instance_geometry>
+          </node>
+        </node>
+        <node id="_collider_box_b1" name="_collider_box_b1" sid="_collider_box_b1">
+          <translate sid="rotatePivot">-0.001581 0.069280 0</translate>
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <translate sid="rotatePivotInverse">0.001581 -0.069280 -0</translate>
+          <translate sid="scalePivot">-0.001581 0.069280 0</translate>
+          <scale sid="scale">0.647165 0.647165 0.647165</scale>
+          <translate sid="scalePivotInverse">0.001581 -0.069280 -0</translate>
+          <instance_geometry url="#_collider_box_bShape1-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert5" target="#lambert5">
+                  <bind semantic="UVSET0" target="#_collider_box_bShape1-lib-map1"/>
+                </instance_material>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+      </node>
+      <node id="water_cave_spotlight_lampa" name="water_cave_spotlight_lampa" sid="water_cave_spotlight_lampa">
+        <translate sid="translate">0.007671 0.077630 0.117813</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 -183.528549</rotate>
+        <scale sid="scale">9.500000 0.500000 1.000000</scale>
+        <instance_light url="#water_cave_spotlight_lampaShape-lib"/>
+      </node>
+      <extra>
+        <technique profile="MAYA">
+          <start_time>0.041667</start_time>
+          <end_time>2.000000</end_time>
+        </technique>
+      </extra>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#DefaultScene"/>
+  </scene>
+</COLLADA>

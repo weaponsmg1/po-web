@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="mine_event_react" StartSound="" StopSound="" />
+  <PROPERTIES Volume="0.6" MinDistance="1" MaxDistance="5" Random="0.5" Interval="0" FadeEnd="False" FadeStart="False" Stream="False" Loop="False" Use3D="True" Blockable="False" BlockVolumeMul="0.5" Priority="0" />
+</SOUNDENTITY>

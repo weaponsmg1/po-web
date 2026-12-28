@@ -1,0 +1,62 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_tunnellight_small_flicker" 
+		Type="Lamp" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "lampShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "modern_mine_tunnellight_small"	
+		CastShadows = "false"	
+	/>
+	
+	<ATTACH_BILLBOARDS>
+		<Pair Light="light1" Billboard="halo01" />
+		<Pair Light="light1" Billboard="halo01" />
+	</ATTACH_BILLBOARDS>
+	
+	<GAME
+		InteractDist = "2.1f"
+
+		TurnOnTime = "2"
+		TurnOffTime = "1"
+
+		InteractOff = "false"
+		InteractOn = "false"
+
+		TurnOnSound = ""
+
+		OffMaterial = "modern_mine_tunnellight_off"
+		OffSubMesh = ""
+		
+		Flickering = "true"
+		
+		FlickerOffSound = "lm_light_flicker"
+		FlickerOnSound = "lm_light_flicker_lower"
+		
+		FlickerOnMinLength = "0.2"
+		FlickerOnMaxLength = "1"
+		FlickerOffMinLength = "0.2"
+		FlickerOffMaxLength = "0.4"
+		FlickerOffColor = "0 0 0 0"
+		FlickerOffRadius = "5"
+		FlickerFade = "false"
+		FlickerOnFadeLength = "1"
+		FlickerOffFadeLength = "1"
+	/>
+</ENTITY>

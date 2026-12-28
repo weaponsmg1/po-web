@@ -1,0 +1,53 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_woodcrate02" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Special_Wood"
+		Mass="26"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.2"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "modern_mine_woodcrate"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Push"
+		
+		CanBeThrown = "False"
+		
+		Health = "40"
+		Toughness = "8"
+		
+		Breakable = "true"
+		BreakSound = "break_wooden_barrel"
+		BreakEntity = "modern_mine_woodcrate_broken.ent"
+		BreakPS = "particle_expl_dust_small"
+		BreakImpulse = "130"
+		BreakPlayerImpulse = "9000"
+		BreakNormalSpeed = "1"
+		BreakCenterForce = "200"
+		
+		BreakExplosion = "false"
+		BreakExpl_Radius = "5"
+		BreakExpl_MinDamage = "0"
+		BreakExpl_MaxDamage = "0"
+		BreakExpl_MinForce = "10"
+		BreakExpl_MaxForce = "4800"
+		BreakExpl_MaxImpulse = "2000"
+		BreakExpl_MinMass = "0"
+	/>
+	
+</ENTITY>

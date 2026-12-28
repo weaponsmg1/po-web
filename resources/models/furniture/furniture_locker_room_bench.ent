@@ -1,0 +1,30 @@
+<ENTITY>
+	<MAIN 
+		Name="furniture_locker_room_bench" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Metal_Soft_Furniture"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.7"
+		LinearDamping = "0.2"
+		BlocksSound = "false"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "furniture_locker_room_bench"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+		MaxInteractDist = "1.6"
+	/>
+	
+</ENTITY>

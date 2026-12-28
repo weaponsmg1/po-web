@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="ModulativeX2" PhysicsMaterial="NormalWater" UseAlpha="False" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="decal_paraffin.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

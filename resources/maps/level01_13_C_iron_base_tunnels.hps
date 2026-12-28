@@ -1,0 +1,517 @@
+///////////////////
+//START GAS CAGES//
+/*First Kill area
+ */
+void Stick1_Up(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","stick1up","Stick1Success1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stick1down","Stick1Success2","lm_attach_fuse");
+	
+	FadeInSoundEntity("pipes1flow1", 1);
+	
+	CreateTimer("gas1delay1", 1, "Gas1Delay01",false);	
+	
+	RemoveEntityCollideCallback("Enter","stick1","stick1up");
+	RemoveEntityCollideCallback("Enter","stick1","stick1down");
+}
+void Stick1_Down(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","stick1up","Stick1Success1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stick1down","Stick1Success2","lm_attach_fuse");
+	
+	FadeInSoundEntity("pipes1flow1", 1);
+	
+	CreateTimer("gas1delay1", 1, "Gas1Delay01",false);	
+	
+	RemoveEntityCollideCallback("Enter","stick1","stick1up");
+	RemoveEntityCollideCallback("Enter","stick1","stick1down");
+}
+void Gas1Delay01(string asTimer)
+{
+	for(int i=1;i<=3;i++)
+	{
+		CreateParticleSystem("pipes1px"+i, "particle_steam_large", "pipes1p"+i,1,1,1);
+		CreateSoundEntityAt("Entity","pipes1p"+i,"pipes1steam"+i,"mine_steam_loop");
+	}
+	
+	SetGameEntityActive("pipes1kill", true);
+	
+	CreateTimer("gas1delay2", 12, "Gas1Delay02",false);
+	
+	DestroyTimer("gas1delay1");
+}
+void Gas1Delay02(string asTimer)
+{
+	for(int i=1;i<=3;i++)
+	{
+		KillParticleSystem("pipes1px"+i);
+		StopSoundEntity("pipes1steam"+i, false);
+	}
+	
+	SetGameEntityActive("pipes1kill", false);
+	
+	FadeOutSoundEntity("pipes1flow1", 1);
+
+	AddEntityCollideCallback("Enter","stick1","stick1up","Stick1_Up");
+	AddEntityCollideCallback("Enter","stick1","stick1down","Stick1_Down");
+	
+	DestroyTimer("gas1delay2");
+}
+/*Second Kill area
+ */
+void Stick2_Up(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","stick2up","Stick2Success1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stick2down","Stick2Success2","lm_attach_fuse");
+	
+	FadeInSoundEntity("pipes2flow1", 1);
+	
+	CreateTimer("gas2delay1", 1, "Gas2Delay01",false);	
+	
+	RemoveEntityCollideCallback("Enter","stick2","stick2up");
+	RemoveEntityCollideCallback("Enter","stick2","stick2down");
+}
+void Stick2_Down(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","stick2up","Stick2Success1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stick2down","Stick2Success2","lm_attach_fuse");
+	
+	FadeInSoundEntity("pipes2flow1", 1);
+	
+	CreateTimer("gas2delay1", 1, "Gas2Delay01",false);	
+	
+	RemoveEntityCollideCallback("Enter","stick2","stick2up");
+	RemoveEntityCollideCallback("Enter","stick2","stick2down");
+}
+void Gas2Delay01(string asTimer)
+{
+	for(int i=1;i<=3;i++)
+	{
+		CreateParticleSystem("pipes2px"+i, "particle_steam_large", "pipes2p"+i,1,1,1);
+		CreateSoundEntityAt("Entity","pipes2p"+i,"pipes2steam"+i,"mine_steam_loop");
+	}
+	
+	SetGameEntityActive("pipes2kill", true);
+	
+	CreateTimer("gas2delay2", 12, "Gas2Delay02",false);
+	
+	DestroyTimer("gas2delay1");
+}
+void Gas2Delay02(string asTimer)
+{
+	for(int i=1;i<=3;i++)
+	{
+		KillParticleSystem("pipes2px"+i);
+		StopSoundEntity("pipes2steam"+i, false);
+	}
+	
+	SetGameEntityActive("pipes2kill", false);
+	
+	FadeOutSoundEntity("pipes2flow1", 1);
+	
+	AddEntityCollideCallback("Enter","stick2","stick2up","Stick2_Up");
+	AddEntityCollideCallback("Enter","stick2","stick2down","Stick2_Down");
+	
+	DestroyTimer("gas2delay2");
+}
+/*Third Kill area
+ */
+void Stick3_Up(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","stick3up","Stick3Success1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stick3down","Stick3Success2","lm_attach_fuse");
+	
+	FadeInSoundEntity("pipes3flow1", 1);
+	
+	CreateTimer("gas3delay1", 1, "Gas3Delay01",false);	
+	
+	RemoveEntityCollideCallback("Enter","stick3","stick3up");
+	RemoveEntityCollideCallback("Enter","stick3","stick3down");
+}
+void Stick3_Down(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","stick3up","Stick3Success1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stick3down","Stick3Success2","lm_attach_fuse");
+	
+	FadeInSoundEntity("pipes3flow1", 1);
+	
+	CreateTimer("gas3delay1", 1, "Gas3Delay01",false);	
+	
+	RemoveEntityCollideCallback("Enter","stick3","stick3up");
+	RemoveEntityCollideCallback("Enter","stick3","stick3down");
+}
+void Gas3Delay01(string asTimer)
+{
+	for(int i=1;i<=3;i++)
+	{
+		CreateParticleSystem("pipes3px"+i, "particle_steam_large", "pipes3p"+i,1,1,1);
+		CreateSoundEntityAt("Entity","pipes3p"+i,"pipes3steam"+i,"mine_steam_loop");
+	}
+	
+	SetGameEntityActive("pipes3kill", true);
+	
+	CreateTimer("gas3delay2", 12, "Gas3Delay02",false);
+	
+	DestroyTimer("gas3delay1");
+}
+void Gas3Delay02(string asTimer)
+{
+	for(int i=1;i<=3;i++)
+	{
+		KillParticleSystem("pipes3px"+i);
+		StopSoundEntity("pipes3steam"+i, false);
+	}
+	
+	SetGameEntityActive("pipes3kill", false);
+	
+	FadeOutSoundEntity("pipes3flow1", 1);
+	
+	AddEntityCollideCallback("Enter","stick3","stick3up","Stick3_Up");
+	AddEntityCollideCallback("Enter","stick3","stick3down","Stick3_Down");
+	
+	DestroyTimer("gas3delay2");
+}
+//STOP GAS CAGES//
+//////////////////
+
+
+//////////////////////
+//START LOCKED DOORS//
+/*void BreakPlanks(string asEntity)
+{
+	SetGameEntityActive("link02", true);
+	
+	SetGlobalVar("1_13_planks", 1);
+}*/
+void InteractLink05(string asEntity)
+{
+	if(GetGlobalVar("VisitedWorm") == 1)
+	{
+		ChangeMap(	"level01_17_worm_nest.dae", //New map
+				"link02", //Positon on new map
+				"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+				0.5f , 0.5f, //Fade out and in time (seconds).
+				"", ""); //Load text (cat and entry)
+	}
+	else
+	{	
+		AddSubTitleTrans("01_13_C_iron_mine", "EventLockedWormDoor", 3);
+		
+		PlayGuiSound("interact_locked_metal_door", 0.8f);
+	}
+}
+void InteractLink01(string asEntity)
+{
+	AddSubTitleTrans("01_13_C_iron_mine", "EventLockedCodeDoor01", 3);
+	
+	PlayGuiSound("interact_locked_metal_door", 0.8f);
+}
+void InteractLink02(string asEntity)
+{
+	AddSubTitleTrans("01_13_C_iron_mine", "EventLockedForeverDoor", 3);
+	
+	PlayGuiSound("interact_locked_metal_door", 0.8f);
+}
+
+/*Locked chemical worm door
+ */
+void InteractLink04Locked(string asEntity)
+{
+	AddSubTitleTrans("01_20_base_entrance", "LockedDoor", 1);
+	
+	PlayGuiSound("interact_locked_metal_door", 0.8f);
+}
+//STOP LOCKED DOORS//
+/////////////////////
+
+
+///////////////////////
+//START RADIO MESSAGE//
+void Radio01Timer01(string asTimer)
+{
+	AddRadioMessage("Radio","Red 13.01","voice_red_13_part1.ogg");
+	AddRadioMessage("Radio","Red 13.02","voice_red_13_part2.ogg");
+	AddRadioMessage("Radio","Red 13.03","voice_red_13_part3.ogg");
+	
+	SetLocalVar("radioplay",1);
+	
+	DestroyTimer("radio1timer1");
+}
+//STOP RADIO MESSAGE//
+//////////////////////
+
+
+/////////////////////////
+//START DOOR SHAFT DOOR//
+void InteractLink06(string asEntity)
+{
+	if(HasItem("crowbar") == true)
+	{
+		AddSubTitleTrans("01_13_C_iron_mine", "Event119NeedCrowbar02", 4);
+		
+		PlayGuiSound("interact_locked_metal_door", 0.8f);
+		
+		RemoveEntityCallback("PlayerInteract","link06");
+	}
+	else
+	{
+		AddSubTitleTrans("01_13_C_iron_mine", "Event119NeedCrowbar", 4);
+		
+		AddNotebookTask("01_13_C_need_crowbar_119", "PersonalNotes", "01_13_C_need_crowbar_119");
+		
+		PlayGuiSound("interact_locked_metal_door", 0.8f);
+	}
+}
+void PryDoorOpen(string asItem, string asEntity)
+{
+	RemoveNotebookTask("01_13_C_need_crowbar_119");
+	
+	RemoveEntityCallback("PlayerInteract","link06");
+	
+	RemoveUseCallback("PryDoorOpen");
+	
+	ChangeMap(	"level01_19_door_shaft.dae", //New map
+			"link01", //Positon on new map
+			"shaft_force_door_open","", //Stop and end sound.
+			0.5f , 0.5f, //Fade out and in time (seconds).
+			"", ""); //Load text (cat and entry)
+	
+	SetLocalVar("pryedopen", 1);
+}
+//STOP DOOR SHAFT DOOR//
+////////////////////////
+
+
+////////////////
+//START HORROR//
+void HorrorTimer01(string asTimer)
+{
+	PlayGuiSound("horror_1_rock_worm", 1);
+	
+	StartScreenShake(0.025f, 0.2f,1.9f,0.7f);
+	
+	CreateParticleSystemOnCamera("player_ps_horror","particle_horror_dust");
+}
+//STOP HORROR//
+///////////////
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{	
+	if(GetGlobalVar("iron_mine_shafts_visited")==2) ClearSavedMaps();
+	SetGlobalVar("iron_mine_shafts_visited",3);
+	
+	SetMapGameNameTrans("SaveNames", "level01_13_C_iron_base_tunnels");
+	
+	
+	//---- AREA INIT ------------
+	AddEntityCollideCallback("Enter","stick1","stick1up","Stick1_Up");
+	AddEntityCollideCallback("Enter","stick1","stick1down","Stick1_Down");
+	AddEntityCollideCallback("Enter","stick2","stick2up","Stick2_Up");
+	AddEntityCollideCallback("Enter","stick2","stick2down","Stick2_Down");
+	AddEntityCollideCallback("Enter","stick3","stick3up","Stick3_Up");
+	AddEntityCollideCallback("Enter","stick3","stick3down","Stick3_Down");
+	
+	SetupDamageArea("pipes1kill",11,1,10,false,false);
+	SetupDamageArea("pipes2kill",11,1,10,false,false);
+	SetupDamageArea("pipes3kill",11,1,10,false,false);
+	
+	SetAreaCustomIcon("link05", "DoorLink");
+	SetAreaCustomIcon("link01", "DoorLink");
+	SetAreaCustomIcon("link02", "DoorLink");
+	SetAreaCustomIcon("link04locked", "DoorLink");
+	
+	
+	//---- AUDIO INIT --------
+	StopSoundEntity("pipes1flow1", false);
+	StopSoundEntity("pipes2flow1", false);
+	StopSoundEntity("pipes3flow1", false);
+	
+	
+	//---- ENEMY INIT ------------
+	AddEnemyPatrolNode("dog1","g34",4,"");
+	AddEnemyPatrolNode("dog1","g253",1,"");
+	AddEnemyPatrolNode("dog1","g254",1,"");
+	AddEnemyPatrolNode("dog1","g255",3,"");
+	AddEnemyPatrolNode("dog1","g38",8,"");
+	AddEnemyPatrolNode("dog1","g40",4,"");
+	AddEnemyPatrolNode("dog1","g256",4,"");
+	AddEnemyPatrolNode("dog1","g257",1,"");
+	AddEnemyPatrolNode("dog1","g258",1,"");
+	AddEnemyPatrolNode("dog1","g259",6,"");
+	AddEnemyPatrolNode("dog1","g39",4,"");
+	
+	
+	AddEnemyPatrolNode("dog2","g103",7,"");
+	AddEnemyPatrolNode("dog2","g260",1,"");
+	AddEnemyPatrolNode("dog2","g112",1,"");
+	AddEnemyPatrolNode("dog2","g111",6,"");
+	AddEnemyPatrolNode("dog2","g91",4,"");
+	AddEnemyPatrolNode("dog2","g261",7,"");
+	AddEnemyPatrolNode("dog2","g262",1,"");
+	AddEnemyPatrolNode("dog2","g92",1,"");
+	AddEnemyPatrolNode("dog2","g109",6,"");
+	
+	
+	AddEnemyPatrolNode("dog3","g155",6,"");
+	AddEnemyPatrolNode("dog3","g156",7,"");
+	AddEnemyPatrolNode("dog3","g263",1,"");
+	AddEnemyPatrolNode("dog3","g264",1,"");
+	AddEnemyPatrolNode("dog3","g265",2,"");
+	AddEnemyPatrolNode("dog3","g152",4,"");
+	AddEnemyPatrolNode("dog3","g136",7,"");
+	AddEnemyPatrolNode("dog3","g138",1,"");
+	AddEnemyPatrolNode("dog3","g135",8,"");
+	
+	
+	//---- ENTITY INIT ------------
+	SetGameEntityActive("pipes1kill", false);
+	SetGameEntityActive("pipes2kill", false);
+	SetGameEntityActive("pipes3kill", false);
+	//SetGameEntityActive("link02", false);
+	SetGameEntityActive("link04locked", false);
+	
+	
+	//---- INTERACT INIT ------------
+	//AddEntityCallback("OnBreak","planks","BreakPlanks");
+	
+	AddEntityCallback("PlayerInteract","link04locked","InteractLink04Locked");
+	AddEntityCallback("PlayerInteract","link01","InteractLink01");
+	AddEntityCallback("PlayerInteract","link02","InteractLink02");
+	AddEntityCallback("PlayerInteract","link05","InteractLink05");
+	AddEntityCallback("PlayerInteract","link06","InteractLink06");
+	
+	AddUseCallback("crowbar", "link06", "PryDoorOpen");
+	
+	
+	//---- LINK INIT ------------
+	/*SetupLink(	"link01", //Link name
+			"level01_13_B_iron_storage_tunnels.dae", //New map
+			"link02", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).*/
+	/*SetupLink(	"link02", //Link name
+			"level01_13_B_iron_storage_tunnels.dae", //New map
+			"link03", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).*/		
+	SetupLink(	"link03", //Link name
+			"level01_15_icecave.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+	SetupLink(	"link04", //Link name
+			"level01_17_worm_nest.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+				
+					
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("desctank1","01_13_C_iron_mine", "DescTank");
+	SetGameEntityDescriptionOnceTrans("desctank2","01_13_C_iron_mine", "DescTank");
+	
+	
+	//---- TIMER INIT ------------
+	CreateTimer("radio1timer1", 30, "Radio01Timer01",false);
+	CreateTimer("horrortimer1", 18, "HorrorTimer01",false);
+	
+	
+	//---- VARIABLES ------------
+	CreateLocalVar("radioplay",0);
+	CreateLocalVar("crowbarsave", 0);
+	CreateLocalVar("pryedopen", 0);
+	CreateLocalVar("chemsave",0);
+	
+	
+	AutoSave();
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//---- MAP INIT --------------
+	PlayGameMusic("penumbra_music_E1_A8", 0.6f,0.4f,true, 0);
+	
+	SetSkyboxActive(true);
+	SetSkyboxColor(	0.1, 	//Red 
+			0.07, 	//Green
+			0.07, 	//Blue
+			1); 	//Alpha, always set this to 1.
+	SetSkybox("");	
+	
+	SetAmbientColor(0.1,0.07,0.07);
+	SetFogActive(true);
+	SetFogProperties(7, //The distance at which fog start
+			25,  //The distance at which fog has reach max intensity
+			0.1,0.07,0.07 //Color of fog (r,g,b)
+			);	
+	
+	/*Lock 1.17 from access the worm way
+	 */
+	if(GetGlobalVar("VisitedWorm") == 1)
+	{
+		SetGameEntityActive("link04", false);
+		SetGameEntityActive("link04locked", true);
+	}
+	
+	/*Let 1.19 be opened the normal way if forced ones.
+	 */
+	if(GetLocalVar("pryedopen") == 1)
+	{
+		SetupLink(	"link06", //Link name
+				"level01_19_door_shaft.dae", //New map
+				"link01", //Positon on new map
+				"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+				0.5f , 0.5f);//Fade out and in time (seconds).
+							
+		SetLocalVar("pryedopen", 2);
+	}
+	
+	//SAVES
+	if(HasItem("crowbar") == true && GetLocalVar("crowbarsave") == 0)
+	{
+		SetLocalVar("crowbarsave", 1);
+		
+		AutoSave();
+	}
+	
+	if(GetLocalVar("chemsave") == 0 && HasItem("chemicalD") == true && HasItem("chemicalF") == true)
+	{
+		SetLocalVar("chemsave",1);
+		
+		AutoSave();
+	}
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is unloaded */
+void OnExit()
+{
+	/*It's here incase player some how would manage to leave level 
+	  without triggering last radio message
+	 */
+	if(GetLocalVar("radioplay") != 1)
+	{
+		AddRadioMessage("Radio","Red 13.01","voice_red_13_part1.ogg");
+		AddRadioMessage("Radio","Red 13.02","voice_red_13_part2.ogg");
+		AddRadioMessage("Radio","Red 13.03","voice_red_13_part3.ogg");
+	
+		SetLocalVar("radioplay",1);
+	
+		DestroyTimer("radio1timer1");
+	}
+}

@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="ice_cave_crack" StartSound="" StopSound="" />
+  <PROPERTIES Volume="0.25" MinDistance="25" MaxDistance="50" Random="0.03" Interval="0.8" FadeEnd="False" FadeStart="False" Stream="False" Loop="True" Use3D="True" Blockable="True" BlockVolumeMul="0.5" Priority="0" />
+</SOUNDENTITY>

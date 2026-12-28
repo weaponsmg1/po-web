@@ -1,0 +1,78 @@
+<ENTITY>
+	<MAIN 
+		Name="worm_nest_barricade_broken02" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "pieceShape5"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Wood"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+	<PHYSICS
+		SubName = "pieceShape6"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+	<PHYSICS
+		SubName = "pieceShape7"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Wood"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+	<PHYSICS
+		SubName = "pieceShape8"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+
+
+	
+	<GRAPHICS
+		ModelFile = "worm_nest_barricade_broken02.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"	
+	/>
+	
+</ENTITY>

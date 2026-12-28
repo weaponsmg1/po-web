@@ -1,0 +1,67 @@
+<ENTITY>
+	<MAIN 
+		Name="mining_room_desklamp" 
+		Type="Lamp" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "standShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+
+
+	<PHYSICS
+		SubName = "lightShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+
+	<GRAPHICS
+		ModelFile = "mining_room_desklamp"	
+		CastShadows = "false"	
+	/>
+	
+	
+
+	<GAME
+		InteractDist = "2.1f"
+
+		TurnOnTime = "0.6"
+		TurnOffTime = "0.3"
+
+		InteractOff = "true"
+		InteractOn = "true"
+
+		TurnOnSound = "interact_lamp"
+		TurnOffSound = "interact_lamp"
+		
+		OffMaterial = "mining_room_desklamp_off"
+		OffSubMesh = "standShape"
+		
+		Flickering = "false"
+
+		FlickerOnMinLength = "0.0"
+		FlickerOnMaxLength = "0.1"
+		FlickerOffMinLength = "0.0"
+		FlickerOffMaxLength = "0.1"
+		FlickerOffColor = "0.85 0.80 0.65 0.4"
+		FlickerOffRadius = "4.1"
+		FlickerFade = "false"
+		FlickerOnFadeLength = "4"
+		FlickerOffFadeLength = "1"
+	/>
+</ENTITY>

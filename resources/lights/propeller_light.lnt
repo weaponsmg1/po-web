@@ -1,0 +1,13 @@
+<LIGHTENTITY>
+	<MAIN
+		ProjectionImage ="propeller_light.tga"
+		Aspect = 	 "1"
+		FalloffImage = 	 "mine_grate_falloff"
+		CastsShadows =   "true"
+		NearClipPlane =  "0.9"
+		Specular=	 "0.9"
+		ProjectionAnimMode = "Loop"
+		ProjectionFrameTime = "0.05"
+
+	/>
+</LIGHTENTITY>

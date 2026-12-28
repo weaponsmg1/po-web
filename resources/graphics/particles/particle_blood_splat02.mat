@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Alpha" PhysicsMaterial="Default" UseAlpha="False" DepthTest="True" Value="" />
+  <TextureUnits>
+    <Diffuse File="particle_blood_splat02.tga" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="" AnimFrameTime="" />
+  </TextureUnits>
+</Material>

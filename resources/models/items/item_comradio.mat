@@ -1,0 +1,9 @@
+<Material>
+  <Main Type="BumpColorSpecular" PhysicsMaterial="Dyn_Electronics" UseAlpha="False" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="item_comradio.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <NMap File="item_comradio_bump.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Illumination File="" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+    <Specular File="item_comradio_spec.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

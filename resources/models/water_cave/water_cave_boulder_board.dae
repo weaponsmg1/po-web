@@ -1,0 +1,590 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.0">
+  <asset>
+    <contributor>
+      <author>Laptop</author>
+      <authoring_tool>Maya 7.0 | ColladaMaya v0.88</authoring_tool>
+      <comments>Collada Maya Export Options: bakeTransforms=0;exportPolygonMeshes=1;bakeLighting=0;isSampling=0;
+curveConstrainSampling=0;exportCameraAsLookat=0;relativePaths=0;
+exportLights=1;exportCameras=1;exportJointsAndSkin=1;
+exportAnimations=1;exportTriangles=1;exportInvisibleNodes=1;
+exportNormals=1;exportTexCoords=1;exportVertexColors=1;exportTangents=0;
+exportTexTangents=0;exportConstraints=1;exportPhysics=0;exportXRefs=1;
+dereferenceXRefs=0;cameraXFov=0;cameraYFov=1</comments>
+      <source_data>file://C|/penumbra2/work_models/water_cave/boulder_board/boulder_board.mb</source_data>
+    </contributor>
+    <created>2006-11-06T18:58:58Z</created>
+    <modified>2006-11-06T18:58:58Z</modified>
+    <unit name="meter" meter="1.000000"/>
+    <up_axis>Y_UP</up_axis>
+  </asset>
+  <library_images>
+    <image id="file1-image" name="file1">
+      <init_from>file://C|/penumbra2/redist/textures/mine/mine_woodenfloor.jpg</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="lambert2" name="lambert2">
+      <instance_effect url="#lambert2-fx"/>
+    </material>
+    <material id="lambert1" name="lambert1">
+      <instance_effect url="#lambert1-fx"/>
+    </material>
+  </library_materials>
+  <library_effects>
+    <effect id="lambert2-fx" name="lambert2">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <texture texture="file1-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="lambert1-fx" name="lambert1">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <color sid="diffuse">0.500000 0.500000 0.500000 1.000000</color>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="_collider_box_bShape1-lib" name="_collider_box_bShape1">
+      <mesh>
+        <source id="_collider_box_bShape1-lib-Position">
+          <float_array count="24" id="_collider_box_bShape1-lib-Position-array">
+-0.500000 -0.500000 0.500000
+0.500000 -0.500000 0.500000
+-0.500000 0.500000 0.500000
+0.500000 0.500000 0.500000
+-0.500000 0.500000 -0.500000
+0.500000 0.500000 -0.500000
+-0.500000 -0.500000 -0.500000
+0.500000 -0.500000 -0.500000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape1-lib-Normal">
+          <float_array count="72" id="_collider_box_bShape1-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>false</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_collider_box_bShape1-lib-map1" name="map1">
+          <float_array count="28" id="_collider_box_bShape1-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_collider_box_bShape1-lib-Vertex">
+          <input semantic="POSITION" source="#_collider_box_bShape1-lib-Position"/>
+        </vertices>
+        <triangles material="lambert2" count="12">
+          <input semantic="VERTEX" offset="0" source="#_collider_box_bShape1-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_collider_box_bShape1-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_collider_box_bShape1-lib-map1"/>
+          <p>0 0 0 1 1 1 2 3 2 1 1 1 3 2 3 2 3 2 2 4 2 3 5 3 4 7 4 3 5 3 5 6 5 4 7 4 4 8 4 5 9 5 6 11 6 5 9 5 7 10 7 6 11 6 6 12 6 7 13 7 0 15 8 7 13 7 1 14 9 0 15 8 1 16 1 7 17 10 3 19 3 7 17 10 5 18 11 3 19 3 6 20 12 0 21 0 4 23 13 0 21 0 2 22 2 4 23 13</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="boardShape-lib" name="boardShape">
+      <mesh>
+        <source id="boardShape-lib-Position">
+          <float_array count="72" id="boardShape-lib-Position-array">
+-2.295484 -0.044192 0.334357
+2.295484 -0.044192 0.334357
+-2.295484 0.044192 0.334357
+2.295484 0.044192 0.334357
+-2.295484 0.044192 0.137586
+2.295484 0.044192 0.137586
+-2.295484 -0.044192 0.137586
+2.295484 -0.044192 0.137586
+-2.295484 -0.044192 0.056419
+2.295484 -0.044192 0.056419
+-2.295484 0.044192 0.056419
+2.295484 0.044192 0.056419
+-2.295484 0.044192 -0.120071
+2.295484 0.044192 -0.120071
+-2.295484 -0.044192 -0.120071
+2.295484 -0.044192 -0.120071
+-2.295484 -0.044192 -0.189705
+2.295484 -0.044192 -0.189705
+-2.295484 0.044192 -0.189705
+2.295484 0.044192 -0.189705
+-2.295484 0.044192 -0.366195
+2.295484 0.044192 -0.366195
+-2.295484 -0.044192 -0.366195
+2.295484 -0.044192 -0.366195
+</float_array>
+          <technique_common>
+            <accessor source="#boardShape-lib-Position-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="boardShape-lib-Normal">
+          <float_array count="216" id="boardShape-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#boardShape-lib-Normal-array" count="72" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>false</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="boardShape-lib-map1" name="map1">
+          <float_array count="144" id="boardShape-lib-map1-array">
+0.000451 0.998008
+0.000451 0.001992
+0.019626 0.001992
+0.019626 0.998008
+0.942061 0.970759
+0.942061 -0.025258
+0.999190 -0.025258
+0.999190 0.970759
+0.090839 0.998008
+0.090839 0.001992
+0.110014 0.001992
+0.110014 0.998008
+0.838811 0.999844
+0.838811 0.003828
+0.895940 0.003828
+0.895940 0.999844
+0.181043 0.059121
+0.181043 0.001992
+0.200218 0.001992
+0.200218 0.059121
+0.225990 0.001992
+0.225990 0.059121
+0.206815 0.059121
+0.206815 0.001992
+0.000436 0.998008
+0.000436 0.001992
+0.019611 0.001992
+0.019611 0.998008
+0.800623 0.972594
+0.800623 -0.023422
+0.853814 -0.023422
+0.853814 0.972594
+0.086996 0.998008
+0.086996 0.001992
+0.106171 0.001992
+0.106171 0.998008
+0.776170 0.998008
+0.776170 0.001992
+0.829361 0.001992
+0.829361 0.998008
+0.173373 0.055183
+0.173373 0.001992
+0.192547 0.001992
+0.192547 0.055183
+0.218277 0.001992
+0.218277 0.055183
+0.199102 0.055183
+0.199102 0.001992
+0.000436 0.998008
+0.000436 0.001992
+0.019611 0.001992
+0.019611 0.998008
+0.912625 0.992791
+0.912625 -0.003225
+0.965815 -0.003225
+0.965815 0.992791
+0.086996 0.998008
+0.086996 0.001992
+0.106171 0.001992
+0.106171 0.998008
+0.776170 1.030004
+0.776170 -0.018987
+0.829361 -0.018987
+0.829361 1.030004
+0.173373 0.055183
+0.173373 0.001992
+0.192547 0.001992
+0.192547 0.055183
+0.218277 0.001992
+0.218277 0.055183
+0.199102 0.055183
+0.199102 0.001992
+</float_array>
+          <technique_common>
+            <accessor source="#boardShape-lib-map1-array" count="72" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="boardShape-lib-Vertex">
+          <input semantic="POSITION" source="#boardShape-lib-Position"/>
+        </vertices>
+        <triangles material="lambert2" count="36">
+          <input semantic="VERTEX" offset="0" source="#boardShape-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#boardShape-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#boardShape-lib-map1"/>
+          <p>0 0 0 1 1 1 2 3 3 1 1 1 3 2 2 2 3 3 2 4 4 3 5 5 4 7 7 3 5 5 5 6 6 4 7 7 4 8 8 5 9 9 6 11 11 5 9 9 7 10 10 6 11 11 6 12 12 7 13 13 0 15 15 7 13 13 1 14 14 0 15 15 1 16 16 7 17 17 3 19 19 7 17 17 5 18 18 3 19 19 6 20 20 0 21 21 4 23 23 0 21 21 2 22 22 4 23 23 8 24 24 9 25 25 10 27 27 9 25 25 11 26 26 10 27 27 10 28 28 11 29 29 12 31 31 11 29 29 13 30 30 12 31 31 12 32 32 13 33 33 14 35 35 13 33 33 15 34 34 14 35 35 14 36 36 15 37 37 8 39 39 15 37 37 9 38 38 8 39 39 9 40 40 15 41 41 11 43 43 15 41 41 13 42 42 11 43 43 14 44 44 8 45 45 12 47 47 8 45 45 10 46 46 12 47 47 16 48 48 17 49 49 18 51 51 17 49 49 19 50 50 18 51 51 18 52 52 19 53 53 20 55 55 19 53 53 21 54 54 20 55 55 20 56 56 21 57 57 22 59 59 21 57 57 23 58 58 22 59 59 22 60 60 23 61 61 16 63 63 23 61 61 17 62 62 16 63 63 17 64 64 23 65 65 19 67 67 23 65 65 21 66 66 19 67 67 22 68 68 16 69 69 20 71 71 16 69 69 18 70 70 20 71 71</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_cameras>
+    <camera id="perspShape-lib" name="perspShape">
+      <optics>
+        <technique_common>
+          <perspective>
+            <yfov sid="yfov">37.849251</yfov>
+            <aspect_ratio>1.500000</aspect_ratio>
+            <znear sid="znear">0.001000</znear>
+            <zfar sid="zfar">1000.000000</zfar>
+          </perspective>
+        </technique_common>
+        <technique profile="MAYA">
+          <vertical_aperture>2.399995</vertical_aperture>
+          <horizontal_aperture sid="haperture">3.599993</horizontal_aperture>
+          <lens_squeeze sid="lenssqueeze">1.000000</lens_squeeze>
+        </technique>
+      </optics>
+    </camera>
+    <camera id="topShape-lib" name="topShape">
+      <optics>
+        <technique_common>
+          <orthographic>
+            <xmag sid="xmag">15.000000</xmag>
+            <aspect_ratio>1.500000</aspect_ratio>
+            <znear sid="znear">0.001000</znear>
+            <zfar sid="zfar">10.000000</zfar>
+          </orthographic>
+        </technique_common>
+        <technique profile="MAYA">
+          <vertical_aperture>2.399995</vertical_aperture>
+          <horizontal_aperture sid="haperture">3.599993</horizontal_aperture>
+          <lens_squeeze sid="lenssqueeze">1.000000</lens_squeeze>
+        </technique>
+      </optics>
+    </camera>
+    <camera id="frontShape-lib" name="frontShape">
+      <optics>
+        <technique_common>
+          <orthographic>
+            <xmag sid="xmag">15.000000</xmag>
+            <aspect_ratio>1.500000</aspect_ratio>
+            <znear sid="znear">0.001000</znear>
+            <zfar sid="zfar">10.000000</zfar>
+          </orthographic>
+        </technique_common>
+        <technique profile="MAYA">
+          <vertical_aperture>2.399995</vertical_aperture>
+          <horizontal_aperture sid="haperture">3.599993</horizontal_aperture>
+          <lens_squeeze sid="lenssqueeze">1.000000</lens_squeeze>
+        </technique>
+      </optics>
+    </camera>
+    <camera id="sideShape-lib" name="sideShape">
+      <optics>
+        <technique_common>
+          <orthographic>
+            <xmag sid="xmag">15.000000</xmag>
+            <aspect_ratio>1.500000</aspect_ratio>
+            <znear sid="znear">0.001000</znear>
+            <zfar sid="zfar">10.000000</zfar>
+          </orthographic>
+        </technique_common>
+        <technique profile="MAYA">
+          <vertical_aperture>2.399995</vertical_aperture>
+          <horizontal_aperture sid="haperture">3.599993</horizontal_aperture>
+          <lens_squeeze sid="lenssqueeze">1.000000</lens_squeeze>
+        </technique>
+      </optics>
+    </camera>
+  </library_cameras>
+  <library_visual_scenes>
+    <visual_scene id="DefaultScene" name="boulder_board">
+      <node id="persp" name="persp" sid="persp">
+        <translate sid="translate">-5.610155 2.732185 -0.420303</translate>
+        <rotate sid="rotateZ">0 0 1 360.000305</rotate>
+        <rotate sid="rotateY">0 1 0 -99.400085</rotate>
+        <rotate sid="rotateX">1 0 0 -27.338377</rotate>
+        <instance_camera url="#perspShape-lib"/>
+        <extra>
+          <technique profile="MAYA">
+            <visibility sid="visibility0">false</visibility>
+          </technique>
+        </extra>
+      </node>
+      <node id="top" name="top" sid="top">
+        <translate sid="translate">0 100.099998 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 -90.000076</rotate>
+        <instance_camera url="#topShape-lib"/>
+        <extra>
+          <technique profile="MAYA">
+            <visibility sid="visibility0">false</visibility>
+          </technique>
+        </extra>
+      </node>
+      <node id="front" name="front" sid="front">
+        <translate sid="translate">0 0 100.099998</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <instance_camera url="#frontShape-lib"/>
+        <extra>
+          <technique profile="MAYA">
+            <visibility sid="visibility0">false</visibility>
+          </technique>
+        </extra>
+      </node>
+      <node id="side" name="side" sid="side">
+        <translate sid="translate">100.099998 0 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 90.000076</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <instance_camera url="#sideShape-lib"/>
+        <extra>
+          <technique profile="MAYA">
+            <visibility sid="visibility0">false</visibility>
+          </technique>
+        </extra>
+      </node>
+      <node id="group2" name="group2" sid="group2">
+        <translate sid="rotatePivot">0 0.005641 0.043725</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <translate sid="rotatePivotInverse">0 -0.005641 -0.043725</translate>
+        <translate sid="scalePivot">0 0.005641 0.043725</translate>
+        <translate sid="scalePivotInverse">0 -0.005641 -0.043725</translate>
+        <node id="_collider_box_b1" name="_collider_box_b1" sid="_collider_box_b1">
+          <translate sid="translate">-0.035373 0.032723 0.043725</translate>
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <scale sid="scale">4.331912 0.045503 0.916237</scale>
+          <instance_geometry url="#_collider_box_bShape1-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert2" target="#lambert2">
+                  <bind semantic="UVSET0" target="#_collider_box_bShape1-lib-map1"/>
+                </instance_material>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="board" name="board" sid="board">
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <scale sid="scale">0.975947 1.000000 1.000000</scale>
+          <instance_geometry url="#boardShape-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert2" target="#lambert2">
+                  <bind semantic="UVSET0" target="#boardShape-lib-map1"/>
+                </instance_material>
+                <instance_material symbol="lambert1" target="#lambert1"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+      </node>
+      <extra>
+        <technique profile="MAYA">
+          <start_time>0.041667</start_time>
+          <end_time>2.000000</end_time>
+        </technique>
+      </extra>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#DefaultScene"/>
+  </scene>
+</COLLADA>

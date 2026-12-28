@@ -1,0 +1,33 @@
+<ENTITY>
+	<MAIN 
+		Name="mining_room_static_newspaper" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Dyn_Paper"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.15"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "mining_room_static_newspaper"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+		
+		Health = "10"
+		Toughness = "100"
+	/>
+	
+</ENTITY>

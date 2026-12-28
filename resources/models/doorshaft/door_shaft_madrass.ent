@@ -1,0 +1,86 @@
+<ENTITY>
+	<MAIN 
+		Name="door_shaft_madrass" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "joint2"
+		Collides = "true"
+		HasPhysics = "true"
+		CollideCharacter = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="1.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint4"
+		Collides = "true"
+		HasPhysics = "true"
+		CollideCharacter = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="1.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint5"
+		Collides = "true"
+		HasPhysics = "true"
+		CollideCharacter = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="1.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint6"
+		Collides = "true"
+		HasPhysics = "true"
+		CollideCharacter = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="1.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint7"
+		Collides = "true"
+		HasPhysics = "true"
+		CollideCharacter = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="1.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "door_shaft_madrass"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		PickAtPoint = "false"
+		GrabMassMul = "4"
+		MaxInteractDist = "2"
+	/>
+	
+</ENTITY>

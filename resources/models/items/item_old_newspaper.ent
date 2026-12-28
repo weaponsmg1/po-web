@@ -1,0 +1,39 @@
+<ENTITY>
+	<MAIN 
+		Name="item_old_newspaper" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Paper"
+		Mass="0.9"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_old_newspaper"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		ImageFile ="inventory_old_newspaper"
+		NameCat="Items" NameEntry ="OldNewspaper"
+		DescCat="Items" DescEntry ="OldNewspaperDesc"
+		
+		ItemType = "Normal"
+		
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_note"
+	/>
+	
+</ENTITY>

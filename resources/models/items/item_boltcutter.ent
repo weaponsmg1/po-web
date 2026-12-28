@@ -1,0 +1,40 @@
+<ENTITY>
+	<MAIN 
+		Name="item_boltcutter" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "false"
+		Material="Metal"
+		Mass="0.9"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "3"
+		MaxLinearSpeed = "3"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_boltcutter"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		ImageFile ="inventory_boltcutter.bmp"
+		
+		NameCat="Items" NameEntry ="Boltcutter"
+		DescCat="Items" DescEntry ="BoltcutterDesc"
+		
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_generic"
+	/>
+	
+</ENTITY>

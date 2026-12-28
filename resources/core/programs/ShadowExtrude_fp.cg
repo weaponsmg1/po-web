@@ -1,0 +1,11 @@
+///////////////////////////////////////////////////////
+/// SIMPLE DIFFUSE COLOR VERTEX PROGRAM ////////////
+///////////////////////////////////////////////////////
+
+void main(	float4 pos : POSITION, //in projection space
+		              
+		out half4 oColor : COLOR
+         )
+{
+	oColor = 1;
+}

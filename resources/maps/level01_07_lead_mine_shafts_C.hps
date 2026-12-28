@@ -1,0 +1,151 @@
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	//---- MAP INIT ------------
+	SetMapGameNameTrans("SaveNames", "level01_07_lead_mine_shafts_C");
+	
+	//---- AUDIO INIT ------------
+	StopSoundEntity("oddamb1",false);
+	
+	
+	//---- ENEMY INIT ------------
+	AddEnemyPatrolNode("dog02","Node730",3,"");
+	AddEnemyPatrolNode("dog02","Node566",1,"");
+	AddEnemyPatrolNode("dog02","Node559",4,"");
+	AddEnemyPatrolNode("dog02","Node573",6,"");
+	AddEnemyPatrolNode("dog02","Node577",2,"");
+	AddEnemyPatrolNode("dog02","Node575",3,"");
+	AddEnemyPatrolNode("dog02","Node576",4,"");
+
+	AddEnemyPatrolNode("dog01","Node628",3,"");
+	AddEnemyPatrolNode("dog01","Node624",1,"");
+	AddEnemyPatrolNode("dog01","Node616",4,"");
+	AddEnemyPatrolNode("dog01","Node548",6,"");
+	AddEnemyPatrolNode("dog01","Node603",2,"");
+	AddEnemyPatrolNode("dog01","Node664",3,"");
+	AddEnemyPatrolNode("dog01","Node665",4,"");
+	
+	
+	//---- LIGHT INIT ------------
+		SetAmbientColor(0.18,0.18,0.19);
+		
+		/*Turn ON all lights if generator is running
+		*/
+		for(int i=1;i<=4;i++)
+		{
+			SetLampLit("searchfade0"+i, true, true);
+		}
+		for(int i=1;i<=8;i++)
+		{
+			SetLampLit("tunnelfade0"+i, true, true);
+		}
+		for(int i=1;i<=2;i++)
+		{
+			SetLampLit("flourfade0"+i, true, true);
+		}
+		SetLampLit("fadelight5", true, true);
+		
+		for(int i=1;i<=4;i++)
+		{
+			PlaySoundEntity("light"+i,false);
+		}
+		//Special radius on certain lights + some "broke"//
+		for(int i=1;i<=4;i++)
+		{
+			FadeLight3D("fadelight"+i+"_light1", 1,0.809,0.601,0.6, 0.9,0.1);
+		}
+		FadeLight3D("fadelight5_pointLight1", 0.967,1,0.809,0.6, 3.6,0.1);
+	
+		for(int i=1;i<=8;i++)
+		{
+		SetLight3DFlickerActive("lightbroke"+i+"_light1",true);	
+		SetLight3DFlicker("lightbroke"+i+"_light1",
+			0,0,0,0, //Color
+			0, //Radius
+			0.3, 4, "wm_electric_spark", "particle_spark_burst",
+			0.3, 4, "","",
+			false, 0,0);
+		}
+		
+		
+	//---- LINK INIT ------------
+	SetupLink(	"link02", //Link name
+			"level01_09_generator_room.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+	SetupLink(	"link03", //Link name
+			"level01_08_water_cave.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+	SetupLink(	"link05", //Link name
+			"level01_10_small_shaft.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).	
+			
+	SetupLink(	"linkx1", //Link name
+			"level01_07_lead_mine_shafts_B.dae", //New map
+			"linkx3", //Positon on new map
+			"door_metal_boat_open","door_metal_boat_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).	
+			
+					
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("gate01","01_07_lead_mine_shafts","DescGate01");
+	SetGameEntityDescriptionOnceTrans("descmachine","01_07_lead_mine_shafts","DescMachine01");
+	SetGameEntityDescriptionOnceTrans("descstairs1","01_07_lead_mine_shafts","DescStairs01");
+	SetGameEntityDescriptionOnceTrans("descstairs2","01_07_lead_mine_shafts","DescStairs02");
+	SetGameEntityDescriptionOnceTrans("descthing1","01_07_lead_mine_shafts","DescThing01");
+	SetGameEntityDescriptionOnceTrans("descthing2","01_07_lead_mine_shafts","DescThing02");
+	SetGameEntityDescriptionOnceTrans("descmap","01_07_lead_mine_shafts","DescMap");
+	SetGameEntityDescriptionOnceTrans("descshelfs","01_07_lead_mine_shafts","DescShelfs01");
+	SetGameEntityDescriptionOnceTrans("descshelfbook","01_07_lead_mine_shafts","DescShelfBook");
+	SetGameEntityDescriptionOnceTrans("descshelfbackup","01_07_lead_mine_shafts","DescShelfBackup");
+	for(int i=1;i<=6;i++)
+		SetGameEntityDescriptionOnceTrans("gas0"+i,"01_07_lead_mine_shafts","DescGasCan");
+		
+		
+	AutoSave();
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//---- MAP INIT ------------
+	PlayGameMusic("penumbra_music_E1_A7", 0.7f,0.4f,true, 0);
+	
+	SetSkyboxActive(false);
+	SetSkybox("");	
+	
+	SetFogActive(true);
+	SetFogCulling(true);
+	SetFogProperties(8, //The distance at which fog start
+			28,  //The distance at which fog has reach max intensity
+			0,0,0 //Color of fog (r,g,b)
+			);
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is unloaded */
+void OnExit()
+{
+
+}

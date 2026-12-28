@@ -1,0 +1,38 @@
+<ENTITY>
+	<MAIN 
+		Name="boat_lock" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "boat_lock"	
+		CastShadows = "true"	
+	/>	
+	
+	<GAME
+		InteractMode = "Static"
+		
+		ImageFile ="inventory_boat_lock.bmp"
+		NameCat="Items" NameEntry ="BoatLock"
+		DescCat="Items" DescEntry ="BoatLockDesc"
+		
+		ItemType = "Normal"
+		
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_generic_small"
+	/>
+	
+</ENTITY>

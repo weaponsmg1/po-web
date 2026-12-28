@@ -1,0 +1,39 @@
+<ENTITY>
+	<MAIN 
+		Name="item_oldkey_small" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0.9"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_oldkey_small"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		ImageFile ="inventory_oldkey_small.bmp"
+		NameCat="Items" NameEntry ="CoffinKey"
+		DescCat="Items" DescEntry ="CoffinKeyDesc"
+		
+		ItemType = "Normal"
+		
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_key"
+	/>
+	
+</ENTITY>

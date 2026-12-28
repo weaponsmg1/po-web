@@ -1,0 +1,32 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_crater" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="15"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "mine_crate"	
+		CastShadows = "push"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		PickAtPoint = "True"
+	/>
+	
+</ENTITY>

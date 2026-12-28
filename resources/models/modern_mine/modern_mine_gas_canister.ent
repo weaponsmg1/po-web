@@ -1,0 +1,42 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_gas_canister" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="14"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.15"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "modern_mine_gas_canister"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		
+		Health = "15"
+		Toughness = "5"
+		
+		Breakable = "true"
+		BreakSound = ""
+		BreakEntity = "modern_mine_gas_canister_burning.ent"
+		BreakPS = ""
+		BreakImpulse = "190"
+		BreakPlayerImpulse = "9000"
+		BreakNormalSpeed = "1"
+		BreakCenterForce = "0"
+	/>
+	
+</ENTITY>

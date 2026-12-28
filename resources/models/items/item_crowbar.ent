@@ -1,0 +1,40 @@
+<ENTITY>
+	<MAIN 
+		Name="item_crowbar" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_crowbar"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		ImageFile ="inventory_crowbar.bmp"
+		
+		NameCat="Items" NameEntry ="Crowbar"
+		DescCat="Items" DescEntry ="CrowbarDesc"
+		
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_metal_tool"
+	/>
+	
+</ENTITY>

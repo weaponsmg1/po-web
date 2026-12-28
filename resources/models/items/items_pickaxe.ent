@@ -1,0 +1,44 @@
+<ENTITY>
+	<MAIN 
+		Name="items_pickaxe" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "items_pickaxe"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		ImageFile ="inventory_pickaxe.bmp"
+		
+		NameCat="Items" NameEntry ="PickAxe"
+		DescCat="Items" DescEntry ="PickAxeDesc"
+		
+		ItemType = "WeaponMelee"
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_generic"
+		
+		HudModelFile = "hud_object_pickaxe.hud"
+		HudModelName = "PickAxe"
+		
+		UseNormalMass = "true"
+	/>
+	
+</ENTITY>

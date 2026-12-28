@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Modulative" PhysicsMaterial="Generic_Hard" UseAlpha="False" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="misc_white.jpg" Compress="false" Type="2D" Mipmaps="false" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

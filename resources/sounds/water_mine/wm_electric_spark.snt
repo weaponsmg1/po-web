@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="wm_electric_spark" StartSound="" StopSound="" />
+  <PROPERTIES Volume="0.4" MinDistance="0.2" MaxDistance="8" Random="1" Interval="0" FadeEnd="False" FadeStart="False" Stream="False" Loop="False" Use3D="True" Blockable="True" BlockVolumeMul="0.6" Priority="0" />
+</SOUNDENTITY>

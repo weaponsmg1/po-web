@@ -1,0 +1,94 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_control_stick" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "pistonShape"
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		HasGravity = "false"
+		Material="Metal_Heavy"
+		Mass="100"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.8"
+		BlocksSound = "false"
+		
+		MaxLinearSpeed = 0
+		MaxAngularSpeed = 0
+	/>
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = ""
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+		
+		MinLimit = "40"
+		MaxLimit = "40"
+		
+		
+		>
+		<Controller
+			Name = "Up"
+			Active = "false"
+			
+			Type = "Pid"
+			A= "6" B="0" C="2"
+			IntegralSize = "6"
+			 
+			Input = "JointDist"
+			InputAxis = "X"
+			DestValue = "0"
+			
+			Output = "Force"
+			OutputAxis = "Y"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			
+			LogInfo="false"
+		/>
+		<Controller
+			Name = "Down"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "6" B="0" C="2"
+			IntegralSize = "6"
+			 
+			Input = "JointDist"
+			InputAxis = "X"
+			DestValue = "-1"
+			
+			Output = "Force"
+			OutputAxis = "Y"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			
+			LogInfo="false"
+		/>
+	</JOINT>
+	
+	<GRAPHICS
+		ModelFile = "refinery_piston_joint"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

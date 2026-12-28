@@ -1,0 +1,60 @@
+<ColladaCache>
+    <ImageRoot Size="1">
+        <Image Id="file230-image" Name="file230" Source="mining_room_uv_doodles.jpg" />
+    </ImageRoot>
+    <TextureRoot Size="2">
+        <Texture Id="blinn11-fx" Name="" Image="file230-image" />
+        <Texture Id="lambert1-fx" Name="" Image="" />
+    </TextureRoot>
+    <MaterialRoot Size="2">
+        <Material Id="blinn11" Name="blinn11" Texture="#blinn11-fx" Color="0 0 0 1" />
+        <Material Id="lambert1" Name="lambert1" Texture="#lambert1-fx" Color="0 0 0 1" />
+    </MaterialRoot>
+    <LightRoot Size="0" />
+    <AnimationRoot Size="0" />
+    <ControllerRoot Size="0" />
+    <GeometryRoot Size="1">
+        <Geometry Id="polySurfaceShape1-lib" Name="polySurfaceShape1" Material="blinn11">
+            <IndexVec Size="6">
+                <Indices>3 0 2 0 1 2 </Indices>
+            </IndexVec>
+            <VertexVec Size="4">
+                <Positions>-0.043178 -1.27889 3.62705 -0.043178 1.27889 3.62705 -0.043178 1.27889 -3.62705 -0.043178 -1.27889 -3.62705 </Positions>
+                <Normals>-1 0 0 -1 0 0 -1 0 0 -1 0 0 </Normals>
+                <UV>0 1 0 0 0 0 -1 0 0 -1 1 0 </UV>
+                <Tangents>0 0 1 -1 0 0 1 -1 0 0 1 -1 0 0 1 -1 </Tangents>
+            </VertexVec>
+            <ExtraVertexVec Size="4">
+                <ExtraVertex Size="4">0 0 0 0 1 1 1 1 2 2 3 2 3 3 2 3 </ExtraVertex>
+                <ExtraNum>1 1 1 1 </ExtraNum>
+            </ExtraVertexVec>
+        </Geometry>
+    </GeometryRoot>
+    <Scene StartTime="0.041667" EndTime="2.000000" DeltaTime="1.958333">
+        <Root>
+            <Node Id="nocollide_doodles02" Name="nocollide_doodles02" Type="" Source="" SourceIsFile="true" Transform="1 0 0 0 0 4.26295 0 0 0 0 12.0902 0 0 0 0 1" WorldTransform="1 0 0 0 0 4.26295 0 0 0 0 12.0902 0 0 0 0 1" Scale="1 4.26295 12.0902" Count="0">
+                <TransformRoot>
+                    <Transform Sid="rotateZ" Type="rotate" Values="0.000000 0.000000 1.000000 0.000000 " />
+                    <Transform Sid="rotateY" Type="rotate" Values="0.000000 1.000000 0.000000 0.000000 " />
+                    <Transform Sid="rotateX" Type="rotate" Values="1.000000 0.000000 0.000000 0.000000 " />
+                    <Transform Sid="scale" Type="scale" Values="1.000000 4.262954 12.090164 " />
+                </TransformRoot>
+            </Node>
+            <Node Id="pCube1" Name="pCube1" Type="" Source="" SourceIsFile="false" Transform="1 0 0 0 0 1 0 0 0 0 1 -6.73435 0 0 0 1" WorldTransform="1 0 0 0 0 1 0 0 0 0 1 -6.73435 0 0 0 1" Scale="1 1 1" Count="0">
+                <TransformRoot>
+                    <Transform Sid="translate" Type="translate" Values="0.000000 0.000000 -6.734351 " />
+                    <Transform Sid="rotateZ" Type="rotate" Values="0.000000 0.000000 1.000000 0.000000 " />
+                    <Transform Sid="rotateY" Type="rotate" Values="0.000000 1.000000 0.000000 0.000000 " />
+                    <Transform Sid="rotateX" Type="rotate" Values="1.000000 0.000000 0.000000 0.000000 " />
+                </TransformRoot>
+            </Node>
+            <Node Id="polySurface1" Name="polySurface1" Type="" Source="polySurfaceShape1-lib" SourceIsFile="false" Transform="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1" WorldTransform="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1" Scale="1 1 1" Count="0">
+                <TransformRoot>
+                    <Transform Sid="rotateZ" Type="rotate" Values="0.000000 0.000000 1.000000 0.000000 " />
+                    <Transform Sid="rotateY" Type="rotate" Values="0.000000 1.000000 0.000000 0.000000 " />
+                    <Transform Sid="rotateX" Type="rotate" Values="1.000000 0.000000 0.000000 0.000000 " />
+                </TransformRoot>
+            </Node>
+        </Root>
+    </Scene>
+</ColladaCache>

@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Additive" PhysicsMaterial="Default" UseAlpha="False" DepthTest="False" />
+  <TextureUnits>
+    <Diffuse File="halo_water_cave_large.jpg" Compress="false" Type="2D" Mipmaps="false" Wrap="Repeat" AnimMode="None" AnimFrameTime="" />
+  </TextureUnits>
+</Material>

@@ -1,0 +1,133 @@
+<ENTITY>
+	<MAIN 
+		Name="new_storage_crane" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "knotShape"
+		Collides = "true"
+		HasPhysics = "true"
+		HasGravity = "true"
+		Material="Metal_Heavy"
+		Mass="10"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+	
+	<PHYSICS
+		SubName = "craneShape1"
+		Collides = "true"
+		HasPhysics = "true"
+		HasGravity = "true"
+		Material="Metal_Heavy"
+		Mass="320"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+	
+	<PHYSICS
+		SubName = "craneShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		HasGravity = "true"
+		Material="Metal_Heavy"
+		Mass="160"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+	
+	<PHYSICS
+		SubName = "boxShape"
+		Collides = "true"
+		HasPhysics = "true"
+		HasGravity = "true"
+		Material="Dyn_Wood_Box"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+
+	<JOINT
+		Name = "joint02"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = ""
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+	/>
+	
+	<JOINT
+		Name = "joint01"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = ""
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+	/>
+
+	<JOINT
+		Name = "joint3"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = ""
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+	/>
+	
+	<JOINT
+		Name = "joint04"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = ""
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+	/>
+
+	<GRAPHICS
+		ModelFile = "new_storage_crane"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

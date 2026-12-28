@@ -1,0 +1,68 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_paraffin_lamp" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="2"
+		MaxLinearSpeed = "8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "0.5"
+		AutoDisableAngularThreshold = "0.5"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "mine_paraffin_lamp.dae"	
+		CastShadows = "false"	
+	/>
+	
+	<ATTACH_BILLBOARDS>
+		<Pair Light="light1" Billboard="halo01" />
+	</ATTACH_BILLBOARDS>
+	
+	<GAME
+		PickAtPoint = "False"
+		InteractMode = "Grab"
+		InteractDist = "2.1f"
+
+		TurnOnTime = "2"
+		TurnOffTime = "1"
+
+		InteractOff = "false"
+		InteractOn = "false"
+
+		TurnOnSound = "lighter_burst"
+		TurnOffSound = ""
+		
+		OnItem = "zippofire"
+		OffItem = ""
+		
+		OffMaterial = "mine_paraffin_lamp_off"
+		OffSubMesh = ""
+		
+		Flickering = "true"
+		FlickerOffSound = ""
+		FlickerOnSound = ""
+		FlickerOffPS = ""
+		FlickerOnPS = ""
+		FlickerOnMinLength = "0.0"
+		FlickerOnMaxLength = "0.1"
+		FlickerOffMinLength = "0.0"
+		FlickerOffMaxLength = "0.1"
+		FlickerOffColor = "0.85 0.80 0.65 0.4"
+		FlickerOffRadius = "5.4"
+		FlickerFade = "true"
+		FlickerOnFadeLength = "1"
+		FlickerOffFadeLength = "1"
+	/>
+	
+</ENTITY>

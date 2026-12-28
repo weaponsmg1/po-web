@@ -1,0 +1,116 @@
+<ColladaCache>
+    <ImageRoot Size="1">
+        <Image Id="___Default29F-image" Name="___Default29F" Source="new_storage_room_plate.jpg" />
+    </ImageRoot>
+    <TextureRoot Size="2">
+        <Texture Id="___Default29-fx" Name="" Image="___Default29F-image" />
+        <Texture Id="lambert1-fx" Name="" Image="" />
+    </TextureRoot>
+    <MaterialRoot Size="2">
+        <Material Id="___Default29" Name="___Default29" Texture="#___Default29-fx" Color="0 0 0 1" />
+        <Material Id="lambert1" Name="lambert1" Texture="#lambert1-fx" Color="0 0 0 1" />
+    </MaterialRoot>
+    <LightRoot Size="0" />
+    <AnimationRoot Size="1">
+        <Animation Id="door_rotateY-animANGLE" TargetNode="door">
+            <ChannelVec Size="2">
+                <Channel Id="" Target="door/translate.Y" Source="door_translate-anim-samplerY" />
+                <Channel Id="" Target="door/rotateY.ANGLE" Source="door_rotateY-anim-samplerANGLE" />
+            </ChannelVec>
+            <SamplerVec Size="2">
+                <Sampler Id="door_translate-anim-samplerY" TimeArray="door_translate-anim-inputY" ValueArray="door_translate-anim-outputY" Target="door/translate.Y" />
+                <Sampler Id="door_rotateY-anim-samplerANGLE" TimeArray="door_rotateY-anim-inputANGLE" ValueArray="door_rotateY-anim-outputANGLE" Target="door/rotateY.ANGLE" />
+            </SamplerVec>
+            <SourceVec Size="10">
+                <Source Id="door_translate-anim-inputY" Values="0.041667 0.500000 1.000000 " />
+                <Source Id="door_translate-anim-outputY" Values="2.429000 1.296523 0.000000 " />
+                <Source Id="door_translate-anim-intanY" Values="-0.034317 -0.016135 -0.018007 " />
+                <Source Id="door_translate-anim-outtanY" Values="-0.015729 -0.017601 -0.036015 " />
+                <Source Id="door_translate-anim-interpY" Values="" />
+                <Source Id="door_rotateY-anim-inputANGLE" Values="0.041667 0.500000 1.000000 " />
+                <Source Id="door_rotateY-anim-outputANGLE" Values="0.000000 0.001000 0.000000 " />
+                <Source Id="door_rotateY-anim-intanANGLE" Values="0.000000 0.000000 0.000000 " />
+                <Source Id="door_rotateY-anim-outtanANGLE" Values="0.000000 0.000000 0.000000 " />
+                <Source Id="door_rotateY-anim-interpANGLE" Values="" />
+            </SourceVec>
+        </Animation>
+    </AnimationRoot>
+    <ControllerRoot Size="0" />
+    <GeometryRoot Size="2">
+        <Geometry Id="doorShape-lib" Name="doorShape" Material="___Default29">
+            <IndexVec Size="30">
+                <Indices>0 1 3 1 2 3 4 5 7 5 6 7 8 9 10 9 11 10 12 13 14 13 15 14 16 17 18 17 19 18 </Indices>
+            </IndexVec>
+            <VertexVec Size="20">
+                <Positions>-1.24953 -1.29994 -0.049253 -1.24953 1.13825 -0.049253 1.29048 1.13825 -0.049253 1.29048 -1.29994 -0.049253 -1.24953 -1.29994 0.029275 1.29048 -1.29994 0.029275 1.29048 1.13825 0.029275 -1.24953 1.13825 0.029275 -1.24953 1.13825 0.029275 1.29048 1.13825 0.029275 -1.24953 1.13825 -0.049253 1.29048 1.13825 -0.049253 -1.24953 -1.29994 0.029275 -1.24953 1.13825 0.029275 -1.24953 -1.29994 -0.049253 -1.24953 1.13825 -0.049253 1.29048 1.13825 0.029275 1.29048 -1.29994 0.029275 1.29048 1.13825 -0.049253 1.29048 -1.29994 -0.049253 </Positions>
+                <Normals>0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 </Normals>
+                <UV>0 0 0 0 1 0 1 1 0 1 0 0 1 0 0 0 0 0 0 1 0 1 1 0 1 0 0 0 0 0 1 1 0 0 1 0 1 0 0 0 0 0 1 1 0 0 1 0 1 0 0 0 0 0 1 1 0 0 1 0 </UV>
+                <Tangents>0.816497 -0.408248 -0.408248 1 0.816497 -0.408248 -0.408248 1 0.816497 -0.408248 -0.408248 1 0.816497 -0.408248 -0.408248 1 -0.721417 -0.692501 0 -1 -0.721417 0.6925 0 -1 -0.952432 0.304752 0 -1 -0.842292 -0.539021 0 -1 -0.952432 -0.304752 0 -1 -0.987443 0.157977 0 -1 -0.901538 -0.432701 0 1 -0.461966 0.886898 0 1 -0.721417 -0.692501 0 -1 -0.952432 -0.304752 0 -1 3.91139e-007 -1 0 1 -0.901538 -0.432701 0 1 -0.987443 0.157977 0 -1 -0.721417 0.6925 0 -1 -0.461966 0.886898 0 1 -3.91139e-007 1 0 1 </Tangents>
+            </VertexVec>
+            <ExtraVertexVec Size="8">
+                <ExtraVertex Size="20">0 0 0 0 0 15 15 14 1 1 1 1 1 11 11 10 1 14 14 15 2 2 2 2 2 10 10 11 2 19 19 18 3 3 3 3 3 18 18 19 4 4 4 4 4 12 12 12 5 5 5 5 5 17 17 17 6 6 6 6 6 9 9 9 6 16 16 16 7 7 7 7 7 8 8 8 7 13 13 13 </ExtraVertex>
+                <ExtraNum>2 3 3 2 2 2 3 3 </ExtraNum>
+            </ExtraVertexVec>
+        </Geometry>
+        <Geometry Id="_collider_box_coll0Shape1-lib" Name="_collider_box_coll0Shape1" Material="lambert1">
+            <IndexVec Size="36">
+                <Indices>0 1 2 1 3 2 8 9 4 9 5 4 10 11 6 11 7 6 12 13 14 13 15 14 16 17 18 17 19 18 20 21 22 21 23 22 </Indices>
+            </IndexVec>
+            <VertexVec Size="24">
+                <Positions>-0.5 -0.5 0.5 0.5 -0.5 0.5 -0.5 0.5 0.5 0.5 0.5 0.5 -0.5 0.5 -0.5 0.5 0.5 -0.5 -0.5 -0.5 -0.5 0.5 -0.5 -0.5 -0.5 0.5 0.5 0.5 0.5 0.5 -0.5 0.5 -0.5 0.5 0.5 -0.5 -0.5 -0.5 -0.5 0.5 -0.5 -0.5 -0.5 -0.5 0.5 0.5 -0.5 0.5 0.5 -0.5 0.5 0.5 -0.5 -0.5 0.5 0.5 0.5 0.5 0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 0.5 -0.5 0.5 -0.5 -0.5 0.5 0.5 </Positions>
+                <Normals>0 0 1 0 0 1 0 0 1 0 0 1 0 1 0 0 1 0 0 0 -1 0 0 -1 0 1 0 0 1 0 0 0 -1 0 0 -1 0 -1 0 0 -1 0 0 -1 0 0 -1 0 1 0 0 1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 </Normals>
+                <UV>0 1 0 1 1 0 0 0 0 1 0 0 0 -1 0 1 -1 0 0 -2 0 1 -2 0 0 0 0 1 0 0 0 -1 0 1 -1 0 0 -2 0 1 -2 0 0 -3 0 1 -3 0 1 1 0 2 1 0 1 0 0 2 0 0 -1 1 0 0 1 0 -1 0 0 0 0 0 </UV>
+                <Tangents>1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 0 0 -1 -1 0 0 -1 -1 0 0 -1 -1 0 0 -1 -1 0 0 1 -1 0 0 1 -1 0 0 1 -1 0 0 1 -1 </Tangents>
+            </VertexVec>
+            <ExtraVertexVec Size="8">
+                <ExtraVertex Size="24">0 0 0 0 0 15 8 14 0 21 0 21 1 1 1 1 1 14 9 15 1 16 1 16 2 3 2 2 2 4 2 8 2 22 2 23 3 2 3 3 3 5 3 9 3 19 3 18 4 7 4 4 4 8 4 10 4 23 13 22 5 6 5 5 5 9 5 11 5 18 11 19 6 11 6 6 6 12 6 12 6 20 12 20 7 10 7 7 7 13 7 13 7 17 10 17 </ExtraVertex>
+                <ExtraNum>3 3 3 3 3 3 3 3 </ExtraNum>
+            </ExtraVertexVec>
+        </Geometry>
+    </GeometryRoot>
+    <Scene StartTime="0.041667" EndTime="1.000000" DeltaTime="0.958333">
+        <Root>
+            <Node Id="top1" Name="top1" Type="" Source="" SourceIsFile="false" Transform="1 0 0 -3.32609 0 -1.3113e-006 1 100.1 0 -1 -1.3113e-006 -2.15217 0 0 0 1" WorldTransform="1 0 0 -3.32609 0 -1.3113e-006 1 100.1 0 -1 -1.3113e-006 -2.15217 0 0 0 1" Scale="1 1 1" Count="0">
+                <TransformRoot>
+                    <Transform Sid="translate" Type="translate" Values="-3.326087 100.099998 -2.152174 " />
+                    <Transform Sid="rotateZ" Type="rotate" Values="0.000000 0.000000 1.000000 0.000000 " />
+                    <Transform Sid="rotateY" Type="rotate" Values="0.000000 1.000000 0.000000 0.000000 " />
+                    <Transform Sid="rotateX" Type="rotate" Values="1.000000 0.000000 0.000000 -90.000076 " />
+                </TransformRoot>
+            </Node>
+            <Node Id="side1" Name="side1" Type="" Source="" SourceIsFile="false" Transform="-1.31447e-006 0 1 100.1 0 1 0 -1.04348 -1 0 -1.31447e-006 1.1087 0 0 0 1" WorldTransform="-1.31447e-006 0 1 100.1 0 1 0 -1.04348 -1 0 -1.31447e-006 1.1087 0 0 0 1" Scale="1 1 1" Count="0">
+                <TransformRoot>
+                    <Transform Sid="translate" Type="translate" Values="100.099998 -1.043478 1.108696 " />
+                    <Transform Sid="rotateZ" Type="rotate" Values="0.000000 0.000000 1.000000 0.000000 " />
+                    <Transform Sid="rotateY" Type="rotate" Values="0.000000 1.000000 0.000000 90.000076 " />
+                    <Transform Sid="rotateX" Type="rotate" Values="1.000000 0.000000 0.000000 0.000000 " />
+                </TransformRoot>
+            </Node>
+            <Node Id="persp1" Name="persp1" Type="" Source="" SourceIsFile="false" Transform="0.99488 0.0132584 -0.100189 -1.02401 0 0.991357 0.13119 1.98213 0.101062 -0.130518 0.986282 8.49951 0 0 0 1" WorldTransform="0.99488 0.0132584 -0.100189 -1.02401 0 0.991357 0.13119 1.98213 0.101062 -0.130518 0.986282 8.49951 0 0 0 1" Scale="1 1 1" Count="0">
+                <TransformRoot>
+                    <Transform Sid="translate" Type="translate" Values="-1.024008 1.982127 8.499512 " />
+                    <Transform Sid="rotateZ" Type="rotate" Values="0.000000 0.000000 1.000000 0.000000 " />
+                    <Transform Sid="rotateY" Type="rotate" Values="0.000000 1.000000 0.000000 -365.800323 " />
+                    <Transform Sid="rotateX" Type="rotate" Values="1.000000 0.000000 0.000000 -7.538359 " />
+                </TransformRoot>
+            </Node>
+            <Node Id="door" Name="door" Type="" Source="doorShape-lib" SourceIsFile="false" Transform="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1" WorldTransform="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1" Scale="1 1 1" Count="0">
+                <TransformRoot>
+                    <Transform Sid="translate" Type="translate" Values="0.000000 0.000000 0.000000 " />
+                    <Transform Sid="rotateZ" Type="rotate" Values="0.000000 0.000000 1.000000 0.000000 " />
+                    <Transform Sid="rotateY" Type="rotate" Values="0.000000 1.000000 0.000000 0.000000 " />
+                    <Transform Sid="rotateX" Type="rotate" Values="1.000000 0.000000 0.000000 0.000000 " />
+                </TransformRoot>
+            </Node>
+            <Node Id="_collider_box_coll01" Name="_collider_box_coll01" Type="" Source="_collider_box_coll0Shape1-lib" SourceIsFile="false" Transform="1 0 0 0.03971 0 1 0 -0.081507 0 0 1 0 0 0 0 1" WorldTransform="1 0 0 0.03971 0 1 0 -0.081507 0 0 1 0 0 0 0 1" Scale="2.59431 2.47377 0.105972" Count="0">
+                <TransformRoot>
+                    <Transform Sid="translate" Type="translate" Values="0.039710 -0.081507 0.000000 " />
+                    <Transform Sid="rotateZ" Type="rotate" Values="0.000000 0.000000 1.000000 0.000000 " />
+                    <Transform Sid="rotateY" Type="rotate" Values="0.000000 1.000000 0.000000 0.000000 " />
+                    <Transform Sid="rotateX" Type="rotate" Values="1.000000 0.000000 0.000000 0.000000 " />
+                    <Transform Sid="scale" Type="scale" Values="2.594312 2.473768 0.105972 " />
+                </TransformRoot>
+            </Node>
+        </Root>
+    </Scene>
+</ColladaCache>

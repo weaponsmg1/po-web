@@ -1,0 +1,42 @@
+<ENTITY>
+	<MAIN 
+		Name="item_replacement_fuse" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Glass"
+		Mass="0.9"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_replacement_fuse"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		ImageFile ="inventory_replacement_fuse.bmp"
+		NameCat="Items" NameEntry ="ReplacementFuse"
+		DescCat="Items" DescEntry ="ReplacementFuseDesc"
+		
+		SkipRayCheck = "true"
+		EnterFlashDist = "4"
+				
+		ItemType = "Normal"
+		
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_glass_small"
+	/>
+	
+</ENTITY>

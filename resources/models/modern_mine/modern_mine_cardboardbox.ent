@@ -1,0 +1,30 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_cardboardbox" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Paper_Box"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.4"
+		MaxLinearSpeed = "9"
+		BlocksSound = "false"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "modern_mine_cardboardbox"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+	/>
+	
+</ENTITY>

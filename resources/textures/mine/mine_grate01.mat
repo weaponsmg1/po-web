@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Flat" PhysicsMaterial="Metal_Loose" UseAlpha="False" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="mine_grate01.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

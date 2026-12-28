@@ -1,0 +1,80 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_container_invert" 
+		Type="SwingDoor" 
+		Subtype="Normal" 
+	/>
+
+	<PHYSICS
+		SubName = "doorShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "1"
+		MaxLinearSpeed = "4"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+	<PHYSICS
+		SubName = "hullShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0"
+		LinearDamping = "0"
+		MaxAngularSpeed = "0"
+		MaxLinearSpeed = "0"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+	<JOINT
+		Name = "joint4"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = "door_metal_fence_squeak"
+		MoveType = "Angular"
+		
+		MinMoveSpeed = "0.1"
+		MinMoveFreq = "0.95"
+		MinMoveVolume = "0.01"
+		MinMoveFreqSpeed = "0.2"
+		
+		MaxMoveSpeed = "2"
+		MaxMoveFreq = "1.1"
+		MaxMoveVolume = "0.8"
+		MaxMoveFreqSpeed = "0.7"
+				
+		MiddleMoveSpeed = "0.5"
+		MiddleMoveVolume = "0.5"
+	/>
+
+	<GRAPHICS
+		ModelFile = "modern_mine_container_invert"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		Health = "26"
+		Toughness = "14"
+		
+		BreakSound = "break_metal_sheet"
+		BreakEntity = "modern_mine_container_broken.ent"
+		BreakPS = "particle_expl_dust_small"
+	/>
+	
+</ENTITY>

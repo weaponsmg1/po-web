@@ -1,0 +1,32 @@
+<ENTITY>
+	<MAIN 
+		Name="door_wiredoor_inverse_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "doorShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="12"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "door_wiredoor_inverse_broken"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

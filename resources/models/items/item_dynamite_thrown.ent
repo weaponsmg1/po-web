@@ -1,0 +1,62 @@
+<ENTITY>
+	<MAIN 
+		Name="item_dynamite_thrown" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.6"
+		LinearDamping = "0.6"
+		MaxAngularSpeed = "0"
+		MaxLinearSpeed = "0"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_dynamite_thrown"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		
+		Disappear = "true"		
+		DisappearMaxTime = "3.5"
+		DisappearMinTime = "3.5"
+		DisappearMinDist = "0"
+		
+		BreakSound = "item_dynamite_explode"
+		BreakPS = "particle_dynamite_explosion"
+			
+		BreakExplosion = "true"
+		BreakExpl_Radius = "5.5"
+		BreakExpl_MinDamage = "10"
+		BreakExpl_MaxDamage = "100"
+		BreakExpl_MinForce = "300"
+		BreakExpl_MaxForce = "4000"
+		BreakExpl_MaxImpulse = "1000"
+		BreakExpl_MinMass = "0.9"
+		BreakExpl_Strength = "8"
+		
+		LightFlash = "true"
+		LightFlash_Color = "1 1 1 0.7"
+		LightFlash_Radius = "9"
+		LightFlash_AddTime = "0.4"
+		LightFlash_NegTime = "1.5"
+		LightFlash_Offset = "0 0.7 0"
+		
+		EarRing = "true"
+		EarRing_MaxDist = "4.5"
+		EarRing_Time = "7"
+	/>
+	
+</ENTITY>

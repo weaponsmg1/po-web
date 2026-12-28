@@ -1,0 +1,17 @@
+<ENTITY>
+	<MAIN 
+		Name="mining_room_chair" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<GRAPHICS
+		ModelFile = "mining_room_chains_broken"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

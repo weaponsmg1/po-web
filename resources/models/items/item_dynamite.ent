@@ -1,0 +1,45 @@
+<ENTITY>
+	<MAIN 
+		Name="item_dynamite" 
+		Type="Item" 
+		Subtype="Dynamite" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		MaxAngularSpeed = "3"
+		MaxLinearSpeed = "3"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_dynamite"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		ImageFile ="inventory_dynamite.bmp"
+		NameCat="Items" NameEntry ="Dynamite"
+		DescCat="Items" DescEntry ="DynamiteDesc"
+		
+		ItemType = "Throw"
+		
+		HasCount = "true"
+		Count = "1"
+		
+		HudModelFile = "hud_object_dynamite.hud"
+		HudModelName = "Dynamite"
+		
+		PickUpSound = "pick_generic_small"
+	/>
+	
+</ENTITY>

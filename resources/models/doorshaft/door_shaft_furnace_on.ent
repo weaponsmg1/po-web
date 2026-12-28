@@ -1,0 +1,64 @@
+<ENTITY>
+	<MAIN 
+		Name="door_shaft_furnace_on" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "furnaceShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+	<PHYSICS
+		SubName = "drawerShape"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "1"
+		MaxAngularSpeed = "3"
+		MaxLinearSpeed = "3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+		
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.3"
+		MinLimit_MaxSpeed = "3"
+		
+		MoveSound = "door_metal_fence_squeak"
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+	/>
+
+	
+		
+	
+	
+	<GRAPHICS
+		ModelFile = "door_shaft_furnace_on"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Move"
+	/>
+	
+</ENTITY>

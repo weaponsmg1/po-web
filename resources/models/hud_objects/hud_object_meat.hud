@@ -1,0 +1,38 @@
+<HUD_MODEL>
+	<MAIN
+		Name = "Meat"
+		Type = "Throw"
+		
+		ModelFile = "hud_object_meat.dae"
+		EquipTime = 0.43f
+		UnequipTime = 0.31f
+		
+		EquipPose_Pos = "0.207 -0.203 0.270"
+		EquipPose_Rot =	"-7.2 -39.0 -104.7"
+		
+		UnequipPose_Pos = "0.207 -0.270 0.270"
+		UnequipPose_Rot = "-7.2 -39.0 -104.7"
+
+		EquipSound = ""
+		UnequipSound = ""
+	 />
+	 
+	 <THROW
+	 	ChargePose_Pos = "0.263 -0.063 0.270"
+	 	ChargePose_Rot = "-7.2 39.0 -113.8"
+
+		ChargeTime = "2"
+		MinImpulse = "2"
+		MaxImpulse = "15"
+
+		ReloadTime = "1.4"
+
+		Torque = "1 0 0"
+
+		ThrowEntity = "item_meat_thrown"
+
+		ChargeSound = ""
+		ThrowSound = ""
+	 />
+	 
+</HUD_MODEL>

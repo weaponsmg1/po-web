@@ -1,0 +1,515 @@
+///////////////////////
+//START VENT CROUCHES//
+void Crouch02(string asParent, string asChild)
+{
+	SetPlayerPose("Crouch", true);
+}
+//STOP VENT CROUCHES//
+//////////////////////
+
+
+/////////////////////
+//START LOCKED DOOR//
+void DoorInteract01(string asEntity)
+{
+	CreateTimer("Delay1", 0.7f, "MessageDelay1",false);
+	
+	PlayGuiSound("interact_closed_door_old", 0.5f);
+	
+	for(int i=1;i<=2;i++)
+		SetGameEntityDescriptionOnceTrans("vent0"+i,"01_11_new_storage_room","DescVentSpecial");
+		
+	RemoveEntityCallback("PlayerInteract","mdoor");
+}
+void MessageDelay1(string asTimer)
+{
+	AddSubTitleTrans("01_11_new_storage_room", "EventLockedDoor", 5.5f);
+
+	DestroyTimer("Delay1");
+}
+void UnlockDoor01(string asParent, string asChild)
+{
+	SetDoorLocked("mdoor", false);
+	
+	RemoveEntityCallback("PlayerInteract","mdoor");
+}
+//STOP LOCKED DOOR//
+////////////////////
+
+//////////////////
+//START BREAK DOOR BOARDS
+
+void DoorBoardsBreak(string asEntity)
+{
+	SetGlobalVar("new_storage_room_door_open",1);
+	SetGameEntityActive("link01",true);
+	
+	/*Trigger radio message earlier if player tries to leave level
+	 */
+	if(GetLocalVar("radioplayed") == 0)
+	{
+		PlayGuiSound("item_radio_noise", 0.9f);
+		CreateTimer("radiotimer2", 1.1f, "RadioTimer02",false);
+		DestroyTimer("radiodelay1");
+	}
+}
+
+//START BREAK DOOR BOARDS
+//////////////////
+
+
+//////////////////////
+//START CRANE SOUNDS//
+/*Up and Down
+ */
+void Up_Enter(string asParent, string asChild)
+{
+	PlaySoundEntity("cranerun",false);
+	PlaySoundEntity("craneheight",true);
+}
+void Up_Leave(string asParent, string asChild)
+{
+	StopSoundEntity("cranerun",false);
+	StopSoundEntity("craneheight",true);
+}
+void Down_Enter(string asParent, string asChild)
+{
+	PlaySoundEntity("cranerun",false);
+	PlaySoundEntity("craneheight",true);
+}
+void Down_Leave(string asParent, string asChild)
+{
+	StopSoundEntity("cranerun",false);
+	StopSoundEntity("craneheight",true);
+}
+/*In and Out
+ */
+void In_Enter(string asParent, string asChild)
+{
+	PlaySoundEntity("cranerun",false);
+	PlaySoundEntity("craneextract",true);
+}
+void In_Leave(string asParent, string asChild)
+{
+	StopSoundEntity("cranerun",false);
+	StopSoundEntity("craneextract",true);
+}
+void Out_Enter(string asParent, string asChild)
+{
+	PlaySoundEntity("cranerun",false);
+	PlaySoundEntity("craneextract",true);
+}
+void Out_Leave(string asParent, string asChild)
+{
+	StopSoundEntity("cranerun",false);
+	StopSoundEntity("craneextract",true);
+}
+/*Left and Right
+ */
+void Left_Enter(string asParent, string asChild)
+{
+	PlaySoundEntity("cranerun",false);
+	PlaySoundEntity("craneturn",true);
+}
+void Left_Leave(string asParent, string asChild)
+{
+	StopSoundEntity("cranerun",false);
+	StopSoundEntity("craneturn",true);
+}
+void Right_Enter(string asParent, string asChild)
+{
+	PlaySoundEntity("cranerun",false);
+	PlaySoundEntity("craneturn",true);
+}
+void Right_Leave(string asParent, string asChild)
+{
+	StopSoundEntity("cranerun",false);
+	StopSoundEntity("craneturn",true);
+}
+//STOP CRANE SOUNDS//
+/////////////////////
+
+
+///////////////////
+//START SAVE AREA//
+void EnterSaveArea01(string asParent, string asChild)
+{
+	SetGameEntityActive("savearea",false);
+	
+	PlayGameMusic("penumbra_music_E1_A3", 0.8f,0.1f,true, 0);
+	
+	PlayGuiSound("horror_4_whisper_watercave", 0.24f);
+	
+	AutoSave();
+}
+//STOP SAVE AREA//
+//////////////////
+
+	
+///////////////////////
+//START RADIO MESSAGE//
+void RadioDelay01(string asTimer)
+{
+	PlayGuiSound("item_radio_noise", 0.9f);
+	
+	AddSubTitleTrans("Radio", "Start", 1.1f);
+	
+	SetLocalVar("radioplayed",1);
+	
+	CreateTimer("radiotimer2", 1.1f, "RadioTimer02",false);
+	
+	DestroyTimer("radiodelay1");	
+}
+void RadioTimer02(string asTimer)
+{
+	AddRadioMessage("Radio","Red 6.01","voice_red_06_part1.ogg");
+	AddRadioMessage("Radio","Red 6.02","voice_red_06_part2.ogg");
+	AddRadioMessage("Radio","Red 6.03","voice_red_06_part3.ogg");
+	
+	SetRadioOnEndCallback("RadioOver");
+	
+	CreateTimer("musictimer", 52, "MusicTimer01",false);
+	
+	DestroyTimer("radiotimer2");
+}
+void RadioOver()
+{
+	AddNotebookTask("01_11_find_key_and_gas", "PersonalNotes", "01_11_find_key_and_gas");
+}
+void MusicTimer01(string asTimer)
+{
+	PlayGameMusic("penumbra_music_E1_A10", 0.7f,0.1f,false, 0);
+}
+//STOP RADIO MESSAGE//
+//////////////////////
+
+////////////////////////////
+//START PICK UP GAS AND KEY
+
+void PickGasCan(string asItem)
+{
+	if(HasItem("machinekey")==false)
+	{
+		AddMessageTrans("01_11_new_storage_room", "PickGasCan");	
+	}
+	if(HasItem("machinekey")== true)
+	{
+		RemoveNotebookTask("01_11_find_key_and_gas");
+		
+		AddSubTitleTrans("01_11_new_storage_room", "EventFoundKeyGas", 4);
+	}
+}
+
+void PickMachineKey(string asItem)
+{
+	if(HasItem("gasoline")==false)
+	{
+		AddMessageTrans("01_11_new_storage_room", "PickMachineKey");	
+	}
+	if(HasItem("gasoline")==true)
+	{
+		RemoveNotebookTask("01_11_find_key_and_gas");
+		
+		AddSubTitleTrans("01_11_new_storage_room", "EventFoundKeyGas", 4);
+	}
+}
+
+
+////////////////////////////
+//END PICK UP GAS AND KEY
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	SetMapGameNameTrans("SaveNames", "level01_11_new_storage_room");
+
+	
+	//---- AREA INIT ------------
+	AddEntityCollideCallback("During","Player","crouch2","Crouch02");
+	AddEntityCollideCallback("Enter","Player","unlockdoor","UnlockDoor01");
+	AddEntityCollideCallback("Enter","Player","savearea","EnterSaveArea01");
+	
+	/*Areas to trigger sounds for crane
+	 */
+	AddEntityCollideCallback("Enter","stick03","craneup","Up_Enter");
+	  AddEntityCollideCallback("Leave","stick03","craneup","Up_Leave");
+	AddEntityCollideCallback("Enter","stick03","cranedown","Down_Enter");
+	  AddEntityCollideCallback("Leave","stick03","cranedown","Down_Leave");
+	  
+	AddEntityCollideCallback("Enter","stick02","cranein","In_Enter");
+	  AddEntityCollideCallback("Leave","stick02","cranein","In_Leave");
+	AddEntityCollideCallback("Enter","stick02","craneout","Out_Enter");
+	  AddEntityCollideCallback("Leave","stick02","craneout","Out_Leave");
+	
+	AddEntityCollideCallback("Enter","stick01","craneleft","Left_Enter");
+	  AddEntityCollideCallback("Leave","stick01","craneleft","Left_Leave");
+	AddEntityCollideCallback("Enter","stick01","craneright","Right_Enter");
+	  AddEntityCollideCallback("Leave","stick01","craneright","Right_Leave");
+	
+	SetupForceArea("force1",
+			50, 30,		//MaxForce, Constant
+			2, 24,		//DestSpeed, MaxMass
+			false, false, 	//MulWithMass, ForceAtPoint (still not stable)
+			true , true); 	//Affect bodies, Affect Characters	
+	 
+	//---- AUDIO INIT ------------
+	StopSoundEntity("cranerun",false);
+	StopSoundEntity("craneturn",false);
+	StopSoundEntity("craneextract",false);
+	StopSoundEntity("craneheight",false);
+	
+	
+	//---- ENTITY INIT ------------
+	SetDoorLocked("mdoor", true);
+	
+	SetGameEntityActive("link01",false);
+	
+	SetupDamageArea("fire",200,4,1,false,false);
+	
+	AddPickupCallback("gasoline", "PickGasCan");
+	AddPickupCallback("machinekey", "PickMachineKey");
+	
+	AddEntityCallback("OnBreak","doorboards","DoorBoardsBreak");
+	
+	
+	
+	//---- INTERACT INIT ------------
+	AddEntityCallback("PlayerInteract","mdoor","DoorInteract01");
+	
+	
+	//---- LIGHT INIT ------------
+	/*SetLight3DFlickerActive("pointLightFire",true);
+	SetLight3DFlicker("pointLightFire",
+		1,0.976,0.33,0.6, //Color
+		2.8, //Radius
+		0.1, 0.2, "", "",
+		0.1, 0.2, "","",
+		true, 0.3,0.3);*/
+	
+	for(int i=1;i<=2;i++)
+		FadeLight3D("fadelight"+i+"_pointLight1", 0.967,1,0.809,0.6, 4.6,0.1);
+		
+	SetLampLit("brokelight1", false, false);
+	
+	SetLight3DFlickerActive("broke1",true);	
+	SetLight3DFlicker("broke1",
+		0,0,0,0, //Color
+		0, //Radius
+		0.3, 4, "wm_electric_spark", "particle_spark_burst",
+		0.3, 4, "","",
+		false, 0,0);
+		
+		
+	//---- LINK INIT -----------
+	SetupLink(	"link01", //Link name
+			"level01_07_lead_mine_shafts_B.dae", //New map
+			"link04", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+			
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("deschole1","01_11_new_storage_room","DescWallHole");
+	SetGameEntityDescriptionOnceTrans("deschole2","01_11_new_storage_room","DescWallHole");
+	SetGameEntityDescriptionOnceTrans("descgas","01_11_new_storage_room","DescGas");
+	SetGameEntityDescriptionOnceTrans("desccontrol","01_11_new_storage_room","DescControl");
+	SetGameEntityDescriptionOnceTrans("deschole","01_11_new_storage_room","DescHole");
+	SetGameEntityDescriptionOnceTrans("desccontrolroom","01_11_new_storage_room","DescControlRoom");
+	SetGameEntityDescriptionOnceTrans("crane02","01_11_new_storage_room","DescCrane");
+	SetGameEntityDescriptionOnceTrans("panel01","01_11_new_storage_room","DescPanel");
+	SetGameEntityDescriptionOnceTrans("medic01","01_11_new_storage_room","DescMedic");
+	for(int i=1;i<=8;i++)
+		SetGameEntityDescriptionOnceTrans("vent0"+i,"01_11_new_storage_room","DescVent");
+	for(int i=1;i<=2;i++)
+		SetGameEntityDescriptionOnceTrans("locker0"+i,"01_11_new_storage_room","DescLocker");
+	for(int i=1;i<=2;i++)
+		SetGameEntityDescriptionOnceTrans("descshelfbattery"+i,"01_11_new_storage_room","DescShelfItem");	
+	for(int i=1;i<=4;i++)
+		SetGameEntityDescriptionOnceTrans("descshelf"+i,"01_11_new_storage_room","DescShelf");
+		
+	
+	//---- TIMER INIT ------------
+	CreateTimer("radiodelay1", 6, "RadioDelay01",false);
+	
+		
+	//---- VAR INIT ------------
+	CreateLocalVar("stick01state",0);	//State of stick01
+	CreateLocalVar("stick02state",0);	//State of stick02
+	CreateLocalVar("stick03state",0);	//State of stick03	
+	
+	CreateLocalVar("autosave1",0);		//Has game been autosaved
+	
+	CreateLocalVar("radioplayed",0);	//Radio message has played
+	
+	
+	SetGlobalVar("new_storage_room_visited",1);
+	
+	RemoveNotebookTask("01_07_storage_locked");
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//---- MAP INIT ------------
+	SetSkyboxActive(false);
+	
+	SetAmbientColor(0.15,0.17,0.2);
+	SetFogActive(false);
+	SetFogProperties(4, //The distance at which fog start
+			20,  //The distance at which fog has reach max intensity
+			0.0,0.0,0.0 //Color of fog (r,g,b)
+			);
+			
+	if(GetLocalVar("radioplayed") == 1)
+		PlayGameMusic("penumbra_music_E1_A3", 0.8f,0.1f,true, 0);				
+
+			
+	//---- AUTO SAVE ------------
+	if(GetLocalVar("autosave1") == 0)
+	{
+		SetLocalVar("autosave1",1);
+		
+		AutoSave();				
+	}
+	
+	PreloadSound("horror_4_whisper_watercave");
+	
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+	float fTimeStep = 1.0f/60.0f;
+	
+	//////////////////////////////////
+	//Check lever01 angle
+	//Crane Spin
+	{
+		float fAngle = GetJointProperty("stick01_joint1","Angle");
+		float fMinLimit =  GetJointProperty("crane02_joint3","MinLimit");
+		float fMaxLimit =  GetJointProperty("crane02_joint3","MaxLimit");
+			
+		if(fAngle < -20 && fMaxLimit < 45)
+		{
+			if(GetLocalVar("stick01state")!=1)
+			{
+				SetLocalVar("stick01state",1);
+			}
+			
+			fMaxLimit += 20.0f * fTimeStep;
+			fMinLimit += 20.0f * fTimeStep;
+			
+			SetJointProperty("crane02_joint3","MinLimit",fMinLimit);
+			SetJointProperty("crane02_joint3","MaxLimit",fMaxLimit);
+		}
+		else if(fAngle > 20 && fMaxLimit > -90)
+		{
+			if(GetLocalVar("stick01state")!=2)
+			{
+				SetLocalVar("stick01state",2);
+			}
+			
+			fMaxLimit -= 20.0f * fTimeStep; 
+			fMinLimit -= 20.0f * fTimeStep;
+			
+			SetJointProperty("crane02_joint3","MinLimit",fMinLimit);
+			SetJointProperty("crane02_joint3","MaxLimit",fMaxLimit);
+		}
+		else
+		{
+			if(GetLocalVar("stick01state")!=0)
+			{
+				SetLocalVar("stick01state",0);
+			}
+		}
+	}
+	//////////////////////////////////
+	//Check lever02 angle
+	//Crane Length
+	{
+		float fAngle = GetJointProperty("stick02_joint1","Angle");
+		float fMinLimit =  GetJointProperty("crane02_joint02","MinLimit");
+		float fMaxLimit =  GetJointProperty("crane02_joint02","MaxLimit");
+			
+		if(fAngle < -20 && fMaxLimit < 1)
+		{
+			if(GetLocalVar("stick02state")!=1)
+			{
+				SetLocalVar("stick02state",1);
+			}
+			
+			fMaxLimit += 0.5f * fTimeStep;
+			fMinLimit += 0.5f * fTimeStep;
+			
+			SetJointProperty("crane02_joint02","MinLimit",fMinLimit);
+			SetJointProperty("crane02_joint02","MaxLimit",fMaxLimit);
+		}
+		else if(fAngle > 20 && fMaxLimit > -1)
+		{
+			if(GetLocalVar("stick02state")!=2)
+			{
+				SetLocalVar("stick02state",2);
+			}
+			
+			fMaxLimit -= 0.5f * fTimeStep; 
+			fMinLimit -= 0.5f * fTimeStep;
+			
+			SetJointProperty("crane02_joint02","MinLimit",fMinLimit);
+			SetJointProperty("crane02_joint02","MaxLimit",fMaxLimit);
+		}
+		else
+		{
+			if(GetLocalVar("stick02state")!=0)
+			{
+				SetLocalVar("stick02state",0);
+			}
+		}
+	}
+	//////////////////////////////////
+	//Check lever03 angle
+	//Rope Length
+	{
+		float fAngle = GetJointProperty("stick03_joint1","Angle");
+		float fMinLimit =  GetJointProperty("crane02_joint01","MinLimit");
+		float fMaxLimit =  GetJointProperty("crane02_joint01","MaxLimit");
+			
+		if(fAngle < -20 && fMaxLimit < 1)
+		{
+			if(GetLocalVar("stick03state")!=1)
+			{
+				SetLocalVar("stick03state",1);
+			}
+			
+			fMaxLimit += 0.5f * fTimeStep;
+			fMinLimit += 0.5f * fTimeStep;
+			
+			SetJointProperty("crane02_joint01","MinLimit",fMinLimit);
+			SetJointProperty("crane02_joint01","MaxLimit",fMaxLimit);
+		}
+		else if(fAngle > 20 && fMaxLimit > -0.7)
+		{
+			if(GetLocalVar("stick03state")!=2)
+			{
+				SetLocalVar("stick03state",2);
+			}
+			
+			fMaxLimit -= 0.5f * fTimeStep; 
+			fMinLimit -= 0.5f * fTimeStep;
+			
+			SetJointProperty("crane02_joint01","MinLimit",fMinLimit);
+			SetJointProperty("crane02_joint01","MaxLimit",fMaxLimit);
+		}
+		else
+		{
+			if(GetLocalVar("stick03state")!=0)
+			{
+				SetLocalVar("stick03state",0);
+			}
+		}
+	}
+}

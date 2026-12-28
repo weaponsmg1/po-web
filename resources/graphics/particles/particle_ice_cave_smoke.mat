@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Alpha" PhysicsMaterial="Default" UseAlpha="True" DepthTest="True" Value="" />
+  <TextureUnits>
+    <Diffuse File="particle_ice_cave_smoke.tga" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="" AnimFrameTime="" />
+  </TextureUnits>
+</Material>

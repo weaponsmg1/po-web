@@ -1,0 +1,35 @@
+<ENTITY>
+	<MAIN 
+		Name="wc_ladder_main" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "6"
+		MaxLinearSpeed = "6"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "wc_ladder_main"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		MaxInteractDist = "2"
+		PickAtPoint = "true"
+	/>
+	
+</ENTITY>

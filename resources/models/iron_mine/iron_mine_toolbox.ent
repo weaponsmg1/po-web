@@ -1,0 +1,52 @@
+<ENTITY>
+	<MAIN 
+		Name="iron_mine_toolbox" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="15"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxLinearSpeed = "20"
+		MaxAngularSpeed = "20"
+		BlocksSound = "false"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "iron_mine_toolbox"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		
+		Health = "15"
+		Toughness = "2"
+		
+		Breakable = "true"
+		BreakSound = "break_metal_sheet"
+		BreakEntity = "iron_mine_toolbox_broken.dae"
+		BreakPS = "particle_expl_dust_small"
+		BreakImpulse = "15"
+		BreakPlayerImpulse = "9000"
+		BreakNormalSpeed = "5"
+		BreakCenterForce = "200"
+		
+		BreakExplosion = "false"
+		BreakExpl_Radius = "5"
+		BreakExpl_MinDamage = "0"
+		BreakExpl_MaxDamage = "9"
+		BreakExpl_MinForce = "500"
+		BreakExpl_MaxForce = "4800"
+		BreakExpl_MaxImpulse = "2000"
+		BreakExpl_MinMass = "0"
+	/>
+	
+</ENTITY>

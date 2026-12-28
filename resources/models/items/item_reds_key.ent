@@ -1,0 +1,40 @@
+<ENTITY>
+	<MAIN 
+		Name="item_reds_key" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0.9"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxLinearSpeed = "1"
+		MaxAngularSpeed = "1"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "item_secret_mine_door_key.dae"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		ImageFile ="inventory_secret_mine_door_key.bmp"
+		NameCat="Items" NameEntry ="RedsKey"
+		DescCat="Items" DescEntry ="RedsKeyDesc"
+		
+		ItemType = "Normal"
+		
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_key"
+	/>
+	
+</ENTITY>

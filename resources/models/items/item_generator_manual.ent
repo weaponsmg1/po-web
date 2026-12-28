@@ -1,0 +1,45 @@
+<ENTITY>
+	<MAIN 
+		Name="item_generator_manual" 
+		Type="Item" 
+		Subtype="Normal" 
+		
+	/>
+	
+<SUBMESH
+		Name="folderShape"
+		MaterialFile="item_generator_manual"		
+	/>
+	
+
+
+<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Paper"
+		Mass="0.9"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_map_folder"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		NameCat="Items" NameEntry ="BookGeneratorManual"
+		DescCat="Items" DescEntry ="BookGeneratorManualDesc"
+		
+		ItemType = "Note"
+		CanBeDropped = "false"
+		
+		PickUpSound = "gui_notebook_open"
+	/>
+	
+</ENTITY>

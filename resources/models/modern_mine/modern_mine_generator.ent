@@ -1,0 +1,121 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_generator" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "generatorShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+
+	<PHYSICS
+		SubName = "wheelShape1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+
+	<PHYSICS
+		SubName = "wheelShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = ""
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+		>	
+	<Controller
+			Name = "run"
+			Active = "false"
+			
+			Type = "Pid"
+			A= "100" B="50" C="10"
+			IntegralSize = "10"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "X"
+			DestValue = "-1"
+			
+			Output = "Torque"
+			OutputAxis = "Z"
+			MaxOutput = "2"
+			MulMassWithOutput = "true"
+		/>
+	</JOINT>
+	
+	<JOINT
+		Name = "joint2"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = ""
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+		>	
+	<Controller
+			Name = "run"
+			Active = "false"
+			
+			Type = "Pid"
+			A= "100" B="50" C="10"
+			IntegralSize = "10"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "X"
+			DestValue = "-1"
+			
+			Output = "Torque"
+			OutputAxis = "Z"
+			MaxOutput = "2"
+			MulMassWithOutput = "true"
+		/>
+	</JOINT>
+	
+	<GRAPHICS
+		ModelFile = "modern_mine_generator"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Move"
+	/>
+	
+</ENTITY>

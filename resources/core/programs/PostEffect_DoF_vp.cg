@@ -1,0 +1,16 @@
+///////////////////////////////////////////////////////
+///DEPTH OF FIELD VERTEX PROGRAM ////////////
+///////////////////////////////////////////////////////
+
+void main(	float4 position			: POSITION,
+					  
+			out float4 oPosition	: POSITION,
+			out float oDepth		: TEXCOORD0,
+			
+			uniform float4x4 worldViewProj)
+{
+	//Get the positions in window space.
+	oPosition = mul(worldViewProj, position);
+	oDepth = oPosition.z;
+
+}

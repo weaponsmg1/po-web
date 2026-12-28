@@ -1,0 +1,53 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_woodfence" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Special_Wood"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.15"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "modern_mine_woodfence"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+		
+		CanBeThrown = "False"
+		
+		Health = "25"
+		Toughness = "1"
+		
+		Breakable = "true"
+		BreakSound = "break_wooden_barrel"
+		BreakEntity = "modern_mine_woodfence_broken.ent"
+		BreakPS = "particle_expl_dust_small"
+		BreakImpulse = "400"
+		BreakPlayerImpulse = "9000"
+		BreakNormalSpeed = "2"
+		BreakCenterForce = "400"
+		
+		BreakExplosion = "false"
+		BreakExpl_Radius = "5"
+		BreakExpl_MinDamage = "0"
+		BreakExpl_MaxDamage = "0"
+		BreakExpl_MinForce = "10"
+		BreakExpl_MaxForce = "4800"
+		BreakExpl_MaxImpulse = "2000"
+		BreakExpl_MinMass = "0"
+	/>
+	
+</ENTITY>

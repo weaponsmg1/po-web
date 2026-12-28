@@ -1,0 +1,256 @@
+<ENTITY>
+	<MAIN 
+		Name="Spider" 
+		Type="Enemy" 
+		Subtype="Spider" 
+	/>
+		
+	<GRAPHICS
+		ModelFile = "character_spider_base.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		ShowDebug = "false"
+		
+		Disappear = "true"
+		DisappearMinTime = "12"
+		DisappearMaxTime = "15"
+		DisappearMinDistance  = "2"
+		DisappearPS = "particle_spider_disappear"
+		DisappearSound  = "enemy_spider_vaporize"
+		
+		CloseMusic = ""
+		CloseMusicPrio = "1"
+		CloseMusicStartDist = "0"
+		CloseMusicStopDist = "0"	
+		
+		AttackMusic = "penumbra_music_E1_F2"
+		AttackMusicPrio = "1"
+		
+	
+		MaxPushMass = "27"
+		PushForce = "90"
+		
+		MaxHealth = "40.0"
+		MaxSeeDist = "0.1"
+	
+		MaxForwardSpeed = "4"
+		Acceleration = "11.0"
+		Deacceleration = "12.0f"
+		
+		AlignToGroundNormal = "true"
+		
+		mfMaxTurnSpeed =  "10"
+		mfAngleDistTurnMul =  "5.3"
+
+		mfMinBreakAngle =  "26"
+		mfBreakAngleMul =  "1.5"
+	
+		StoppedToWalkSpeed = "10"
+		WalkToStoppedSpeed = "10"
+		WalkToRunSpeed = "10"
+		RunToWalkSpeed = "10"
+		MoveAnimSpeedMul = "1.3"
+	
+		BodySize = "0.3 0.3 0.3"
+		BodyMass = "2"
+	
+		ModelOffset_Rot = "0 0 0"
+		ModelOffset_Pos = "0 0 0"
+		
+		HitPS = "particle_spider_blood_splat01"
+		
+		PathFind = "true"
+		
+		IdleFOV = "1"
+		IdleFoundPlayerSound = ""
+		IdleMinSeeChance = "0"
+		IdleMinHearVolume = "0"
+		IdleMinWaitLength = "0"
+		IdleMaxWaitLength = "0"
+			
+		HuntFOV = "1"
+		HuntSpeed = "4"
+		HuntForLostPlayerTime = "0"
+		HuntMinSeeChance = "0"
+		HuntMinHearVolume = "0"
+			
+		AttackDistance = "0"
+		AttackForce = "890.0"
+		AttackJumpTime = "0.6"
+		AttackDamageTime = "0.8"
+		AttackDamageSize = "0.35 0.35 0.4f"
+		AttackDamageRange = "0.3"
+		AttackMinDamage = "35.0"
+		AttackMaxDamage = "45.0"
+		AttackStartSound = "enemy_spider_attack"
+		AttackHitSound = "enemy_spider_bite"
+		AttackMinMass = "3"
+		AttackMaxMass = "28"
+		AttackMinImpulse = "2"
+		AttackMaxImpulse = "5"
+		AttackStrength = "0"
+		
+		FleeMinDistance = "0"
+		FleeMaxDistance = "0"
+		FleeFromFlashlight = "false"
+		
+		KnockDownSound = "enemy_spider_hurt"
+		
+		DeathSound = "enemy_spider_die"
+	/>
+	
+	<ANIMATIONS>
+		<Animation File="character_spider_attack.dae" Name="Attack" Speed="1.0" />
+		<Animation File="character_spider_idle.dae"  Name="Idle" Speed="1.0" />
+		
+		<Animation File="character_spider_walk.dae" Name="Walk" Speed="1.0" >
+			<Event Time="0.05" Type="PlaySound" Value="enemy_spider_step"/>
+			<Event Time="0.7" Type="PlaySound" Value="enemy_spider_step"/>
+			<Event Time="1.6" Type="PlaySound" Value="enemy_spider_step"/>
+			<Event Time="2.3" Type="PlaySound" Value="enemy_spider_step"/>
+		</Animation>
+		
+		<Animation File="character_spider_walk.dae" Name="Run" Speed="1.0" >
+			<Event Time="0.1" Type="PlaySound" Value="enemy_spider_step"/>
+			<Event Time="0.8" Type="PlaySound" Value="enemy_spider_step"/>
+			<Event Time="1.7" Type="PlaySound" Value="enemy_spider_step"/>
+			<Event Time="2.4" Type="PlaySound" Value="enemy_spider_step"/>
+		</Animation>
+		
+		<Animation File="character_spider_death.dae" Name="Death" Speed="1.0" />
+	</ANIMATIONS>
+	
+	<PHYSICS
+		SubName = "joint1"
+		CollideCharacter = "true"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Spider_Flesh"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "joint35"
+		CollideCharacter = "true" Collides = "true"
+		HasPhysics = "true"
+		Material="Spider_Flesh"
+		Mass="0.7"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"	LinearDamping = "0.5"
+		MaxAngularSpeed = "4"	MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1" AutoDisableAngularThreshold = "1" AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "joint30"
+		CollideCharacter = "true" Collides = "true"
+		HasPhysics = "true"
+		Material="Spider_Flesh"
+		Mass="0.7"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"	LinearDamping = "0.5"
+		MaxAngularSpeed = "4"	MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1" AutoDisableAngularThreshold = "1" AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "joint40"
+		CollideCharacter = "true" Collides = "true"
+		HasPhysics = "true"
+		Material="Spider_Flesh"
+		Mass="0.7"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"	LinearDamping = "0.5"
+		MaxAngularSpeed = "4"	MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1" AutoDisableAngularThreshold = "1" AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "joint5"
+		CollideCharacter = "true" Collides = "true"
+		HasPhysics = "true"
+		Material="Spider_Flesh"
+		Mass="0.7"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"	LinearDamping = "0.5"
+		MaxAngularSpeed = "4"	MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1" AutoDisableAngularThreshold = "1" AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "joint9"
+		CollideCharacter = "true" Collides = "true"
+		HasPhysics = "true"
+		Material="Spider_Flesh"
+		Mass="0.7"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"	LinearDamping = "0.5"
+		MaxAngularSpeed = "4"	MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1" AutoDisableAngularThreshold = "1" AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "joint13"
+		CollideCharacter = "true" Collides = "true"
+		HasPhysics = "true"
+		Material="Spider_Flesh"
+		Mass="0.7"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"	LinearDamping = "0.5"
+		MaxAngularSpeed = "4"	MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1" AutoDisableAngularThreshold = "1" AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "joint17"
+		CollideCharacter = "true" Collides = "true"
+		HasPhysics = "true"
+		Material="Spider_Flesh"
+		Mass="0.7"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"	LinearDamping = "0.5"
+		MaxAngularSpeed = "4"	MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1" AutoDisableAngularThreshold = "1" AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "joint25"
+		CollideCharacter = "true" Collides = "true"
+		HasPhysics = "true"
+		Material="Spider_Flesh"
+		Mass="0.7"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"	LinearDamping = "0.5"
+		MaxAngularSpeed = "4"	MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1" AutoDisableAngularThreshold = "1" AutoDisableNumSteps = "10"
+	/>
+	
+</ENTITY>

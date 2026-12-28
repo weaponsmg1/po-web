@@ -1,0 +1,59 @@
+<ENTITY>
+	<MAIN 
+		Name="boat_dynamicparaffin" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+
+
+	<PHYSICS
+		SubName = "joint3"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Chain_Rattle"
+		Mass="1.1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+	/>
+	<PHYSICS
+		SubName = "joint2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Chain_Rattle"
+		Mass="1.1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+	/>
+	<PHYSICS
+		SubName = "joint1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="1.1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+	/>
+
+	
+	<GRAPHICS
+		ModelFile = "boat_dynamicparaffin"	
+		CastShadows = "false"	
+	/>
+	
+	<ATTACH_BILLBOARDS>
+		<Pair Light="light1" Billboard="bbp1" />
+	</ATTACH_BILLBOARDS>
+		
+	<GAME
+		InteractMode = "Grab"
+		PickAtPoint = "true"
+		GrabMassMul = "3"
+	/>
+	
+</ENTITY>

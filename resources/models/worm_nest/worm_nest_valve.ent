@@ -1,0 +1,116 @@
+<ENTITY>
+	<MAIN 
+		Name="worm_nest_valve" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "valveShape1"
+		CollideCharacter = "true"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="12"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxAngularSpeed = "0.1"
+		MaxLinearSpeed = "0.1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.2"
+		MaxLimit_MaxSpeed = "0.8"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "0.8"
+		
+		MoveSound = "move_metal_valve_large"
+		MoveType = "Angular"
+		
+		MinMoveSpeed = "1.5"	
+		MinMoveFreq = "0.5"
+		MinMoveVolume = "0.1"
+		MinMoveFreqSpeed = "4.9"
+		
+		MaxMoveSpeed = "7"
+		MaxMoveFreq = "0.8"
+		MaxMoveVolume = "0.4"
+		MaxMoveFreqSpeed = "5.1"
+				
+		MiddleMoveSpeed = "5"
+		MiddleMoveVolume = "0.3"
+		
+		LimitAutoSleep = "true"
+		LimitAutoSleepDist = "0.01"
+		LimitAutoSleepNumSteps = "10"
+	>
+		<Controller
+			Name = "slowdown"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "5" B="1" C="0"
+			IntegralSize = "20"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "X"
+			DestValue = "0"
+			
+			Output = "Torque"
+			OutputAxis = "X"
+			MaxOutput = "0"
+			MulMassWithOutput = "false"
+			LogInfo = "false"
+		/>
+		
+		<Controller
+			Name = "reverse"
+			Active = "false"
+			
+			Type = "Pid"
+			A= "5" B="1" C="0"
+			IntegralSize = "20"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "X"
+			DestValue = "2"
+			
+			Output = "Torque"
+			OutputAxis = "X"
+			MaxOutput = "0"
+			MulMassWithOutput = "false"
+			LogInfo = "false"
+			
+			EndType = "OnMax"
+			NextController = "slowdown"
+		/>
+	</JOINT>
+
+	
+	
+	<GRAPHICS
+		ModelFile = "worm_nest_valve"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "move"
+		MaxInteractDist = "2"
+		
+		HapticTorqueMul = "100"
+	/>
+	
+</ENTITY>

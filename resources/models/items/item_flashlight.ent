@@ -1,0 +1,38 @@
+<ENTITY>
+	<MAIN 
+		Name="item_flashlight" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Electronics"
+		Mass="0.2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_flashlight"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		ImageFile ="inventory_flashlight.bmp"
+		NameCat="Items" NameEntry ="Flashlight"
+		DescCat="Items" DescEntry ="FlashlightDesc"
+		
+		ItemType = "Flashlight"
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_generic"
+	/>
+	
+</ENTITY>

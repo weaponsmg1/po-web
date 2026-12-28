@@ -1,0 +1,41 @@
+<ENTITY>
+	<MAIN 
+		Name="base_entr_light_ceil01.dae" 
+		Type="Lamp" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+	
+
+	<GRAPHICS
+		ModelFile = "base_entr_light_ceil01"	
+		CastShadows = "false"	
+	/>
+	
+	<ATTACH_BILLBOARDS>
+		<Pair Light="pointLight1" Billboard="halo01" />
+	</ATTACH_BILLBOARDS>
+	
+	<GAME
+		TurnOnTime = "1"
+		TurnOffTime = "0.3"
+
+		InteractOff = "false"
+		InteractOn = "false"
+
+		TurnOnSound = ""
+		TurnOffSound = "base_light_off"
+				
+		Flickering = "false"
+	/>
+</ENTITY>

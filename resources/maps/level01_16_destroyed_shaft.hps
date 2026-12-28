@@ -1,0 +1,557 @@
+///////////////////////
+//START LARGE BOULDER//
+void UnLockArea(string asParent, string asChild)
+{
+	SetGameEntityDescriptionOnceTrans("descsmalltunnel","","");
+	
+	SetBodyProperty("wall1", "Mass", 40);
+	
+	AddBodyImpulse("wall1", "World", 0.01,0.01,0.01);
+}
+void UnLockStone(string asParent, string asChild)
+{
+	SetBodyProperty("boulder1", "Mass", 40);
+	
+	DestroyTimer("spider1delay1");
+	DestroyTimer("spider2delay1");
+	DestroyTimer("spider3delay1");
+	DestroyTimer("spider4delay1");
+	
+	CreateTimer("spider2delay2", 4.5f, "Spider2Delay02",false); //Releases a spider
+}
+void LockStone(string asParent, string asChild)
+{
+	CreateTimer("lockdelay1", 0.4f, "LockDelay01",false);
+	
+	SetupDamageArea("disablespiders2",100,10,100,true,true);
+	SetupDamageArea("disablespiders3",100,10,100,true,true);
+}
+void LockDelay01(string asTimer)
+{
+	SetBodyProperty("boulder1", "Mass", 0);
+	
+	SetGameEntityActive("collider1", true);
+	
+	SetGameEntityActive("disablespiders2", true);
+	SetGameEntityActive("disablespiders3", true);
+	
+	CreateSoundEntityAt("Entity","boulderlock2","locksound1","interact_attach_rock.snt");
+	
+	CreateParticleSystem("lockrockparticle1", "particle_stick_rock_dust", "lockrock1",1,1,1);
+	
+	AutoSave();
+}
+//STOP LARGE BOULDER//
+//////////////////////
+
+
+//////////////
+//START EGGS//
+/*Egg group 1
+ */
+void ActivateSpiders01(string asParent, string asChild)
+{
+	CreateTimer("spider1delay1", 4.2f, "Spider1Delay01",false);
+	
+	PlaySoundEntity("eggs1hatch",false);
+}
+	void Spider1Delay01(string asTimer)
+	{
+		switch(GetLocalVar("spiders1"))
+		{
+		case 1:
+			SetEntityHealth("c1egg1", 0);
+			break;
+		case 2:
+			SetEntityHealth("c1egg2", 0);
+			break;
+		case 3:
+			SetEntityHealth("c1egg3", 0);
+			SetGameEntityActive("spiderarea1", false);
+			break;
+		}
+		
+		DestroyTimer("spider1delay1");
+	}
+void C01Egg01(string asEntity)
+{
+	SetGameEntityActive("c1spider1", true);
+	ShowEnemyPlayer("c1spider1");
+	AddLocalVar("spiders1", 1);
+}
+void C01Egg02(string asEntity)
+{
+	SetGameEntityActive("c1spider2", true);
+	ShowEnemyPlayer("c1spider2");
+	AddLocalVar("spiders1", 1);
+}
+void C01Egg03(string asEntity)
+{
+	SetGameEntityActive("c1spider3", true);
+	ShowEnemyPlayer("c1spider3");
+	AddLocalVar("spiders1", 1);
+}
+/*Egg group 2
+ */
+void ActivateSpiders02(string asParent, string asChild)
+{
+	CreateTimer("spider2delay1", 4.5f, "Spider2Delay01",false);
+	
+	PlaySoundEntity("eggs2hatch",false);
+}
+	void Spider2Delay01(string asTimer)
+	{
+		PlaySoundEntity("eggs2hatch",false);
+		
+		CreateTimer("spider2delay2", 4.5f, "Spider2Delay02",false);
+		
+		DestroyTimer("spider2delay1");
+	}
+	void Spider2Delay02(string asTimer)
+	{
+		PlaySoundEntity("eggs2hatch",false);
+		
+		CreateTimer("spider2delay3", 4, "Spider2Delay03",false);
+		
+		DestroyTimer("spider2delay2");
+	}
+	void Spider2Delay03(string asTimer)
+	{
+		switch(GetLocalVar("spiders2"))
+		{
+		case 1:
+			SetEntityHealth("c2egg1", 0);
+			break;
+		case 2:
+			SetEntityHealth("c2egg2", 0);
+			break;
+		case 3:
+			SetEntityHealth("c2egg3", 0);
+			SetGameEntityActive("spiderarea2", false);
+			break;
+		}
+		
+		DestroyTimer("spider2delay3");
+	}
+void C02Egg01(string asEntity)
+{
+	SetGameEntityActive("c2spider1", true);
+	ShowEnemyPlayer("c2spider1");
+	AddLocalVar("spiders2", 1);
+}
+void C02Egg02(string asEntity)
+{
+	SetGameEntityActive("c2spider2", true);
+	ShowEnemyPlayer("c2spider2");
+	AddLocalVar("spiders2", 1);
+}
+void C02Egg03(string asEntity)
+{
+	SetGameEntityActive("c2spider3", true);
+	ShowEnemyPlayer("c2spider3");
+	AddLocalVar("spiders2", 1);
+}
+/*Egg group 3
+ */
+ void ActivateSpiders03(string asParent, string asChild)
+{
+	CreateTimer("spider3delay1", 4.2f, "Spider3Delay01",false);
+	
+	PlaySoundEntity("eggs3hatch",false);
+}
+	void Spider3Delay01(string asTimer)
+	{
+		switch(GetLocalVar("spiders3"))
+		{
+		case 1:
+			SetEntityHealth("c3egg1", 0);
+			break;
+		case 2:
+			SetEntityHealth("c3egg2", 0);
+			break;
+		case 3:
+			SetEntityHealth("c3egg3", 0);
+			SetGameEntityActive("spiderarea3", false);
+			break;
+		}
+		
+		DestroyTimer("spider3delay1");
+	}
+void C03Egg01(string asEntity)
+{
+	SetGameEntityActive("c3spider1", true);
+	ShowEnemyPlayer("c3spider1");
+	AddLocalVar("spiders3", 1);
+}
+void C03Egg02(string asEntity)
+{
+	SetGameEntityActive("c3spider2", true);
+	ShowEnemyPlayer("c3spider2");
+	AddLocalVar("spiders3", 1);
+}
+void C03Egg03(string asEntity)
+{
+	SetGameEntityActive("c3spider3", true);
+	ShowEnemyPlayer("c3spider3");
+	AddLocalVar("spiders3", 1);
+}
+/*Egg group 4
+ */
+ void ActivateSpiders04(string asParent, string asChild)
+{
+	CreateTimer("spider4delay1", 4.2f, "Spider4Delay01",false);
+	
+	PlaySoundEntity("eggs4hatch",false);
+}
+	void Spider4Delay01(string asTimer)
+	{
+		switch(GetLocalVar("spiders4"))
+		{
+		case 1:
+			SetEntityHealth("c4egg1", 0);
+			break;
+		case 2:
+			SetEntityHealth("c4egg2", 0);
+			break;
+		case 3:
+			SetEntityHealth("c4egg3", 0);
+			SetGameEntityActive("spiderarea4", false);
+			break;
+		}
+
+		DestroyTimer("spider4delay1");
+	}
+void C04Egg01(string asEntity)
+{
+	SetGameEntityActive("c4spider1", true);
+	ShowEnemyPlayer("c4spider1");
+	AddLocalVar("spiders4", 1);
+}
+void C04Egg02(string asEntity)
+{
+	SetGameEntityActive("c4spider2", true);
+	ShowEnemyPlayer("c4spider2");
+	AddLocalVar("spiders4", 1);
+}
+void C04Egg03(string asEntity)
+{
+	SetGameEntityActive("c4spider3", true);
+	ShowEnemyPlayer("c4spider3");
+	AddLocalVar("spiders4", 1);
+}
+//STOP EGGS//
+/////////////
+
+
+//////////////////
+//START ACID PIT//
+void AcidPit01(string asParent, string asChild)
+{
+	GivePlayerDamage(4,"BloodSplash");	
+}
+void AcidPit02(string asParent, string asChild)
+{
+	PlayGuiSound("wm_acid_burn", 1);	
+}
+//STOP ACID PIT//
+/////////////////
+
+
+///////////////////////
+//START RADIO MESSAGE//
+void InteractLockerRadio(string asEntity)
+{
+	PlayGuiSound("item_radio_noise", 0.9f);
+	
+	AddSubTitleTrans("Radio", "Start", 1.1f);
+		
+	CreateTimer("radiotimer1", 1.1f, "RadioTimer01",false);
+	
+	CreateTimer("spider1delay1", 4.2f, "Spider1Delay01",false); //Releases a spider
+	
+	for(int i=1;i<=4;i++)
+		RemoveEntityCallback("PlayerInteract","smalllocker0"+i);
+}
+void RadioTimer01(string asTimer)
+{
+	AddRadioMessage("Radio","Red 9.01","voice_red_09_part1.ogg");
+	
+	DestroyTimer("radiotimer1");
+}
+//STOP RADIO MESSAGE//
+//////////////////////
+
+
+/////////////////////////
+//START POP EGG ON NOTE//
+void PickNoteActivateSpider(string asEntity)
+{
+	CreateTimer("spider3delay1", 4.2f, "Spider3Delay01",false);
+	
+	if(GetGlobalVar("GotBlankNote") == 0)
+		AddNotebookTask("01_16_hidden_note", "PersonalNotes", "01_16_hidden_note");
+}
+//STOP POP EGG ON NOTE//
+////////////////////////
+
+
+////////////////
+//START CAVEIN//
+void StartCavein01(string asParent, string asChild)
+{
+	AutoSave();
+	
+	//FadeInSoundEntity("rumble2", 10);
+	
+	StartScreenShake(0.04f, 0.5f,1,0.5f);
+	
+	CreateTimer("cavein3", 0.2f, "CaveIn03",false);
+	CreateTimer("cavein2", 0.3f, "CaveIn02",false);
+	CreateTimer("spiderrelease", 10, "SpiderRelease01",false);  //See SPIDER RELEASES
+	CreateTimer("caveinMessage", 3, "CaveInMessage01",false); 
+	
+	SetGameEntityActive("startcavein", false);
+}
+void CaveIn02(string asTimer)
+{
+	CreateSoundEntityAt("Entity","cavein","sound1","lm_event_break_wall");
+	
+	for(int i=1;i<=4;i++)
+	{
+		SetGameEntityActive("sboulder"+i, true);
+	}
+	SetGameEntityActive("collider2", true);
+}
+void CaveIn03(string asTimer)
+{
+	CreateParticleSystem("particle1", "particle_expl_cavein", "cavein",1,1,1);
+}
+void CaveInMessage01(string asTimer)
+{
+	AddSubTitleTrans("01_16_destroyed_shaft", "EventCavein", 4.8f);
+	
+	//FadeOutSoundEntity("rumble2", 0.5f);
+}
+//STOP CAVEIN//
+///////////////
+
+
+/////////////////////
+//START CAVE RUMBLE//
+void StartRumble(string asParent, string asChild)
+{
+	if (asChild == "caverumb1")
+	{
+		FadeInSoundEntity("rumble1", 0.26f);
+		StartScreenShake(0.01f, 2,3,2);
+		CreateTimer("stoprumble", 4, "StopRumble01",false);
+		SetGameEntityActive("caverumb1", false);
+	}
+	if (asChild == "caverumb2")
+	{
+		FadeInSoundEntity("rumble1", 0.33f);
+		StartScreenShake(0.02f, 2,4,2);
+		CreateTimer("stoprumble", 5, "StopRumble01",false);
+		SetGameEntityActive("caverumb2", false);
+	}
+	if (asChild == "caverumb3")
+	{
+		FadeInSoundEntity("rumble1", 0.32f);
+		StartScreenShake(0.01f, 2,3,2);
+		CreateTimer("stoprumble", 4, "StopRumble01",false);
+		SetGameEntityActive("caverumb3", false);
+	}
+	if (asChild == "caverumb4")
+	{
+		FadeInSoundEntity("rumble1", 0.28f);
+		StartScreenShake(0.03f, 2,5,2);
+		CreateTimer("stoprumble", 6, "StopRumble01",false);
+		SetGameEntityActive("caverumb4", false);
+	}	
+}
+void StopRumble01(string asTimer)
+{
+	FadeOutSoundEntity("rumble1", 0.5f);
+	
+	DestroyTimer("stoprumble");
+}
+//STOP CAVE RUMBLE//
+////////////////////
+
+/////////////////////////
+//START SPIDER RELEASES//
+void SpiderRelease01(string asTimer)
+{
+	CreateTimer("spider4delay1", 10, "Spider4Delay01",false);
+	CreateTimer("spider3delay1", 30, "Spider3Delay01",false);
+	CreateTimer("spider2delay1", 55, "Spider2Delay01",false);
+	CreateTimer("spider1delay1", 80, "Spider1Delay01",false);
+}
+//STOP SPIDER RELEASES//
+////////////////////////
+
+
+//START INTRO SOUND//
+void IntroSound(string asTimer)
+{
+	PlayGuiSound("horror_deep_thump", 0.9f);
+}
+//STOP INTRO SOUND//
+
+
+//////////////////////////
+//START PICK BLANK NOTE//
+void PickBlankNote(string asEntity)
+{
+	RemoveNotebookTask("01_16_hidden_note");
+	
+	AddNotebookTask("01_16_hidden_note_found", "PersonalNotes", "01_16_hidden_note_found");
+	
+	SetGlobalVar("GotBlankNote", 1);
+}
+//STOP PICK BLANK NOTE//
+///////////////////////
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	SetMapGameNameTrans("SaveNames", "level01_16_destroyed_shaft");
+	
+	
+	//---- AREA INIT ---------------------
+	AddEntityCollideCallback("Leave","wall1","boulderlock1","UnLockStone");
+	AddEntityCollideCallback("Enter","boulder1","boulderlock2","LockStone");
+	AddEntityCollideCallback("Enter","Player","unlockarea","UnLockArea");
+	AddEntityCollideCallback("During","Player","acidpit","AcidPit01");
+	AddEntityCollideCallback("Enter","Player","acidpit","AcidPit02");
+	AddEntityCollideCallback("Enter","Player","startcavein","StartCavein01");
+	for(int i=1;i<=4;i++)
+		AddEntityCollideCallback("Enter","Player","spiderarea"+i,"ActivateSpiders0"+i);
+	for(int i=1;i<=4;i++)
+		AddEntityCollideCallback("Enter","Player","caverumb"+i,"StartRumble");
+			
+	SetupDamageArea("disablespiders",1000,2,100,true,true);
+	
+	SetupLiquidArea("water", 60, 0.5f, 0.5f, 
+			"NormalWater",
+			0.5,0.65,1,
+			true);
+	
+	//---- AUDIO INIT ------------
+	for(int i=1;i<=4;i++)
+		StopSoundEntity("eggs"+i+"hatch",false);
+			
+	StopSoundEntity("rumble1",false);
+	StopSoundEntity("rumble2",false);	
+	
+		
+	//---- ENTITY INIT--------------------
+	SetBodyProperty("boulder1", "Mass", 0);
+	SetBodyProperty("wall1", "Mass", 0);
+	
+	SetGameEntityActive("collider1", false);
+	SetGameEntityActive("collider2", false);
+	SetGameEntityActive("disablespiders2", false);
+	SetGameEntityActive("disablespiders3", false);
+	
+	for(int i=1;i<=4;i++)
+	{
+		SetGameEntityActive("sboulder"+i, false);
+	}
+	for(int i=1;i<=3;i++)
+	{
+		SetGameEntityActive("c1spider"+i, false);
+		AddEntityCallback("OnBreak","c1egg"+i,"C01Egg0"+i);
+	}
+	for(int i=1;i<=3;i++)
+	{
+		SetGameEntityActive("c2spider"+i, false);
+		AddEntityCallback("OnBreak","c2egg"+i,"C02Egg0"+i);
+	}
+	for(int i=1;i<=3;i++)
+	{
+		SetGameEntityActive("c3spider"+i, false);
+		AddEntityCallback("OnBreak","c3egg"+i,"C03Egg0"+i);
+	}
+	for(int i=1;i<=3;i++)
+	{
+		SetGameEntityActive("c4spider"+i, false);
+		AddEntityCallback("OnBreak","c4egg"+i,"C04Egg0"+i);
+	}
+
+		
+	//---- INTERACT INIT -----------------
+	for(int i=1;i<=4;i++)
+		AddEntityCallback("PlayerInteract","smalllocker0"+i,"InteractLockerRadio");
+	
+	AddPickupCallback("minersnote", "PickNoteActivateSpider");
+	AddPickupCallback("blanknote", "PickBlankNote");
+	
+	
+	//---- LINK INIT ------------
+	SetupLink(	"link01", //Link name
+			"level01_13_B_iron_storage_tunnels.dae", //New map
+			"link06", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+		
+			
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("acidpit","01_16_destroyed_shaft","DescAcidPit");
+	SetGameEntityDescriptionOnceTrans("desclargetunnel","01_16_destroyed_shaft","DescLargeTunnel");
+	SetGameEntityDescriptionOnceTrans("descsmalltunnel","01_16_destroyed_shaft","DescSmallTunnel");
+	SetGameEntityDescriptionOnceTrans("desccavein","01_16_destroyed_shaft","DescCavein");
+	SetGameEntityDescriptionOnceTrans("desclockers","01_16_destroyed_shaft","DescLockers");
+	SetGameEntityDescriptionOnceTrans("descwater","01_16_destroyed_shaft","DescWater");
+	SetGameEntityDescriptionOnceTrans("descceiling","01_16_destroyed_shaft","DescCeiling");
+	SetGameEntityDescriptionOnceTrans("lrbench01","01_16_destroyed_shaft","DescBench");
+	
+	
+	//---- TIMER
+	CreateTimer("introsound", 0.8f, "IntroSound",false);
+	
+	
+	//---- VARIABLES ------------
+	CreateLocalVar("spiders1",1);
+	CreateLocalVar("spiders2",1);
+	CreateLocalVar("spiders3",1);
+	CreateLocalVar("spiders4",1);
+	
+	
+	AutoSave();
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//---- MAP INIT ---------------
+	SetSkyboxActive(false);
+	SetSkyboxColor(	0.06, 	//Red 
+			0.07, 	//Green
+			0.08, 	//Blue
+			1); 	//Alpha, always set this to 1.
+	SetSkybox("");	
+	
+	SetAmbientColor(0.06,0.07,0.08);
+	SetFogActive(false);
+	SetFogProperties(14, //The distance at which fog start
+			25,  //The distance at which fog has reach max intensity
+			0.06,0.07,0.08 //Color of fog (r,g,b)
+			);
+	
+	PreloadSound("horror_deep_thump.snt");
+	
+	StopGameMusic(0.4f, 0);
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}

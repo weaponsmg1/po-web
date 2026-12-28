@@ -1,0 +1,15 @@
+///////////////////////////////////////////////////////
+/// SOLID FOG FRAGMENT PROGRAM ////////////
+///////////////////////////////////////////////////////
+
+void main(half4 pos : POSITION, //in projection space
+	  half4 color : COLOR0,
+	  half uv	: TEXCOORD0,
+		              
+	 out half4 oColor : COLOR,
+
+	 uniform sampler1D diffuseMap			: TEXUNIT0
+         )
+{
+	oColor = tex1D(diffuseMap, uv) * color;
+}

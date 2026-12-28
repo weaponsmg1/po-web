@@ -1,0 +1,10 @@
+<LIGHTENTITY>
+	<MAIN
+		ProjectionImage ="water_cave_spotlight_white.tga"
+		Aspect = 	 "1"
+		FalloffImage = 	 "mine_grate_falloff"
+		CastsShadows =   "true"
+		NearClipPlane =  "0.9"
+		Specular=	 "0.7"
+	/>
+</LIGHTENTITY>

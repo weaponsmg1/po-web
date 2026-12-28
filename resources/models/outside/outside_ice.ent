@@ -1,0 +1,51 @@
+<ENTITY>
+	<MAIN 
+		Name="outside_ice" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Ice_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxLinearSpeed = "80"
+		MaxAngularSpeed = "80"
+		BlocksSound = "false"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "outside_ice"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "static"
+		
+		Health = "24"
+		
+		Breakable = "true"
+		BreakSound = "break_ice_rock"
+		BreakEntity = "outside_ice_broken.ent"
+		BreakPS = "particle_ice_crash.ps"
+		BreakImpulse = "24"
+		BreakPlayerImpulse = "9000"
+		BreakNormalSpeed = "1"
+		BreakCenterForce = "160"
+		
+		BreakExplosion = "false"
+		BreakExpl_Radius = "5"
+		BreakExpl_MinDamage = "0"
+		BreakExpl_MaxDamage = "0"
+		BreakExpl_MinForce = "5000"
+		BreakExpl_MaxForce = "10000"
+		BreakExpl_MaxImpulse = "2000"
+		BreakExpl_MinMass = "0"
+	/>
+	
+</ENTITY>

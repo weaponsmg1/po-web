@@ -1,0 +1,82 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_blender" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "mountShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.8"
+		MaxAngularSpeed = "5.2"
+		MaxLinearSpeed = "5.2"
+		BlocksSound = "false"
+	/>
+	
+	<PHYSICS
+		SubName = "blenderShape"
+		CollideCharacter = "true"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "5.2"
+		MaxLinearSpeed = "5.2"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = "wood_lid_min"
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "1.7"
+		
+		MinLimit_Sound = "wood_lid_min"
+		MinLimit_MinSpeed = "0.3"
+		MinLimit_MaxSpeed = "1.7"
+		
+		MoveSound = "metal_squeak_move"
+		
+		MinMoveSpeed = "0.1"	
+		MinMoveFreq = "0.8"
+		MinMoveVolume = "0.2"
+		MinMoveFreqSpeed = "0.4"
+		
+		MaxMoveSpeed = "0.8"
+		MaxMoveFreq = "0.9"
+		MaxMoveVolume = "0.4"
+		MaxMoveFreqSpeed = "0.7"
+				
+		MiddleMoveSpeed = "0.5"
+		MiddleMoveVolume = "1"
+		
+		LimitAutoSleep = "true"
+		LimitAutoSleepDist = "0.02"
+		LimitAutoSleepNumSteps = "10"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "mine_blender"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Move"
+		MaxInteractDist = "1.6"
+	/>
+	
+</ENTITY>

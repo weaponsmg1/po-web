@@ -1,0 +1,118 @@
+<ENTITY>
+	<MAIN 
+		Name="door_shaft_wardrobe" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "doorShape1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Furniture"
+		Mass="4"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		MaxAngularSpeed = "8"
+		MaxLinearSpeed = "8"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+	<PHYSICS
+		SubName = "doorShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Furniture"
+		Mass="4"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		MaxAngularSpeed = "8"
+		MaxLinearSpeed = "8"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+	<PHYSICS
+		SubName = "lockerShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Furniture"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0"
+		LinearDamping = "0"
+		MaxAngularSpeed = "0"
+		MaxLinearSpeed = "0"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+		
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = "door_furniture"
+		MoveType = "Angular"
+		
+		MinMoveSpeed = "0.1"
+		MinMoveFreq = "0.95"
+		MinMoveVolume = "0.01"
+		MinMoveFreqSpeed = "0.2"
+		
+		MaxMoveSpeed = "2"
+		MaxMoveFreq = "1.1"
+		MaxMoveVolume = "0.8"
+		MaxMoveFreqSpeed = "0.7"
+				
+		MiddleMoveSpeed = "0.5"
+		MiddleMoveVolume = "0.5"
+	/>
+
+	<JOINT
+		Name = "joint2"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = "door_furniture"
+		MoveType = "Angular"
+		
+		MinMoveSpeed = "0.1"
+		MinMoveFreq = "0.95"
+		MinMoveVolume = "0.01"
+		MinMoveFreqSpeed = "0.2"
+		
+		MaxMoveSpeed = "2"
+		MaxMoveFreq = "1.1"
+		MaxMoveVolume = "0.8"
+		MaxMoveFreqSpeed = "0.7"
+				
+		MiddleMoveSpeed = "0.5"
+		MiddleMoveVolume = "0.5"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "door_shaft_wardrobe"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Move"
+	/>
+	
+</ENTITY>

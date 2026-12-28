@@ -1,0 +1,52 @@
+<ENTITY>
+	<MAIN 
+		Name="old_mine_openbox" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "boxShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Furniture"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.8"
+		MaxAngularSpeed = "5.2"
+		MaxLinearSpeed = "5.2"
+		BlocksSound = "false"
+	/>
+	
+	<PHYSICS
+		SubName = "lockShape"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Furniture"
+		Mass="2.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.8"
+		MaxAngularSpeed = "3.5"
+		MaxLinearSpeed = "3.5"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+		
+	<GRAPHICS
+		ModelFile = "old_mine_openbox"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		MaxInteractDist = "1.6"
+	/>
+	
+</ENTITY>

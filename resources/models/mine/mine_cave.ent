@@ -1,0 +1,30 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_cave" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		StaticMeshCollider ="true"
+		ColliderMesh = "cavedestShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Rock"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "mine_cave"	
+		CastShadows = "true"
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

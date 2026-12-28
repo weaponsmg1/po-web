@@ -1,0 +1,575 @@
+/////////////////////////////////
+// BEGIN DOOR ENTRANCE
+void EntranceCloseDoor(string asParent, string asChild)
+{
+	SetGameEntityActive("link01",false);
+}
+void EntranceOpenDoor(string asParent, string asChild)
+{
+	SetGameEntityActive("link01",true);
+	
+	if(GetGlobalVar("1_18_cart") == 0)
+		SetGlobalVar("1_18_cart", 1);
+}
+// END DOOR ENTRANCE
+/////////////////////////////////
+
+
+/////////////////////////////////
+// BEGIN SPEED AT TO CART
+
+void StartSpeed(string asParent, string asChild)
+{
+	SetPlayerActive(false);
+	SetPlayerActive(true);
+	SetObjectInteractMode("cart01","Static");
+}
+
+void AddSpeed(string asParent, string asChild)
+{
+	AddBodyForce("cart01_wheel0Shape1","World",0,-500,0);
+	AddBodyForce("cart01_wheel0Shape2","World",0,-500,0);
+	//AddBodyForce("cart01_cart","Local",0,0,300);
+	//AddBodyForce("cart01_cart","Local",0,-700,0);
+}
+
+void AddSpeed2(string asParent, string asChild)
+{
+	//AddBodyForce("cart01_wheel0Shape1","World",0,0,-400);
+	//AddBodyForce("cart01_wheel0Shape2","World",0,0,-400);
+	AddBodyForce("cart01_cartShape","World",0,0,-500);
+	
+	//AddBodyForce("cart01_cart","World",0,-500,0);
+	//AddBodyForce("cart01_cart","Local",0,-700,0);
+}
+// END SPEED AT TO CART
+/////////////////////////////////
+
+
+/////////////////////////////////
+// BEGIN BREAK WALL
+
+void BreakWall(string asParent, string asChild)
+{
+	SetEntityHealth("wall01",0);
+	
+	CreateTimer("whisper1",3,"Whisper01",false);
+	
+	SetGameEntityActive(asParent,false);		
+}
+void Whisper01(string asTimer)
+{
+	PlayGuiSound("horror_3_whisper_generator", 0.8f);
+}
+// END BREAK WALL
+/////////////////////////////////
+
+/////////////////////////////////
+// BEGIN CUT CHAINS
+
+void CutChains(string asItem, string asEntity)
+{
+	SetPlayerActive(false);
+	//FadeOut(1);
+	StartPlayerLookAt("chaincut",1, 1);
+	
+	PlayGuiSound("im_cut_chain", 1);
+	
+	CreateTimer("timer01",0.65f,"CutChainsEnd",false);
+	
+	RemoveUseCallback("CutChains");
+}
+
+/*void CutChainsStart(string asTimer)
+{
+
+	CreateTimer("timer02",2,"CutChainsEnd",false);
+}*/
+
+void CutChainsEnd(string asTimer)
+{
+	SetGameEntityActive("chains01broken",true);	
+	SetGameEntityActive("chains01",false);
+	
+	CreateParticleSystem("sparka", "particle_imp_metal_hard", "chaincut",1,1,1);
+	
+	//FadeIn(1);
+	StopPlayerLookAt();
+	SetPlayerActive(true);
+}
+
+// END CUT CHAINS
+/////////////////////////////////
+
+/////////////////////////////////
+// BEGIN POKE KEY ON PAPER
+
+void InteractWithDoor(string asEntity)
+{
+	if(GetLocalVar("keyout") == 0)
+	{
+		AddSubTitleTrans("01_18_mining_room", "DoorLocked",3);
+	
+		PlayGuiSound("interact_closed_door", 0.6f);
+	
+		RemoveEntityCallback("PlayerInteract","mrdoor01");
+	}
+	if(GetLocalVar("keyout") == 1)
+	{
+		PlayGuiSound("interact_closed_door", 0.6f);
+	
+		RemoveEntityCallback("PlayerInteract","mrdoor01");
+	}
+}
+
+void NewspaperOnDoor(string asItem, string asEntity)
+{
+	RemoveItem(asItem);
+	SetGameEntityActive("newspaper02",true);
+	
+	PlayGuiSound("im_place_paper", 1);
+	
+	SetLocalVar("NewspaperUnderDoor", 1);
+}
+
+void ScrewDriverOnDoor(string asItem, string asEntity)
+{
+	if(GetLocalVar("NewspaperUnderDoor")==1)
+	{
+		SetGameEntityActive("secretkeyinhole",false);
+		SetLocalVar("KeyPoked", 1);
+		SetGameEntityDescriptionOnceTrans("keyhole","01_18_mining_room", "KeyHoleNoKey");
+		SetGameEntityDescriptionOnceTrans("mrdoor01","", "");
+		PlayGuiSound("im_poke_key", 1);
+		SetLocalVar("keyout", 1);
+		RemoveUseCallback("ScrewDriverOnDoor");
+	}
+	else
+	{
+		AddMessageTrans("01_18_mining_room", "PokeNoPaper");
+	}
+}
+
+void PullOutNewspaper(string asEntity)
+{
+	if(GetLocalVar("KeyPoked")==1)
+	{
+		SetGameEntityActive("secretkey",true);		
+	}
+	
+	SetGameEntityActive("newspaper02",false);
+	SetGameEntityActive("newspaper03",true);
+	
+	PlayGuiSound("im_pull_paper", 1);
+	
+	SetLocalVar("NewspaperUnderDoor", 0);		
+}
+
+void PushInNewspaper(string asEntity)
+{
+	if(GetLocalVar("KeyPoked")==1) return;
+	
+	SetGameEntityActive("newspaper02",true);
+	SetGameEntityActive("newspaper03",false);
+	
+	PlayGuiSound("im_pull_paper", 1);
+	
+	SetLocalVar("NewspaperUnderDoor", 1);
+}
+
+void SecretKeyOnDoor(string asItem, string asEntity)
+{
+	RemoveItem(asItem);
+	SetDoorLocked("mrdoor01",false);
+	PlayGuiSound("key_unlock", 0.8);
+	
+	SetGameEntityActive("underdoor",false);
+	SetGameEntityActive("keyhole",false);
+	
+	RemoveEntityCallback("PlayerInteract","mrdoor01");
+}
+
+// END POKE KEY ON PAPER
+/////////////////////////////////
+
+/////////////////////////////////
+// BEGIN UV NOTE
+
+void EnterUvLight(string asParent, string asChild)
+{
+	SetLocalVar("InsideUvLight",1);
+	
+	if(GetLocalVar("MakeWormNoise")==0)
+	{
+		PlaySoundEntity("worm1",false);
+		
+		StartScreenShake(0.01f, 0.25f,1,0.5f);
+		
+		SetLocalVar("MakeWormNoise", 1);
+	}
+}
+
+void ExitUvLight(string asParent, string asChild)
+{
+	SetLocalVar("InsideUvLight",0);
+	
+	/*To trigger radio on leaving room, only once
+	 */
+	if(GetLocalVar("MakeWormNoise")==1)
+	{
+		CreateTimer("radio1timer1", 1.7f, "Radio01Timer01",false);
+		
+		SetLocalVar("MakeWormNoise", 2);
+	}
+}
+
+void ReadBlankNote(string asItem, string asEntity)
+{
+	if(GetLocalVar("UvLight")==0 || GetLocalVar("InsideUvLight")==0)
+	{	
+		if(GetLocalVar("ReadUvNote")==0)	
+			AddMessageTrans("01_18_mining_room", "EventBlankNote");
+		else
+			AddMessageTrans("01_18_mining_room", "EventBlankNoteHadLooked");
+			
+		return;
+	}
+	
+	if(GetLocalVar("ReadUvNote")==0)
+	{
+		AddMessageTrans("01_18_mining_room", "EventReadUvNote01");
+		SetLocalVar("ReadUvNote", 1);
+		RemoveNotebookTask("01_16_hidden_note_found");
+		AddNotebookTask("01_18_read_uv", "PersonalNotes", "01_18_read_uv");
+		
+		SetGlobalVar("1_18_UVNoteSave", 1);
+		SetGlobalVar("ReadUVNote", 1);
+		
+		//GiveItem("uvnote","item_note_uvnote.ent",-1);
+		//RemoveItem("blanknote");
+	}
+	
+	AddMessageTrans("01_18_mining_room", "EventReadUvNote02");
+}
+
+// END UV NOTE
+/////////////////////////////////
+
+
+/////////////////////////////////
+// BEGIN LIGHT SWITCHES
+
+void LightSwitch02(string asEntity)
+{
+	if(GetLocalVar("UvLight") == 0)
+	{
+		SetLampLit("uvlamp01",true,true);
+		SetLocalVar("UvLight",1);
+		
+		SetGameEntityActive("doodleback01",true);
+		SetGameEntityActive("doodleside01",true);
+		SetGameEntityActive("doodleside02",true);
+		
+		FadeInSoundEntity("lightsound1", 2);
+		
+		if(GetLocalVar("UvMusicPlayed")==0)
+		{
+			SetLocalVar("UvMusicPlayed",1);
+			PlayGameMusic("penumbra_music_E1_C6",1,0.8f,false, 7);
+		}
+		
+		for(int i=1; i<=3; ++i)
+			SetGameEntityActive("doodlewall0"+i,true);
+	}
+	else
+	{
+		SetLampLit("uvlamp01",false,true);
+		SetLocalVar("UvLight",0);
+		
+		SetGameEntityActive("doodleback01",false);
+		SetGameEntityActive("doodleside01",false);
+		SetGameEntityActive("doodleside02",false);
+		
+		FadeOutSoundEntity("lightsound1", 4);
+		
+		for(int i=1; i<=3; ++i)
+			SetGameEntityActive("doodlewall0"+i,false);
+	}
+}
+
+
+// END LIGHT SWITCHES
+/////////////////////////////////
+
+
+///////////////////////
+//START RADIO MESSAGE//
+void Radio01Timer01(string asTimer)
+{
+	PlayGuiSound("item_radio_noise", 0.9f);
+	
+	AddSubTitleTrans("Radio", "Start", 1.1f);
+		
+	CreateTimer("radio1timer2", 1.1f, "Radio01Timer02",false);
+	
+	DestroyTimer("radio1timer1");
+}
+void Radio01Timer02(string asTimer)
+{
+	AddRadioMessage("Radio","Red 12.01","voice_red_12_part1.ogg");
+	AddRadioMessage("Radio","Red 12.02","voice_red_12_part2.ogg");
+	AddRadioMessage("Radio","Red 12.03","voice_red_12_part3.ogg");
+	
+	DestroyTimer("radio1timer2");
+}
+//END RADIO MESSAGE//
+/////////////////////
+
+
+/////////////////////////
+//START PROJECTOR NOISE//
+void Projector01(bool abActive)
+{
+	if(abActive)
+	{
+		FadeInSoundEntity("projectorsound1", 2);
+		
+		SetGameEntityDescriptionOnceTrans("descprojectorimage","01_18_mining_room", "DescProjectorImage");
+	}
+	else
+	{
+		FadeOutSoundEntity("projectorsound1", 2);
+		
+		SetGameEntityDescriptionOnceTrans("descprojectorimage","", "");
+	}	
+}
+//STOP PROJECTOR NOISE//
+////////////////////////
+
+////////////////
+//START CART FIX
+void StartCartTimer01(string asParent, string asChild)
+{
+	CreateTimer("carttimer1", 8, "CartTimer01",false);
+	
+	RemoveEntityCollideCallback("Enter","starttimer","cart01");
+}
+void CartTimer01(string asTimer)
+{
+	FadeInSoundEntity("rumble1", 0.4f);
+	
+	StartScreenShake(0.02f, 2,2,2);
+	
+	CreateTimer("carttimer2", 4, "CartTimer02",false);
+}
+void CartTimer02(string asTimer)
+{
+	StartScreenShake(0.04f, 0.1,1,6);
+	//FadeInSoundEntity("rockworm1", 1);
+	
+	PlayGuiSound("horror_3_rock_worm", 0.6f);
+	
+	CreateTimer("death1", 0.45f, "Death01",false);
+	CreateTimer("carttimer3", 3, "CartTimer03",false);
+}
+void Death01(string asTimer)
+{
+	SetEntityHealth("wall01", 0);
+}
+void CartTimer03(string asTimer)
+{
+	//FadeOutSoundEntity("rockworm1", 0.1f);
+	FadeOutSoundEntity("rumble1", 0.1f);
+}
+void Wall01Break(string asEntity)
+{
+	DestroyTimer("carttimer1");
+	
+	RemoveEntityCollideCallback("Enter","starttimer","cart01");
+}
+//STOP CART FIX
+///////////////
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	SetMapGameNameTrans("SaveNames", "level01_18_mining_room");
+	
+	
+	SetSkyboxActive(false);
+	SetSkyboxColor(	0, 	//Red 
+			0, 	//Green
+			0, 	//Blue
+			1); 	//Alpha, always set this to 1.
+	//SetSkybox("stevecube");	
+	
+	SetAmbientColor(0.07,0.07,0.07);
+	SetFogActive(false);
+	SetFogProperties(14, //The distance at which fog start
+			25,  //The distance at which fog has reach max intensity
+			0.0,0.0,0.0 //Color of fog (r,g,b)
+			);
+	
+	////////////////////////////////////
+	// AUDIO INIT
+	StopSoundEntity("worm1",false);
+	StopSoundEntity("projectorsound1",false);
+	StopSoundEntity("rumble1",false);
+	StopSoundEntity("rockworm1",false);
+	
+			
+	////////////////////////////////////
+	// ENTITY INIT
+	SetGameEntityActive("link01",false);
+	
+	SetGameEntityActive("chains01broken",false);
+	SetGameEntityActive("newspaper02",false);
+	SetGameEntityActive("newspaper03",false);
+	SetGameEntityActive("secretkey",false);
+	
+	SetGameEntityActive("doodleback01",false);
+	SetGameEntityActive("doodleside01",false);
+	SetGameEntityActive("doodleside02",false);
+	
+	for(int i=1; i<=3; ++i)	SetGameEntityActive("doodlewall0"+i,false);
+	
+	SetGameEntityMaxExamineDist("mrdoor01",3);
+	
+	SetLampLit("projector01",false,false);
+	SetLampLit("desklamp01",false,false);
+	SetLampLit("desklamp01",false,false);
+	SetLampLit("uvlamp01",false,false);
+	
+	SetDoorLocked("mrdoor01",true);
+	
+	SetLampLitChangeCallback("projector01", "Projector01");
+	
+	AddEntityCallback("OnBreak","wall01","Wall01Break");
+	
+	
+	////////////////////////////////////
+	// ENTITY CALLBACKS
+	AddEntityCallback("PlayerInteract","newspaper02","PullOutNewspaper");
+	AddEntityCallback("PlayerInteract","newspaper03","PushInNewspaper");
+	AddEntityCallback("PlayerInteract","mrdoor01","InteractWithDoor");
+	AddEntityCallback("PlayerInteract","lightswitch02","LightSwitch02");
+	
+	
+	////////////////////////////////////
+	// LINK INIT
+	SetupLink(	"link01", //Link name
+			"level01_13_B_iron_storage_tunnels.dae", //New map
+			"link04", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f); //Fade out and in time (seconds).
+			
+			
+	////////////////////////////////////
+	// INVENTORY INIT
+	AddUseCallback("boltcutter","chains01","CutChains");
+	AddUseCallback("newspaper01","mrdoor01","NewspaperOnDoor");
+	AddUseCallback("newspaper01","underdoor","NewspaperOnDoor");
+	AddUseCallback("screwdriver","mrdoor01","ScrewDriverOnDoor");
+	AddUseCallback("secretkey","mrdoor01","SecretKeyOnDoor");
+	AddUseCallback("blanknote","","ReadBlankNote");
+	
+	
+	////////////////////////////////////
+	// AREA INIT
+	AddEntityCollideCallback("Enter","doorarea","cart02","EntranceCloseDoor");
+	AddEntityCollideCallback("Leave","doorarea","cart02","EntranceOpenDoor");
+	
+	AddEntityCollideCallback("Enter","speed","cart01","StartSpeed");
+	AddEntityCollideCallback("During","speed","cart01","AddSpeed");
+	AddEntityCollideCallback("During","speed2","cart01","AddSpeed2");
+	
+	AddEntityCollideCallback("Enter","collidewall","cart01","BreakWall");
+	
+	AddEntityCollideCallback("Enter","Player","enteruv","EnterUvLight");
+	AddEntityCollideCallback("Enter","Player","exituv","ExitUvLight");
+	
+	AddEntityCollideCallback("Enter","starttimer","cart01","StartCartTimer01");
+	
+	////////////////////////////////////
+	// DESCRIPTION INIT
+	SetGameEntityDescriptionOnceTrans("vent01","01_18_mining_room", "DescVentEntrance01");
+	
+	SetGameEntityDescriptionOnceTrans("chains01","01_18_mining_room", "DescChains");
+	
+	SetGameEntityDescriptionOnceTrans("underdoor","01_18_mining_room", "UnderDoor");
+	SetGameEntityDescriptionOnceTrans("keyhole","01_18_mining_room", "KeyHoleWithKey");
+	SetGameEntityDescriptionOnceTrans("mrdoor01","01_18_mining_room", "DescDoor01");
+	
+	SetGameEntityDescriptionOnceTrans("board","01_18_mining_room", "DescBoards");
+	SetGameEntityDescriptionOnceTrans("hole","01_18_mining_room", "DescHole");
+	for(int i=1; i<=3; ++i)
+		SetGameEntityDescriptionOnceTrans("doodlewall0"+i,"01_18_mining_room", "DescWall0"+i);
+		
+	SetGameEntityDescriptionOnceTrans("microscope01","01_18_mining_room", "DescMicroscope");
+	SetGameEntityDescriptionOnceTrans("projector01","01_18_mining_room", "DescProjector");
+		
+	SetGameEntityDescriptionOnceTrans("lightswitch02","01_18_mining_room", "DescLightSwitch");
+	
+	SetGameEntityDescriptionOnceTrans("descshaft1","01_18_mining_room", "DescShaft");
+	SetGameEntityDescriptionOnceTrans("desccartwinch","01_18_mining_room", "DescCartWinch");
+	SetGameEntityDescriptionOnceTrans("descbookcase1","01_18_mining_room", "DescBookCases");
+	SetGameEntityDescriptionOnceTrans("descbookcase2","01_18_mining_room", "DescBookCases");
+	SetGameEntityDescriptionOnceTrans("descbookcase3","01_18_mining_room", "DescBookCases");
+	SetGameEntityDescriptionOnceTrans("descnoteboard","01_18_mining_room", "DescNoteboard");
+	SetGameEntityDescriptionOnceTrans("descclippings","01_18_mining_room", "DescClippings");
+	SetGameEntityDescriptionOnceTrans("descpaperfloor","01_18_mining_room", "DescPaperFloor");
+	SetGameEntityDescriptionOnceTrans("deschabitat","01_18_mining_room", "DescHabitat");
+	SetGameEntityDescriptionOnceTrans("deschblood","01_18_mining_room", "DescBlood");
+	SetGameEntityDescriptionOnceTrans("deschgreenblood","01_18_mining_room", "DescGreenBlood");
+	SetGameEntityDescriptionOnceTrans("wall01","01_18_mining_room", "DescBrickWall");
+	SetGameEntityDescriptionOnceTrans("deadworm01","01_18_mining_room", "DescDeadWorm");
+	for(int i=1;i<=4;i++)
+		SetGameEntityDescriptionOnceTrans("snail0"+i,"01_18_mining_room", "DescSnails");
+	for(int i=1;i<=2;i++)
+		SetGameEntityDescriptionOnceTrans("mrcabinet0"+i,"01_18_mining_room", "DescCabinet");
+	
+	//---- NOTEBOOK -------------
+	RemoveNotebookTask("01_13_B_mine_room_locked");
+	
+	
+	//---- SAVE INIT ------------
+	SetupSaveArea("save01","Save", "Flashback04","");
+	
+	////////////////////////////////////
+	// VARIABLE INIT
+	CreateLocalVar("NewspaperUnderDoor", 0);
+	CreateLocalVar("KeyPoked", 0);
+	CreateLocalVar("UvLight", 0);
+	CreateLocalVar("UvMusicPlayed", 0);
+	CreateLocalVar("InsideUvLight", 0);
+	CreateLocalVar("ReadUvNote", 0);
+	CreateLocalVar("MakeWormNoise", 0);
+	CreateLocalVar("keyout", 0);
+	
+	AutoSave();
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	PlayGameMusic("penumbra_music_E1_A12", 0.8f,0.4f,true, 0);
+	
+	PreloadSound("horror_3_whisper_generator");
+	PreloadSound("im_rock_worm");
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}
+
+void OnExit()
+{	
+	FadeOutSoundEntity("rumble1", 0.1f); //incase player leaves level with rumble on
+}

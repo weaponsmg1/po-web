@@ -1,0 +1,69 @@
+<ENTITY>
+	<MAIN 
+		Name="mining_room_dead_worm" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "joint1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Organic"
+		Mass="0.8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Organic"
+		Mass="0.8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint3"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Organic"
+		Mass="0.8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "joint4"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Organic"
+		Mass="0.8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.3"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+
+		
+	<GRAPHICS
+		ModelFile = "mining_room_dead_worm"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		PickAtPoint = "True"
+		InteractMode = "Grab"
+		GrabMassMul = "8"
+	/>
+	
+</ENTITY>

@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="ModulativeX2" PhysicsMaterial="Glass" UseAlpha="False" DepthTest="True" Value="1" />
+  <TextureUnits>
+    <Diffuse File="mining_room_terrarium_glas.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

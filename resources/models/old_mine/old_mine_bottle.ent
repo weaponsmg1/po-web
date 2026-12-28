@@ -1,0 +1,52 @@
+<ENTITY>
+	<MAIN 
+		Name="old_mine_bottle" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Glass"
+		Mass="5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxLinearSpeed = "20"
+		MaxAngularSpeed = "20"
+		BlocksSound = "false"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "old_mine_bottle"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		
+		Health = "10"
+		Toughness = "1"
+		
+		Breakable = "true"
+		BreakSound = "break_glass_bottle"
+		BreakEntity = ""
+		BreakPS = "particle_mine_bottle_broken"
+		BreakImpulse = "15"
+		BreakPlayerImpulse = "9000"
+		BreakNormalSpeed = "5"
+		BreakCenterForce = "160"
+		
+		BreakExplosion = "false"
+		BreakExpl_Radius = "5"
+		BreakExpl_MinDamage = "0"
+		BreakExpl_MaxDamage = "0"
+		BreakExpl_MinForce = "5000"
+		BreakExpl_MaxForce = "10000"
+		BreakExpl_MaxImpulse = "2000"
+		BreakExpl_MinMass = "0"
+	/>
+	
+</ENTITY>

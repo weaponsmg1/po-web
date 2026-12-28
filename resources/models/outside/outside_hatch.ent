@@ -1,0 +1,141 @@
+<ENTITY>
+	<MAIN 
+		Name="hatch" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "hatchShape"
+		CollideCharacter = "true"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "1.4"
+		MaxLinearSpeed = "1.4"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "wheelShape"
+		CollideCharacter = "true"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="15"
+		HasGravity = "false"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.95"
+		LinearDamping = "0.95"
+		MaxAngularSpeed = "1.1"
+		MaxLinearSpeed = "1.1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.2"
+		MaxLimit_MaxSpeed = "0.8"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "0.8"
+		
+		MoveSound = "move_metal_valve_large"
+		MoveType = "Angular"
+		
+		MinMoveSpeed = "1"	
+		MinMoveFreq = "1.2"
+		MinMoveVolume = "0.2"
+		MinMoveFreqSpeed = "1"
+		
+		MaxMoveSpeed = "2"
+		MaxMoveFreq = "1.1"
+		MaxMoveVolume = "0.7"
+		MaxMoveFreqSpeed = "1.7"
+				
+		MiddleMoveSpeed = "1.5"
+		MiddleMoveVolume = "0.4"
+		
+		LimitAutoSleep = "true"
+		LimitAutoSleepDist = "0.01"
+		LimitAutoSleepNumSteps = "10"
+	>
+		<Controller
+			Name = "slowdown"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "5" B="1" C="0"
+			IntegralSize = "20"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "Y"
+			DestValue = "0"
+			
+			Output = "Torque"
+			OutputAxis = "Y"
+			MaxOutput = "0"
+			MulMassWithOutput = "false"
+			LogInfo = "false"
+		/>
+	</JOINT>
+	
+	<JOINT
+		Name = "joint2"
+	
+		MaxLimit_Sound = "metal_hatch_large_max"
+		MaxLimit_MinSpeed = "0.2"
+		MaxLimit_MaxSpeed = "1.6"
+		
+		MinLimit_Sound = "metal_hatch_large_min"
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "1.6"
+		
+		MoveSound = "open_metal_hatch"
+		
+		MinMoveSpeed = "0.1"	
+		MinMoveFreq = "0.8"
+		MinMoveVolume = "0.5"
+		MinMoveFreqSpeed = "0.4"
+		
+		MaxMoveSpeed = "1.2"
+		MaxMoveFreq = "1.2"
+		MaxMoveVolume = "1"
+		MaxMoveFreqSpeed = "0.8"
+				
+		MiddleMoveSpeed = "0.6"
+		MiddleMoveVolume = "0.8"
+		
+		LimitAutoSleep = "true"
+		LimitAutoSleepDist = "0.01"
+		LimitAutoSleepNumSteps = "10"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "outside_hatch"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "move"
+		MaxInteractDist = "2"
+		
+		HapticTorqueMul = "10"
+	/>
+	
+</ENTITY>

@@ -1,0 +1,31 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_steel_rod" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		MaxLinearSpeed = "80"
+		MaxAngularSpeed = "80"
+		BlocksSound = "false"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "mine_steel_rod"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "grab"
+	/>
+	
+</ENTITY>

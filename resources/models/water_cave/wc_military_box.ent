@@ -1,0 +1,35 @@
+<ENTITY>
+	<MAIN 
+		Name="wc_military_box" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		CollideCharacter = "true"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy_Special"
+		Mass="38"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "1"
+		MaxLinearSpeed = "1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+		AutoDisableLinearThreshold = "0.01"
+		AutoDisableAngularThreshold = "0.01"
+		AutoDisableNumSteps = "10"
+	/>
+
+	<GRAPHICS
+		ModelFile = "wc_military_box"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Push"
+	/>
+	
+</ENTITY>

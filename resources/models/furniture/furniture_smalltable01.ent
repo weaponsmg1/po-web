@@ -1,0 +1,87 @@
+<ENTITY>
+	<MAIN 
+		Name="furniture_smalltable01" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "tableShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Furniture"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<PHYSICS
+		SubName = "drawerShape"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		HasGravity = "false"
+		Material="Wood"
+		Mass="3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "2"
+		MaxLinearSpeed = "2"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	
+	<JOINT
+		Name = "joint"
+	
+		MaxLimit_Sound = "wood_drawer_max"
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = "wood_drawer_min"
+		MinLimit_MinSpeed = "0.3"
+		MinLimit_MaxSpeed = "3"
+		
+		MoveSound = "wood_drawer_move"
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+	>
+		<Controller
+			Name = "slowdownZ"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "8" B="2" C="0"
+			IntegralSize = "20"
+			 
+			Input = "LinearSpeed"
+			InputAxis = "Z"
+			DestValue = "0"
+			
+			Output = "Force"
+			OutputAxis = "Z"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			LogInfo = "false"
+		/>
+	</JOINT>
+	
+	
+	
+	
+	<GRAPHICS
+		ModelFile = "furniture_smalltable01"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Move"
+	/>
+	
+</ENTITY>

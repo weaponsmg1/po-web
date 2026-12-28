@@ -1,0 +1,51 @@
+<ENTITY>
+	<MAIN 
+		Name="ice_cave_wood_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "piece1Shape"
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="15"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxLinearSpeed = "14"
+		MaxAngularSpeed = "14"
+		BlocksSound = "false"
+		PushedByCharacterGravity = "true"
+	/>
+	<PHYSICS
+		SubName = "piece2Shape"
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="15"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxLinearSpeed = "14"
+		MaxAngularSpeed = "14"
+		BlocksSound = "false"
+		PushedByCharacterGravity = "true"
+	/>
+
+	<GRAPHICS
+		ModelFile = "ice_cave_wood_broken"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		PickAtPoint = "True"
+		CanBeThrown = "False"
+		MaxInteractDist = "2"
+	/>
+	
+</ENTITY>

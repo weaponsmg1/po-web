@@ -1,0 +1,216 @@
+<ENTITY>
+	<MAIN 
+		Name="mining_room_snail" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Special_Organic"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.15"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.3"
+		MinLimit_MaxSpeed = "3"
+		
+		MoveSound = ""
+		MinMoveSpeed = "0.1"
+		MaxMoveSpeed = "3"
+	>
+		<Controller
+			Name = "Run"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "0.5" B="0" C="0"
+			IntegralSize = "13"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "Z"
+			DestValue = "12"
+			
+			Output = "Torque"
+			OutputAxis = "Z"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			
+			EndType = "OnMin"
+			NextController = "Decrease"
+		/>
+		<Controller
+			Name = "Increase"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "0.01" B="1" C="0"
+			IntegralSize = "13"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "Z"
+			DestValue = "10"
+			
+			Output = "Torque"
+			OutputAxis = "Z"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			
+			EndType = "OnDest"
+			NextController = "Decrease"
+		/>
+		<Controller
+			Name = "Decrease"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "0.01" B="1" C="0"
+			IntegralSize = "13"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "Z"
+			DestValue = "-10"
+			
+			Output = "Torque"
+			OutputAxis = "Z"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			
+			EndType = "OnDest"
+			NextController = "Increase"
+		/>
+	</JOINT>
+
+
+
+	<JOINT
+		Name = "joint2"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.3"
+		MinLimit_MaxSpeed = "3"
+		
+		MoveSound = ""
+		MinMoveSpeed = "0.1"
+		MaxMoveSpeed = "3"
+	
+		>
+		<Controller
+			Name = "Run"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "0.5" B="0" C="0"
+			IntegralSize = "13"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "Z"
+			DestValue = "12"
+			
+			Output = "Torque"
+			OutputAxis = "Z"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			
+			EndType = "OnMin"
+			NextController = "Decrease"
+		/>
+		<Controller
+			Name = "Increase"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "0.01" B="1" C="0"
+			IntegralSize = "13"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "Z"
+			DestValue = "10"
+			
+			Output = "Torque"
+			OutputAxis = "Z"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			
+			EndType = "OnDest"
+			NextController = "Decrease"
+		/>
+		<Controller
+			Name = "Decrease"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "0.01" B="1" C="0"
+			IntegralSize = "13"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "Z"
+			DestValue = "-10"
+			
+			Output = "Torque"
+			OutputAxis = "Z"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			
+			EndType = "OnDest"
+			NextController = "Increase"
+			
+
+		/>
+	</JOINT>
+	
+	
+	<GRAPHICS
+		ModelFile = "mining_room_snail.dae"	
+		CastShadows = "True"	
+	/>
+	
+	
+	<GAME
+
+		InteractMode = "Grab"
+		
+		CanBeThrown = "True"
+		
+		Health = "10"
+		Toughness = "1"
+		
+		Breakable = "true"
+		BreakSound = "break_impact_organic"
+		BreakEntity = ""
+		BreakPS = "particle_spider_egg_splat"
+		BreakImpulse = "400"
+		BreakPlayerImpulse = "9000"
+		BreakNormalSpeed = "2"
+		BreakCenterForce = "400"
+		
+		BreakExplosion = "false"
+		BreakExpl_Radius = "5"
+		BreakExpl_MinDamage = "0"
+		BreakExpl_MaxDamage = "0"
+		BreakExpl_MinForce = "10"
+		BreakExpl_MaxForce = "4800"
+		BreakExpl_MaxImpulse = "2000"
+		BreakExpl_MinMass = "0"
+
+	/>
+	
+</ENTITY>

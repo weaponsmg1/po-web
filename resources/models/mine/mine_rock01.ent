@@ -1,0 +1,35 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_rock01" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="40"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxLinearSpeed = "1.5"
+		MaxAngularSpeed = "1.5"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "0.3"
+		AutoDisableAngularThreshold = "0.3"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "mine_rock01"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Push"
+		MaxInteractDist = "2"
+	/>
+	
+</ENTITY>

@@ -1,0 +1,10 @@
+<LIGHTENTITY>
+	<MAIN
+		ProjectionImage ="basic_spotlight01.tga"
+		Aspect = 	 "1"
+		FalloffImage = 	 "mine_grate_falloff"
+		CastsShadows =   "false"
+		NearClipPlane =  "0.1"
+		Specular=	 "0.9"
+	/>
+</LIGHTENTITY>

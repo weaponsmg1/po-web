@@ -1,0 +1,35 @@
+<ENTITY>
+	<MAIN 
+		Name="mining_room_scalpel" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "penShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		MaxLinearSpeed = "8"
+		BlocksSound = "false"
+	/>
+	
+
+	
+	
+	
+	<GRAPHICS
+		ModelFile = "mining_room_scalpel"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		
+	/>
+	
+</ENTITY>

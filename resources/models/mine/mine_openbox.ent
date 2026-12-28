@@ -1,0 +1,36 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_openbox" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Wood"
+		Mass="35"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "0.8"
+		MaxLinearSpeed = "0.8"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "mine_openbox"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Push"
+		
+		CanBeThrown = "False"
+	/>
+	
+</ENTITY>

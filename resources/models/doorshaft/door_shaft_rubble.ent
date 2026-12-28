@@ -1,0 +1,55 @@
+<ENTITY>
+	<MAIN 
+		Name="door_shaft_rubble" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		StaticMeshCollider ="true"
+		ColliderMesh = "polySurfaceShape58"
+		HasPhysics = "true"
+		Material="Rock"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.15"
+		BlocksSound = "true"
+		ContinuousCollision = "false"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "door_shaft_rubble"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "static"
+		
+		CanBeThrown = "False"
+		
+		Health = "90"
+		Toughness = "13"
+		
+		Breakable = "true"
+		BreakSound = "explosion_tnt"
+		BreakEntity = "door_shaft_rubble_broken.ent"
+		BreakPS = "particle_expl_tnt"
+		BreakImpulse = "1000"
+		BreakPlayerImpulse = "10000"
+		BreakNormalSpeed = "10"
+		BreakCenterForce = "1000"
+		
+		BreakExplosion = "true"
+		BreakExpl_Radius = "20"
+		BreakExpl_MinDamage = "80"
+		BreakExpl_MaxDamage = "120"
+		BreakExpl_MinForce = "1000"
+		BreakExpl_MaxForce = "4800"
+		BreakExpl_MaxImpulse = "2000"
+		BreakExpl_MinMass = "40"
+	/>
+	
+</ENTITY>

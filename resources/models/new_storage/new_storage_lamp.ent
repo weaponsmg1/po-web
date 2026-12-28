@@ -1,0 +1,66 @@
+<ENTITY>
+	<MAIN 
+		Name="new_storage_lamp" 
+		Type="Lamp" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Glass"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "new_storage_lamp"	
+		CastShadows = "false"	
+	/>
+	
+	<ATTACH_BILLBOARDS>
+		<Pair Light="pointLight1" Billboard="halo01" />
+		<Pair Light="pointLight1" Billboard="halo01" />
+	</ATTACH_BILLBOARDS>
+
+	<GAME
+		InteractDist = "2.1f"
+
+		TurnOnTime = "2"
+		TurnOffTime = "1"
+
+		InteractOff = "false"
+		InteractOn = "false"
+
+		TurnOnSound = ""
+
+		OffMaterial = ""
+		OffSubMesh = ""
+		
+		Flickering = "false"
+
+		FlickerOnMinLength = "0.0"
+		FlickerOnMaxLength = "0.0"
+		FlickerOffMinLength = "0.0"
+		FlickerOffMaxLength = "0.0"
+		FlickerOffColor = "0.5 0.45 0.36 0.4"
+		FlickerOffRadius = "9"
+		FlickerFade = "true"
+		FlickerOnFadeLength = "1.5"
+		FlickerOffFadeLength = "1.5"
+	/>
+
+
+
+
+
+	
+	
+	
+</ENTITY>

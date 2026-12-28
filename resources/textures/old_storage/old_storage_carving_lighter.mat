@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="ModulativeX2" PhysicsMaterial="Wood" UseAlpha="False" DepthTest="True" Value="" />
+  <TextureUnits>
+    <Diffuse File="old_storage_carving_lighter.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

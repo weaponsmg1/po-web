@@ -1,0 +1,82 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_hatch" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "hatchShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="100"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxAngularSpeed = "2"
+		MaxLinearSpeed = "2"
+		BlocksSound = "false"
+		CollideCharacter = "true"
+	/>
+	<PHYSICS
+		SubName = "frameShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "0"
+		MaxLinearSpeed = "0"
+		BlocksSound = "false"
+		CollideCharacter = "true"
+	
+	/>
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = "metal_hatch_large_max"
+		MaxLimit_MinSpeed = "0.1"
+		MaxLimit_MaxSpeed = "1.8"
+		
+		MinLimit_Sound = "metal_hatch_large_min"
+		MinLimit_MinSpeed = "0.1"
+		MinLimit_MaxSpeed = "1.8"
+		
+		MoveSound = "open_metal_hatch"
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "2"
+	>
+		<Controller
+			Name = "HoldPos"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "20" B="2" C="6"
+			IntegralSize = "20"
+			 
+			Input = "JointDist"
+			InputAxis = "X"
+			DestValue = "0"
+			
+			Output = "Force"
+			OutputAxis = "Z"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			LogInfo = "false"
+		/>
+	</JOINT>
+
+	<GRAPHICS
+		ModelFile = "mine_hatch.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"	
+	/>
+	
+</ENTITY>

@@ -1,0 +1,63 @@
+<ENTITY>
+	<MAIN 
+		Name="door_shaft_tripod" 
+		Type="Lamp" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "door_shaft_tripod_on.dae"	
+		CastShadows = "false"	
+	/>
+	
+
+	
+	<GAME
+		InteractDist = "2.1f"
+
+		TurnOnTime = "2"
+		TurnOffTime = "1"
+
+		InteractOff = "false"
+		InteractOn = "false"
+
+		TurnOnSound = "lighter_burst"
+		TurnOffSound = ""
+		
+		OnItem = ""
+		OffItem = ""
+		
+		OffMaterial = "door_shaft_tripod"
+		OffSubMesh = "door_shaft_tripod_on"
+		
+		Flickering = "false"
+		FlickerOffSound = ""
+		FlickerOnSound = ""
+		FlickerOffPS = ""
+		FlickerOnPS = ""
+		FlickerOnMinLength = "0.0"
+		FlickerOnMaxLength = "0.1"
+		FlickerOffMinLength = "0.0"
+		FlickerOffMaxLength = "0.1"
+		FlickerOffColor = "0.85 0.80 0.65 0.4"
+		FlickerOffRadius = "5.4"
+		FlickerFade = "true"
+		FlickerOnFadeLength = "1"
+		FlickerOffFadeLength = "1"
+	/>
+	
+</ENTITY>

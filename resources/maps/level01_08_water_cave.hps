@@ -1,0 +1,231 @@
+//////////////////////
+//START LADDER CLIMB//
+void EnableStick(string asParent, string asChild)
+{
+	SetGameEntityActive("stick01",true);
+
+}
+void DisableStick(string asParent, string asChild)
+{
+	SetGameEntityActive("stick01",false);
+
+}
+void OnAttach(string asArea, string asBody)
+{
+	if(StringContains(asBody, "laddermain"))
+	{
+		AddSubTitleTrans("01_08_water_cave", "EventLadderRight", 5.6f);	
+		
+		AllowAttachment();
+	
+		SetGameEntityActive("ladder01",true);
+		
+		FadeOutSoundEntity("spiderbabo1", 0.1f);
+		
+		CreateTimer("bugfix1", 0.5f, "BugFix01",false);
+		
+		if(GetGlobalVar("new_storage_room_visited")==0)
+		{	
+			SetGameEntityActive("endlevel",true);	
+		}
+	}
+	if(StringContains(asBody, "laddersec") && GetLocalVar("messagecheck") == 0)
+	{
+		AddSubTitleTrans("01_08_water_cave", "EventLadderWrong", 3.2f);	
+		
+		SetLocalVar("messagecheck", 1);
+	}
+}
+/*To prevent the ladder sticking in mid area, can occure sometimes without delay.
+ */
+void BugFix01(string asTimer)
+{
+	SetBodyProperty("laddermain", "Mass", 0);
+		
+	SetObjectInteractMode("laddermain","Static");
+		
+	SetGameEntityActive("stick01",false);
+}
+void EndLevel01(string asParent, string asChild)
+{
+	ChangeMap("level01_12_water_cave_tunnels.dae", //New map
+		"link01", //Positon on new map
+		"player_ladder_default_attach","", //Stop and end sound.
+		0.5f , 0.5f,//Fade out and in time (seconds).
+		"",""); //Load text (cat and entry)
+}
+//STOP LADDER CLIMB//
+/////////////////////
+
+
+//////////////////////
+//START LOOK AT HOLE
+
+void LookAtHole(string asParent, string asChild)
+{
+	//Turn off area
+	SetGameEntityActive("lookathole",false);
+	
+	SetPlayerActive(false);
+	SetWideScreenActive(true);
+	
+	CreateTimer("timer1", 1, "LookAtHoleTimer01",false);
+	
+	StartPlayerLookAt("endlevel",3, 0.6);
+}
+
+void LookAtHoleTimer01(string asTimer)
+{
+	AddSubTitleTrans("01_08_water_cave", "EventLookAtHole",5);
+	
+	CreateTimer("timer2", 4.5, "LookAtHoleTimer02",false);
+}
+
+void LookAtHoleTimer02(string asTimer)
+{
+	SetPlayerActive(true);
+	SetWideScreenActive(false);
+	StopPlayerLookAt();
+}
+//END LOOK AT HOLE
+//////////////////////
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	//---- AREA INIT ------------
+	SetGameEntityActive("ladder01",false);
+	SetGameEntityActive("stick01",false);
+	SetGameEntityActive("endlevel",false);
+	SetGameEntityActive("lookathole",false);	
+	
+	AddEntityCollideCallback("Enter","Player","lookathole","LookAtHole");
+	AddEntityCollideCallback("Enter","Player","endlevel","EndLevel01");
+	AddEntityCollideCallback("Enter","Player","activatestick","EnableStick");
+	AddEntityCollideCallback("Leave","Player","activatestick","DisableStick");
+	
+	
+	SetupStickArea("stick01", 	//Name of the area
+		true, 			//If it is possible to detach the object
+		true, true,		//If the body should 1) moved 2)rotaed into place.
+		false,			//If the centre must be in the area
+		0,			//Time for setting pose, 0 = instant.
+		"ladder_default_attach",
+		"ladder_default_detach",	//Attach and Detach Sound
+		"",
+		"", 			//Attach and Detach particle system
+		"OnAttach",
+		"");			//Attach and Detach callback function
+	
+	
+	//---- AUDIO INIT ------------
+	PreloadSound("horror_4_whisper_watercave");
+	PlayGuiSound("horror_4_whisper_watercave", 0.5f);
+	
+	
+	//---- LIGHT INIT ------------
+	SetLight3DFlickerActive("sparklight",true);	
+	SetLight3DFlicker("sparklight",
+		0,0,0,0, //Color
+		0.3, //Radius
+		0.2, 0.2, "wm_electric_spark", "particle_spark_burst",
+		1, 5, "","",
+		true, 0.025,0.2);
+		
+		
+	//---- MAP INIT ------------
+	SetMapGameNameTrans("SaveNames","level01_08_water_cave");
+	
+	
+	//---- LINK INIT ------------
+	SetupLink(	"link01", //Link name
+			"level01_07_lead_mine_shafts_B.dae", //New map
+			"link03", //Positon on new map
+			"door_metal_pulllock_open","door_metal_pulllock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+			
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("activatestick","01_08_water_cave","DescHole");
+	SetGameEntityDescriptionOnceTrans("descwater","01_08_water_cave","DescWater");
+	SetGameEntityDescriptionOnceTrans("descaltar","01_08_water_cave","DescAltar");
+	SetGameEntityDescriptionOnceTrans("desclamp1","01_08_water_cave","DescLamp01");
+	SetGameEntityDescriptionOnceTrans("desclamp2","01_08_water_cave","DescLamp02");
+	SetGameEntityDescriptionOnceTrans("descstala","01_08_water_cave","DescStala");
+	SetGameEntityDescriptionOnceTrans("box1","01_08_water_cave","DescBox01");	
+	SetGameEntityDescriptionOnceTrans("box2","01_08_water_cave","DescBox02");	
+	SetGameEntityDescriptionOnceTrans("mbox1","01_08_water_cave","DescMBox");	
+	SetGameEntityDescriptionOnceTrans("laddermain","01_08_water_cave","DescLadderMain");
+	SetGameEntityDescriptionOnceTrans("laddersec","01_08_water_cave","DescLadderSec");
+	for(int i=1;i<=5;i++)	
+		SetGameEntityDescriptionOnceTrans("deschook"+i,"01_08_water_cave","DescHook");
+	SetGameEntityDescriptionOnceTrans("descclight1","01_08_water_cave","DescCLight");
+	SetGameEntityDescriptionOnceTrans("descclight2","01_08_water_cave","DescCLight");
+	SetGameEntityDescriptionOnceTrans("descblight","01_08_water_cave","DescBLight");
+	
+		
+	//---- SAVE INIT ------------
+	SetupSaveArea("save1","Save", "Flashback02","");			
+	
+	
+	//---- VARIABLES ------------
+	CreateLocalVar("messagecheck", 0);
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//If player has been in storage block the water cave tunnels.
+	if(GetGlobalVar("new_storage_room_visited")==1)
+	{
+		for(int i=1; i<=7; ++i)
+		{
+			SetGameEntityActive("blockrock0"+i,true);	
+		}
+		SetGameEntityActive("endlevel",false);
+	}
+	else
+	{
+		for(int i=1; i<=7; ++i)
+		{
+			SetGameEntityActive("blockrock0"+i,false);	
+		}	
+	}
+	
+	//---- LOOK AT HOLE INIT ------------
+	///DEBUG: SetGlobalVar("new_storage_room_door_checked",1);	
+	if(GetGlobalVar("new_storage_room_door_checked") == 1 && GetGlobalVar("new_storage_room_visited")==0)
+	{
+		SetGameEntityActive("lookathole",true);	
+		SetGlobalVar("new_storage_room_door_checked",2);
+	}	
+	
+	//---- MAP INIT ------------
+	StopGameMusic(0.3f, 0);
+	
+	SetAmbientColor(0.22,0.22,0.26);
+	
+	SetSkyboxActive(false);
+	SetSkybox("");	
+	
+	SetFogActive(true);
+	SetFogProperties(1, //The distance at which fog start
+			24,  //The distance at which fog has reach max intensity
+			0.03,0.03,0.05 //Color of fog (r,g,b)
+			);
+			
+		
+	
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}

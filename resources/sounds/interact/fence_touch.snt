@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="imp_fence_low" StartSound="" StopSound="" />
+  <PROPERTIES Volume="1" MinDistance="4" MaxDistance="12" Random="0.5" Interval="0" FadeEnd="False" FadeStart="False" Stream="False" Loop="False" Use3D="True" Blockable="True" BlockVolumeMul="0.5" Priority="0" />
+</SOUNDENTITY>

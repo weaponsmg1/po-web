@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Modulative" PhysicsMaterial="Generic_Hard" UseAlpha="True" DepthTest="True" Value="1" />
+  <TextureUnits>
+    <Diffuse File="base_entrance_concrete_grunge.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="" />
+  </TextureUnits>
+</Material>

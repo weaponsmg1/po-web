@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="mine_work_battery_on" StartSound="" StopSound="" />
+  <PROPERTIES Volume="1" MinDistance="0.3" MaxDistance="8" Random="1" Interval="0" FadeEnd="False" FadeStart="False" Stream="False" Loop="True" Use3D="True" Blockable="True" BlockVolumeMul="0.8" Priority="0" />
+</SOUNDENTITY>

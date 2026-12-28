@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="interact_paraffin_burn" StartSound="interact_paraffin_burn_start" StopSound="" />
+  <PROPERTIES Volume="0.3" MinDistance="0.1" MaxDistance="7" Random="1" Interval="0" FadeEnd="False" FadeStart="False" Stream="False" Loop="True" Use3D="True" Blockable="False" BlockVolumeMul="0.8" Priority="0" />
+</SOUNDENTITY>

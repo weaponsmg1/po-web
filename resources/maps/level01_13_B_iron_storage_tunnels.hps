@@ -1,0 +1,630 @@
+///////////////////
+//START GAS CAGES//
+/*First Kill area
+ */
+void Stick1_Up(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","stick1up","Stick1Success1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stick1down","Stick1Success2","lm_attach_fuse");
+	
+	FadeInSoundEntity("pipes1flow1", 1);
+	FadeInSoundEntity("pipes1flow2", 1);
+	
+	CreateTimer("gas1delay1", 1, "Gas1Delay01",false);	
+	
+	RemoveEntityCollideCallback("Enter","stick1","stick1up");
+	RemoveEntityCollideCallback("Enter","stick1","stick1down");
+}
+void Stick1_Down(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","stick1up","Stick1Success1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stick1down","Stick1Success2","lm_attach_fuse");
+	
+	FadeInSoundEntity("pipes1flow1", 1);
+	FadeInSoundEntity("pipes1flow2", 1);
+	
+	CreateTimer("gas1delay1", 1, "Gas1Delay01",false);	
+	
+	RemoveEntityCollideCallback("Enter","stick1","stick1up");
+	RemoveEntityCollideCallback("Enter","stick1","stick1down");
+}
+void Gas1Delay01(string asTimer)
+{
+	for(int i=1;i<=7;i++)
+	{
+		CreateParticleSystem("pipes1px"+i, "particle_steam_large", "pipes1p"+i,1,1,1);
+	}
+	
+	CreateSoundEntityAt("Entity","pipes1p4","pipes1steam4","mine_steam_loop");
+	CreateSoundEntityAt("Entity","pipes1p6","pipes1steam6","mine_steam_loop");
+	CreateSoundEntityAt("Entity","pipes1p7","pipes1steam7","mine_steam_loop");
+	
+	SetGameEntityActive("pipes1kill", true);
+	
+	CreateTimer("gas1delay2", 14, "Gas1Delay02",false);
+	
+	DestroyTimer("gas1delay1");
+}
+void Gas1Delay02(string asTimer)
+{
+	for(int i=1;i<=7;i++)
+	{
+		KillParticleSystem("pipes1px"+i);
+	}
+	
+	SetGameEntityActive("pipes1kill", false);
+	
+	FadeOutSoundEntity("pipes1flow1", 1);
+	FadeOutSoundEntity("pipes1flow2", 1);
+	
+	StopSoundEntity("pipes1steam4", false);
+	StopSoundEntity("pipes1steam6", false);
+	StopSoundEntity("pipes1steam7", false);
+	
+	AddEntityCollideCallback("Enter","stick1","stick1up","Stick1_Up");
+	AddEntityCollideCallback("Enter","stick1","stick1down","Stick1_Down");
+	
+	DestroyTimer("gas1delay2");
+}
+/*Second Kill area
+ */
+void Stick2_Up(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","stick2up","Stick2Success1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stick2down","Stick2Success2","lm_attach_fuse");
+	
+	FadeInSoundEntity("pipes2flow1", 1);
+	
+	CreateTimer("gas2delay1", 1, "Gas2Delay01",false);	
+	
+	RemoveEntityCollideCallback("Enter","stick2","stick2up");
+	RemoveEntityCollideCallback("Enter","stick2","stick2down");
+}
+void Stick2_Down(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","stick2up","Stick2Success1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stick2down","Stick2Success2","lm_attach_fuse");
+	
+	FadeInSoundEntity("pipes2flow1", 1);
+	
+	CreateTimer("gas2delay1", 1, "Gas2Delay01",false);	
+	
+	RemoveEntityCollideCallback("Enter","stick2","stick2up");
+	RemoveEntityCollideCallback("Enter","stick2","stick2down");
+}
+void Gas2Delay01(string asTimer)
+{
+	for(int i=1;i<=3;i++)
+	{
+		CreateParticleSystem("pipes2px"+i, "particle_steam_large", "pipes2p"+i,1,1,1);
+		CreateSoundEntityAt("Entity","pipes2p"+i,"pipes2steam"+i,"mine_steam_loop");
+	}
+	
+	SetGameEntityActive("pipes2kill", true);
+	
+	CreateTimer("gas2delay2", 14, "Gas2Delay02",false);
+	
+	DestroyTimer("gas2delay1");
+}
+void Gas2Delay02(string asTimer)
+{
+	for(int i=1;i<=3;i++)
+	{
+		KillParticleSystem("pipes2px"+i);
+		StopSoundEntity("pipes2steam"+i, false);
+	}
+	
+	SetGameEntityActive("pipes2kill", false);
+	
+	FadeOutSoundEntity("pipes2flow1", 1);
+	
+	AddEntityCollideCallback("Enter","stick2","stick2up","Stick2_Up");
+	AddEntityCollideCallback("Enter","stick2","stick2down","Stick2_Down");
+	
+	DestroyTimer("gas2delay2");
+}
+/*Third Kill area
+ */
+void Stick3_Up(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","stick3up","Stick3Success1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stick3down","Stick3Success2","lm_attach_fuse");
+	
+	FadeInSoundEntity("pipes3flow1", 1);
+	
+	CreateTimer("gas3delay1", 1, "Gas3Delay01",false);	
+	
+	RemoveEntityCollideCallback("Enter","stick3","stick3up");
+	RemoveEntityCollideCallback("Enter","stick3","stick3down");
+}
+void Stick3_Down(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","stick3up","Stick3Success1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stick3down","Stick3Success2","lm_attach_fuse");
+	
+	FadeInSoundEntity("pipes3flow1", 1);
+	
+	CreateTimer("gas3delay1", 1, "Gas3Delay01",false);	
+	
+	RemoveEntityCollideCallback("Enter","stick3","stick3up");
+	RemoveEntityCollideCallback("Enter","stick3","stick3down");
+}
+void Gas3Delay01(string asTimer)
+{
+	for(int i=1;i<=3;i++)
+	{
+		CreateParticleSystem("pipes3px"+i, "particle_steam_large", "pipes3p"+i,1,1,1);
+		CreateSoundEntityAt("Entity","pipes3p"+i,"pipes3steam"+i,"mine_steam_loop");
+	}
+	
+	SetGameEntityActive("pipes3kill", true);
+	
+	CreateTimer("gas3delay2", 14, "Gas3Delay02",false);
+	
+	DestroyTimer("gas3delay1");
+}
+void Gas3Delay02(string asTimer)
+{
+	for(int i=1;i<=3;i++)
+	{
+		KillParticleSystem("pipes3px"+i);
+		StopSoundEntity("pipes3steam"+i, false);
+	}
+	
+	SetGameEntityActive("pipes3kill", false);
+	
+	FadeOutSoundEntity("pipes3flow1", 1);
+	
+	AddEntityCollideCallback("Enter","stick3","stick3up","Stick3_Up");
+	AddEntityCollideCallback("Enter","stick3","stick3down","Stick3_Down");
+	
+	DestroyTimer("gas3delay2");
+}
+//STOP GAS CAGES//
+//////////////////
+
+
+/////////////////////
+//START LOCKED DOOR//
+/*KEY CODE DOOR
+ */
+void InteractDoorPanel01(string asEntity)
+{
+	if(GetGlobalVar("ReadUVNote") == 1)
+	{
+		StartNumericalPanel("code2",1,3,7,1,10.0f,"PanelCode");
+	}
+	else
+	{
+		StartNumericalPanel("codex",11,33,77,11,10.0f,"PanelCode");
+	}
+}
+void PanelCode(string asName, bool abCodeWasCorrect)
+{
+	if(abCodeWasCorrect)
+	{
+		PlayGuiSound("door_code_correct", 0.8);
+
+		SetGameEntityActive("doorpanel",false);
+		SetGameEntityActive("lockdoor1",false);
+		SetGameEntityActive("link02", true);
+		
+		RemoveItem("uvnote");
+		
+		RemoveNotebookTask("01_18_read_uv");
+		RemoveNotebookTask("01_13_B_need_code");
+	}
+	else
+	{
+		PlayGuiSound("door_code_incorrect", 0.8);
+		
+		AddSubTitleTrans("01_13_B_iron_mine", "EventWrongCode01", 4);
+		
+		if(GetLocalVar("NeedCode") == 0)
+		{
+			AddNotebookTask("01_13_B_need_code", "PersonalNotes", "01_13_B_need_code");
+			SetLocalVar("NeedCode", 1);
+		}
+	}
+		
+}
+void InteractLockedDoor01(string asEntity)
+{
+	AddSubTitleTrans("01_13_B_iron_mine", "EventLockedDoor01", 3);
+	
+	PlayGuiSound("interact_locked_metal_door", 0.8f);
+	
+	if(GetLocalVar("NeedCode") == 0)
+	{
+		AddNotebookTask("01_13_B_need_code", "PersonalNotes", "01_13_B_need_code");
+		SetLocalVar("NeedCode", 1);
+	}
+}
+void ExamineLockedDoor01(string asEntity)
+{
+	if(GetLocalVar("NeedCode") == 0)
+	{
+		AddNotebookTask("01_13_B_need_code", "PersonalNotes", "01_13_B_need_code");
+		SetLocalVar("NeedCode", 1);
+	}
+}
+
+/*LOCKED DOOR TO 1.13 C
+ */
+void InteractLockedDoor02(string asEntity)
+{
+	AddSubTitleTrans("01_13_B_iron_mine", "EventLockedDoor02", 2);
+	
+	PlayGuiSound("interact_locked_metal_door", 0.8f);
+}
+
+/* LOCKED DOOR TO MINING ROOM
+ */
+void InteractLockedDoor03(string asEntity)
+{
+	AddSubTitleTrans("01_13_B_iron_mine", "EventLockedDoor03", 2);
+	
+	PlayGuiSound("interact_locked_metal_door", 0.8f);
+	if(GetLocalVar("MineRoomLocked") == 0)
+	{
+		AddNotebookTask("01_13_B_mine_room_locked", "PersonalNotes", "01_13_B_mine_room_locked");
+		SetLocalVar("MineRoomLocked", 1);
+	}
+}
+void ExamineLockedDoor03(string asEntity)
+{
+	if(GetLocalVar("MineRoomLocked") == 0)
+	{
+		AddNotebookTask("01_13_B_mine_room_locked", "PersonalNotes", "01_13_B_mine_room_locked");
+		SetLocalVar("MineRoomLocked", 1);
+	}	
+}
+
+/* LOCKED DOOR TO REFINERY
+ */
+void InteractLink05Locked(string asEntity)
+{
+	AddSubTitleTrans("01_20_base_entrance", "LockedDoor", 1);
+	
+	PlayGuiSound("interact_locked_metal_door", 0.8f);
+}
+
+
+/* ENTRANCE DOOR
+ */
+void InteractEntrance01(string asEntity)
+{
+	PlayGuiSound("interact_locked_metal_door", 0.8f);
+	
+	AddSubTitleTrans("01_13_B_iron_mine", "EventEntrance01", 3);
+}
+
+//STOP LOCKED DOOR//
+////////////////////
+
+
+///////////////////////
+//START RADIO MESSAGE//
+void RadioMessage()
+{
+	PlayGuiSound("item_radio_noise", 0.9f);
+	
+	AddSubTitleTrans("Radio", "Start", 1.1f);
+		
+	CreateTimer("radiotimer1", 1.2f, "RadioTimer01",false);
+}
+void RadioTimer01(string asTimer)
+{
+	AddRadioMessage("Radio","Red 8.01","voice_red_08_part1.ogg");
+	AddRadioMessage("Radio","Red 8.02","voice_red_08_part2.ogg");
+	
+	AutoSave();
+}
+//STOP RADIO MESSAGE//
+//////////////////////
+
+
+////////////////
+//START HORROR//
+void HorrorTimer01(string asTimer)
+{
+	PlayGuiSound("horror_2_rock_worm", 0.9f);
+	
+	StartScreenShake(0.02f, 0.2f,1.9f,0.7f);
+	
+	CreateParticleSystemOnCamera("player_ps_horror","particle_horror_dust");
+}
+void HorrorTimer02(string asTimer)
+{
+	PlayGuiSound("horror_3_rock_worm", 0.9f);
+	
+	StartScreenShake(0.02f, 0.2f,1.8f,0.6f);
+	
+	CreateParticleSystemOnCamera("player_ps_horror","particle_horror_dust");
+}
+//STOP HORROR//
+///////////////
+
+
+////////////////
+//PICK TO SAVE//
+void PickBolt(string asEntity)
+{
+	if(HasItem("screwdriver") == true)
+		AutoSave();
+}
+void PickScrew(string asEntity)
+{
+	if(HasItem("boltcutter") == true)
+		AutoSave();
+}
+//STOP PICK TO SAVE//
+/////////////////////
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	if(GetGlobalVar("iron_mine_shafts_visited")==1) ClearSavedMaps();
+	SetGlobalVar("iron_mine_shafts_visited",2);
+	
+	SetMapGameNameTrans("SaveNames", "level01_13_B_iron_storage_tunnels");
+	
+	//---- AREA INIT ------------
+	AddEntityCollideCallback("Enter","stick1","stick1up","Stick1_Up");
+	AddEntityCollideCallback("Enter","stick1","stick1down","Stick1_Down");
+	AddEntityCollideCallback("Enter","stick2","stick2up","Stick2_Up");
+	AddEntityCollideCallback("Enter","stick2","stick2down","Stick2_Down");
+	AddEntityCollideCallback("Enter","stick3","stick3up","Stick3_Up");
+	AddEntityCollideCallback("Enter","stick3","stick3down","Stick3_Down");
+	
+	SetupDamageArea("pipes1kill",11,1,10,false,false);
+	SetupDamageArea("pipes2kill",11,1,10,false,false);
+	SetupDamageArea("pipes3kill",11,1,10,false,false);
+	
+	SetAreaCustomIcon("lockdoor1", "DoorLink");
+	SetAreaCustomIcon("lockdoor2", "DoorLink");
+	SetAreaCustomIcon("lockdoor3", "DoorLink");
+	SetAreaCustomIcon("entrance","DoorLink");
+	SetAreaCustomIcon("link05locked", "DoorLink");
+	
+	
+	//---- AUDIO INIT --------
+	StopSoundEntity("pipes1flow1", false);
+	StopSoundEntity("pipes1flow2", false);
+	StopSoundEntity("pipes2flow1", false);
+	StopSoundEntity("pipes3flow1", false);
+	
+	
+	//---- ENEMY INIT ------------
+	AddEnemyPatrolNode("dog1","g55",4,"");
+	AddEnemyPatrolNode("dog1","g56",4,"");
+	AddEnemyPatrolNode("dog1","g280",5,"");
+	AddEnemyPatrolNode("dog1","g54",1,"");
+	AddEnemyPatrolNode("dog1","g60",6,"");
+	AddEnemyPatrolNode("dog1","g68",3,"");
+	AddEnemyPatrolNode("dog1","g69",1,"");
+	AddEnemyPatrolNode("dog1","g70",5,"");
+	AddEnemyPatrolNode("dog1","g281",8,"");
+	AddEnemyPatrolNode("dog1","g282",1,"");
+	AddEnemyPatrolNode("dog1","g60",7,"");
+	AddEnemyPatrolNode("dog1","g58",1,"");
+	
+	/*AddEnemyPatrolNode("dog2","g179",4,"");
+	AddEnemyPatrolNode("dog2","g182",1,"");
+	AddEnemyPatrolNode("dog2","g183",0,"");
+	AddEnemyPatrolNode("dog2","g184",0,"");
+	AddEnemyPatrolNode("dog2","g182",1,"");
+	AddEnemyPatrolNode("dog2","g171",4,"");
+	AddEnemyPatrolNode("dog2","g276",3,"");
+	AddEnemyPatrolNode("dog2","g167",3,"");
+	AddEnemyPatrolNode("dog2","g165",1,"");
+	AddEnemyPatrolNode("dog2","g164",2,"");
+	AddEnemyPatrolNode("dog2","g158",4,"");*/
+	
+	AddEnemyPatrolNode("dog3","g235",1,"");
+	AddEnemyPatrolNode("dog3","g267",5,"");
+	AddEnemyPatrolNode("dog3","g263",3,"");
+	AddEnemyPatrolNode("dog3","g274",6,"");
+	AddEnemyPatrolNode("dog3","g229",3,"");
+	AddEnemyPatrolNode("dog3","g228",1,"");
+	AddEnemyPatrolNode("dog3","g278",8,"");
+	AddEnemyPatrolNode("dog3","g227",2,"");
+	AddEnemyPatrolNode("dog3","g226",4,"");
+	AddEnemyPatrolNode("dog3","g227",1,"");
+	AddEnemyPatrolNode("dog3","g279",5,"");
+	AddEnemyPatrolNode("dog3","g229",3,"");
+	AddEnemyPatrolNode("dog3","g233",4,"");
+	
+	AddEnemyPatrolNode("dog4","g208",5,"");
+	AddEnemyPatrolNode("dog4","g283",1,"");
+	AddEnemyPatrolNode("dog4","g284",2,"");
+	AddEnemyPatrolNode("dog4","g285",5,"");
+	AddEnemyPatrolNode("dog4","g194",3,"");
+	AddEnemyPatrolNode("dog4","g193",8,"");
+	AddEnemyPatrolNode("dog4","g286",1,"");
+	AddEnemyPatrolNode("dog4","g287",1,"");
+	AddEnemyPatrolNode("dog4","g288",3,"");
+	AddEnemyPatrolNode("dog4","g289",7,"");
+	AddEnemyPatrolNode("dog4","g207",5,"");
+	
+	
+	//---- ENTITY INIT ------------
+	SetGameEntityActive("pipes1kill", false);
+	SetGameEntityActive("pipes2kill", false);
+	SetGameEntityActive("pipes3kill", false);
+	SetGameEntityActive("link02", false);
+
+	//Debug:
+	//SetGameEntityActive("dog1", false);
+	//SetGameEntityActive("dog3", false);
+		
+	//SetGameEntityActive("link03", false);
+	SetGameEntityActive("link04", false);
+	SetGameEntityActive("link05locked", false);
+	
+	
+	//---- INTERACT INIT ------------
+	AddEntityCallback("PlayerInteract","link05locked","InteractLink05Locked");
+	AddEntityCallback("PlayerInteract","doorpanel","InteractDoorPanel01");
+	AddEntityCallback("PlayerInteract","lockdoor1","InteractLockedDoor01");
+		AddEntityCallback("PlayerExamine","lockdoor1","ExamineLockedDoor01");
+	AddEntityCallback("PlayerInteract","lockdoor2","InteractLockedDoor02");
+	AddEntityCallback("PlayerInteract","lockdoor3","InteractLockedDoor03");
+		AddEntityCallback("PlayerExamine","lockdoor3","ExamineLockedDoor03");
+	AddEntityCallback("PlayerInteract","entrance","InteractEntrance01");
+	
+	AddPickupCallback("boltcutter", "PickBolt");	
+	AddPickupCallback("screwdriver", "PickScrew");	
+	
+	
+	//---- LINK INIT ------------
+	SetupLink(	"link02", //Link name
+			"level01_13_C_iron_base_tunnels.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+	/*SetupLink(	"link03", //Link name
+			"level01_13_C_iron_base_tunnels.dae", //New map
+			"link02", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).	*/	
+	SetupLink(	"link04", //Link name
+			"level01_18_mining_room.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+	SetupLink(	"link05", //Link name
+			"level01_14_refinery.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+	SetupLink(	"link06", //Link name
+			"level01_16_destroyed_shaft.dae", //New map
+			"link01", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).	
+	
+					
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("doorpanel","01_13_B_iron_mine","DescDoorPanel");
+	SetGameEntityDescriptionOnceTrans("lockdoor1","01_13_B_iron_mine","DescLockedDoor01");
+	SetGameEntityDescriptionOnceTrans("lockdoor2","01_13_B_iron_mine","DescLockedDoor02");
+	SetGameEntityDescriptionOnceTrans("lockdoor3","01_13_B_iron_mine","DescLockedDoor03");
+	SetGameEntityDescriptionOnceTrans("entrance","01_13_B_iron_mine","DescEntrance");
+	SetGameEntityDescriptionOnceTrans("descshelf1","01_13_B_iron_mine","DescShelf01");
+	SetGameEntityDescriptionOnceTrans("descshelf2","01_13_B_iron_mine","DescShelf02");
+	SetGameEntityDescriptionOnceTrans("descshelf3","01_13_B_iron_mine","DescShelf03");
+	
+	SetGameEntityDescriptionOnceTrans("descfence1","01_13_B_iron_mine","DescFence1");
+	SetGameEntityDescriptionOnceTrans("descfence2","01_13_B_iron_mine","DescFence1");
+	SetGameEntityDescriptionOnceTrans("descfence3","01_13_B_iron_mine","DescFence2");
+	SetGameEntityDescriptionOnceTrans("descfence4","01_13_B_iron_mine","DescFence2");
+	SetGameEntityDescriptionOnceTrans("descmetalbox","01_13_B_iron_mine","DescMetalBox");
+	SetGameEntityDescriptionOnceTrans("descmetalbox1","01_13_B_iron_mine","DescMetalBox");
+	SetGameEntityDescriptionOnceTrans("descmetalbox2","01_13_B_iron_mine","DescMetalBox");
+	SetGameEntityDescriptionOnceTrans("descmetalbox3","01_13_B_iron_mine","DescMetalBox");
+	SetGameEntityDescriptionOnceTrans("desccontrol","01_13_B_iron_mine","DescControl");
+	SetGameEntityDescriptionOnceTrans("desccontrol1","01_13_B_iron_mine","DescControl");
+	SetGameEntityDescriptionOnceTrans("desccontrol2","01_13_B_iron_mine","DescControl");
+	SetGameEntityDescriptionOnceTrans("descpipes","01_13_B_iron_mine","DescPipes");
+	SetGameEntityDescriptionOnceTrans("descpipes1","01_13_B_iron_mine","DescPipes");
+	SetGameEntityDescriptionOnceTrans("descpipes2","01_13_B_iron_mine","DescPipes");
+	
+	
+	//---- TIMER -----------------
+	CreateTimer("horrortimer1", 35, "HorrorTimer01",false);
+	
+	
+	//---- VARIABLES -------------
+	CreateLocalVar("boltsave", 0);
+	CreateLocalVar("NeedCode", 0);
+	CreateLocalVar("MineRoomLocked", 0);
+	CreateLocalVar("HorrorSound", 0);
+	
+	RadioMessage();
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//---- MAP INIT --------------
+	PlayGameMusic("penumbra_music_E1_A8", 0.6f,0.4f,true, 0);
+	
+	SetSkyboxActive(true);
+	SetSkyboxColor(	0.1, 	//Red 
+			0.07, 	//Green
+			0.07, 	//Blue
+			1); 	//Alpha, always set this to 1.
+	SetSkybox("");	
+	
+	SetAmbientColor(0.1,0.07,0.07);
+	SetFogActive(true);
+	SetFogProperties(7, //The distance at which fog start
+			25,  //The distance at which fog has reach max intensity
+			0.1,0.07,0.07 //Color of fog (r,g,b)
+			);
+			
+	//DEBUG:
+	//SetGameEntityActive("dog2",false);
+	//SetGameEntityActive("dog3",false);
+	//SetGameEntityActive("dog4",false);
+	
+	
+	//---- GLOBAL SCRIPTS ------------
+	/*if(GetGlobalVar("1_13_planks") == 1)
+	{
+		SetGameEntityActive("lockdoor2", false);
+		SetGameEntityActive("link03", true);
+	}*/
+	if(GetGlobalVar("1_18_cart") == 1)
+	{
+		SetGameEntityActive("lockdoor3", false);
+		SetGameEntityActive("link04", true);
+		
+		SetGameEntityActive("link05locked", true);
+		SetGameEntityActive("link05", false);
+		
+		if(GetLocalVar("HorrorSound") <= 2)
+		{
+			CreateTimer("horrortimer2", 9+GetLocalVar("HorrorSound"), "HorrorTimer02",false);
+			AddLocalVar("HorrorSound", 1);
+		}
+		
+		SetLocalVar("MineRoomLocked", 1);
+		
+		AutoSave();
+	}
+	if(GetGlobalVar("GotBlankNote") == 1)
+	{
+		PlayGuiSound("horror_6_whisper_icecave", 0.4f);
+		
+		SetGlobalVar("GotBlankNote", 2);
+		
+		AutoSave();
+	}
+	if(GetGlobalVar("1_18_UVNoteSave") == 1)
+	{
+		SetGlobalVar("1_18_UVNoteSave", 2);
+		
+		AutoSave();
+	}
+	//SAVES
+	if(HasItem("boltcutter") == true && GetLocalVar("boltsave") == 0)
+	{
+		SetLocalVar("boltsave", 1);
+		
+		AutoSave();
+	}	
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}

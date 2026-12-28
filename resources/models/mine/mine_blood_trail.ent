@@ -1,0 +1,31 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_blood_trail" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "false"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dirt"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "mine_blood_trail"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

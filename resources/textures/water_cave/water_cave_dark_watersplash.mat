@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Alpha" PhysicsMaterial="NormalWater" UseAlpha="True" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="water_cave_alpha_dark.tga" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="0" />
+  </TextureUnits>
+</Material>

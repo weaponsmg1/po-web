@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#03070d">
+  <meta name="description" content="Play Penumbra Web directly in your browser powered by the WebAssembly HPL1 engine, with offline caching, saves, and mobile touch controls.">
+  <title>Penumbra Web</title>
+  <link rel="stylesheet" href="css/app.css?v=6">
+</head>
+<body>
+  <div id="wasm-menu">
+    <div class="atmosphere">
+      <div class="arctic-beam"></div>
+      <div class="lantern-haze"></div>
+      <div class="snow-layer snow-far"></div>
+      <div class="snow-layer snow-near"></div>
+      <div class="vignette"></div>
+    </div>
+    <main class="stage">
+      <div class="top-row">
+        <header class="brand">
+          <h1 class="game-title">Penumbra</h1>
+          <div class="title-rule"></div>
+          <p class="game-sub">Overture <span class="web-badge">Web</span></p>
+        </header>
+        <div class="top-actions">
+          <a class="github-btn" href="https://github.com/weaponsmg1/po-web" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+            </svg>
+          </a>
+          <div class="gear-wrap">
+            <button id="dock-toggle" class="gear-btn" type="button" aria-label="Settings" aria-expanded="false">
+              <svg class="gear-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3.2"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+            <aside id="side-dock" class="side-dock" hidden>
+              <div class="dock-group">
+                <p class="dock-title">Settings</p>
+                <label class="setting-row">
+                  <span class="setting-label">FPS Counter</span>
+                  <input id="opt-fps" type="checkbox" class="setting-toggle">
+                </label>
+                <label class="setting-row">
+                  <span class="setting-label">Auto Fullscreen</span>
+                  <input id="opt-fs" type="checkbox" class="setting-toggle">
+                </label>
+                <label class="setting-row">
+                  <span class="setting-label">Touch Controls (PC Test)</span>
+                  <input id="opt-touch" type="checkbox" class="setting-toggle">
+                </label>
+                <label class="setting-row setting-row-range">
+                  <span class="setting-label">Touch Sensitivity <strong id="opt-sens-val">1.65x</strong></span>
+                  <input id="opt-sens" type="range" min="0.6" max="3.2" step="0.05" value="1.65" class="setting-range">
+                </label>
+                <label class="setting-row setting-row-range">
+                  <span class="setting-label">Touch Button Size <strong id="opt-btn-size-val">100%</strong></span>
+                  <input id="opt-btn-size" type="range" min="0.7" max="1.45" step="0.05" value="1" class="setting-range">
+                </label>
+              </div>
+              <div class="dock-divider"></div>
+              <div class="dock-group">
+                <p class="dock-title">Saves</p>
+                <div class="dock-actions">
+                  <button id="export-saves" class="dock-btn" type="button">Export</button>
+                  <button id="import-saves" class="dock-btn" type="button">Import</button>
+                </div>
+                <input id="import-saves-file" type="file" accept=".json,application/json" hidden>
+              </div>
+              <div class="dock-divider"></div>
+              <div class="dock-group">
+                <p class="dock-title">Game Files</p>
+                <div class="dock-actions">
+                  <button id="redownload-site" class="dock-btn" type="button">Re-download</button>
+                  <button id="clear-cache" class="dock-btn dock-btn-danger" type="button">Delete Files</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <section class="menu-column">
+        <div class="action-stack">
+          <button id="play-cached" class="menu-action" type="button" hidden>
+            <span class="action-mark"></span>
+            <span class="action-label">Play</span>
+          </button>
+          <button id="download-site" class="menu-action" type="button" hidden>
+            <span class="action-mark"></span>
+            <span class="action-label">Download &amp; Play</span>
+          </button>
+        </div>
+        <div class="status-strip">
+          <div class="status-head">
+            <span class="status-dot"></span>
+            <p id="wasm-status">Loading...</p>
+          </div>
+          <div id="progress-wrap" class="progress-wrap" hidden>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="crouch-tip">
+          <strong>Crouch is on <kbd>C</kbd> (Toggle):</strong> <kbd>Ctrl</kbd> is disabled because <kbd>Ctrl</kbd> + <kbd>W</kbd> closes the browser tab.
+        </div>
+      </section>
+      <footer class="bottom-bar">
+        <div class="controls-list controls-desktop">
+          <span><kbd>WASD</kbd>Move</span>
+          <span><kbd>Mouse</kbd>Look &amp; Interact</span>
+          <span><kbd>C</kbd>Crouch (Toggle)</span>
+          <span><kbd>F</kbd>Flashlight</span>
+          <span><kbd>Tab</kbd>Inventory</span>
+          <span><kbd>Esc</kbd>Menu</span>
+        </div>
+        <div class="controls-list controls-touch">
+          <span><kbd>Stick</kbd>Move</span>
+          <span><kbd>Drag</kbd>Look</span>
+          <span><kbd>1–9</kbd>Hotbar / Bind</span>
+          <span><kbd>Hit</kbd>Swing Weapon</span>
+          <span><kbd>Grab</kbd>Interact</span>
+        </div>
+        <p class="legal-note">Penumbra: Overture and all game assets are property of <a href="https://frictionalgames.com/" target="_blank" rel="noopener noreferrer">Frictional Games</a>. Buy the original on <a href="https://store.steampowered.com/app/22180/Penumbra_Overture/" target="_blank" rel="noopener noreferrer">Steam</a> or <a href="https://www.gog.com/game/the_penumbra_collection" target="_blank" rel="noopener noreferrer">GOG</a>. HPL1 / NakedPenumbra engine source is licensed under GPL v3.</p>
+      </footer>
+    </main>
+  </div>
+  <canvas id="canvas" tabindex="0"></canvas>
+  <div id="fps-counter" class="fps-counter" hidden>0 FPS</div>
+  <div id="touch-hud" class="touch-hud" hidden>
+    <div id="touch-hotbar" class="touch-hotbar">
+      <button class="touch-slot" type="button" data-slot="Digit1">1</button>
+      <button class="touch-slot" type="button" data-slot="Digit2">2</button>
+      <button class="touch-slot" type="button" data-slot="Digit3">3</button>
+      <button class="touch-slot" type="button" data-slot="Digit4">4</button>
+      <button class="touch-slot" type="button" data-slot="Digit5">5</button>
+      <button class="touch-slot" type="button" data-slot="Digit6">6</button>
+      <button class="touch-slot" type="button" data-slot="Digit7">7</button>
+      <button class="touch-slot" type="button" data-slot="Digit8">8</button>
+      <button class="touch-slot" type="button" data-slot="Digit9">9</button>
+    </div>
+    <div class="touch-top-right">
+      <button id="touch-fs" class="touch-chip" type="button">FS</button>
+      <button id="touch-inv" class="touch-chip" type="button">INV</button>
+      <button id="touch-esc" class="touch-chip" type="button">ESC</button>
+    </div>
+    <div id="touch-gameplay" class="touch-gameplay">
+      <div id="touch-stick" class="touch-stick">
+        <div class="touch-stick-ring"></div>
+        <div id="touch-knob" class="touch-stick-knob"></div>
+      </div>
+      <div class="touch-actions">
+        <div class="touch-actions-row">
+          <button id="touch-holster" class="touch-btn touch-btn-sm" type="button">Holst</button>
+          <button id="touch-run" class="touch-btn touch-btn-sm" type="button">Run</button>
+          <button id="touch-light" class="touch-btn touch-btn-sm" type="button">Light</button>
+          <button id="touch-crouch" class="touch-btn touch-btn-sm" type="button">Crouch</button>
+          <button id="touch-jump" class="touch-btn touch-btn-sm" type="button">Jump</button>
+        </div>
+        <div class="touch-actions-row">
+          <button id="touch-rot" class="touch-btn touch-btn-md" type="button">Rotate</button>
+          <button id="touch-rmb" class="touch-btn touch-btn-md" type="button">Throw</button>
+          <button id="touch-hit" class="touch-btn touch-btn-lg touch-btn-hit" type="button">Hit</button>
+          <button id="touch-lmb" class="touch-btn touch-btn-lg" type="button">Grab</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/wasm-boot.js?v=gear9"></script>
+</body>
+</html>

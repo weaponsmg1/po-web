@@ -1,0 +1,11 @@
+<BILLBOARD>
+	<MAIN
+		Material = "halo_water_cave_large.mat"
+		Type = "point"
+		UseOffset = "False"
+		
+		IsHalo = "True"
+		HaloSourceIsParent = "False"
+		HaloSourceSize = "0.15 0.15 0.15"		
+	/>
+</BILLBOARD>

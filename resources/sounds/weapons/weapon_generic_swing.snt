@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="weapon_generic_swing" StartSound="" StopSound="" />
+  <PROPERTIES Volume="1" MinDistance="1" MaxDistance="4" Random="1" Interval="0" FadeEnd="False" FadeStart="False" Stream="False" Loop="False" Use3D="True" Blockable="False" BlockVolumeMul="0.6" Priority="0" />
+</SOUNDENTITY>

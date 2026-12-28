@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Alpha" PhysicsMaterial="Default" UseAlpha="True" />
+  <TextureUnits>
+    <Diffuse File="particle_glass_piece01.tga" Compress="false" Type="2D" Mipmaps="false" Wrap="Repeat" />
+  </TextureUnits>
+</Material>

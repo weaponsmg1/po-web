@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Alpha" PhysicsMaterial="Ice" UseAlpha="True" DepthTest="True" Value="" />
+  <TextureUnits>
+    <Diffuse File="particle_icepiece.tga" Compress="false" Type="2D" Mipmaps="false" Wrap="Repeat" AnimMode="" AnimFrameTime="" />
+  </TextureUnits>
+</Material>

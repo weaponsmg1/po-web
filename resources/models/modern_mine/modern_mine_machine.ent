@@ -1,0 +1,52 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_machine" 
+		Type="Lamp" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = ""
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="1000"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.99"
+		LinearDamping = "0.99"
+		MaxAngularSpeed = "2"
+		MaxLinearSpeed = "2"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+	<GRAPHICS
+		ModelFile = "modern_mine_machine_off.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		TurnOnTime = "2"
+		TurnOffTime = "1"
+
+		InteractOff = "false"
+		InteractOn = "false"
+
+		TurnOnSound = ""
+		TurnOffSound = ""
+		
+		OnItem = ""
+		OffItem = ""
+		
+		OffMaterial = "modern_mine_machine_off"
+		OffSubMesh = "machineShape"
+	/>
+	
+	<ANIMATIONS>
+		<Animation File="modern_mine_machine_off.dae" Name="Off" Speed="1" />
+		<Animation File="modern_mine_machine_on.dae" Name="Forward" Speed="1" />
+		<Animation File="modern_mine_machine_backward.dae" Name="Backward" Speed="1" />	
+	</ANIMATIONS>
+	
+	
+</ENTITY>

@@ -1,0 +1,55 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_machine_control" 
+		Type="Lamp" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "modern_mine_machine_control"	
+		CastShadows = "true"	
+	/>
+
+	<GAME
+		InteractDist = "1.9f"
+
+		TurnOnTime = "2"
+		TurnOffTime = "1"
+
+		InteractOff = "false"
+		InteractOn = "false"
+
+		TurnOnSound = "lm_gen_light_on"
+		TurnOffSound = "lm_gen_light_off"
+		
+		OffMaterial = "modern_mine_machine_control_off"
+		OffSubMesh = ""		
+		
+		Flickering = "false"
+
+		FlickerOnMinLength = "0.0"
+		FlickerOnMaxLength = "0.1"
+		FlickerOffMinLength = "0.0"
+		FlickerOffMaxLength = "0.1"
+		FlickerOffColor = "0.85 0.80 0.65 0.4"
+		FlickerOffRadius = "4.1"
+		FlickerFade = "false"
+		FlickerOnFadeLength = "1"
+		FlickerOffFadeLength = "1"
+	/>	
+	
+</ENTITY>

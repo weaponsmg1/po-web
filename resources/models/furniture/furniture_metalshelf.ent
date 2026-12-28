@@ -1,0 +1,30 @@
+<ENTITY>
+	<MAIN 
+		Name="furniture_metalshelf" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Metal_Furniture"
+		Mass="30"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.8"
+		BlocksSound = "false"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "furniture_metalshelf"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Push"
+		MaxInteractDist = "1.6"
+	/>
+	
+</ENTITY>

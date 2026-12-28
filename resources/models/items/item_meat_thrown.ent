@@ -1,0 +1,45 @@
+<ENTITY>
+	<MAIN 
+		Name="item_meat" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Meat"
+		Mass="1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxAngularSpeed = "0"
+		MaxLinearSpeed = "0"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_meat_thrown"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		
+		Disappear = "true"		
+		DisappearMaxTime = "999999"
+		DisappearMinTime = "999999"
+		DisappearMinDist = "0"
+		
+		AttractEnemies = "true"
+		AttractDistance = "19"
+		AttractSubtypes = "Dog"
+
+    		AttractIsEaten = "true"
+    		AttractEatLength = "35"
+	/>
+	
+</ENTITY>

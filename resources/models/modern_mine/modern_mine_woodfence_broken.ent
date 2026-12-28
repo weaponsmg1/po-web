@@ -1,0 +1,93 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_woodfence_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "pieceShape1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+	<PHYSICS
+		SubName = "pieceShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+	<PHYSICS
+		SubName = "pieceShape3"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+
+
+	<PHYSICS
+		SubName = "pieceShape4"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+
+	<PHYSICS
+		SubName = "pieceShape5"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+	<GRAPHICS
+		ModelFile = "modern_mine_woodfence_broken.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"	
+	/>
+	
+</ENTITY>

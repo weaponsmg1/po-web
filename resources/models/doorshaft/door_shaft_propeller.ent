@@ -1,0 +1,22 @@
+<ENTITY>
+	<MAIN 
+		Name="door_shaft_propeller" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+
+	
+	
+	<GRAPHICS
+		ModelFile = "door_shaft_propeller"	
+		CastShadows = "False"	
+	/>
+	
+	<ANIMATIONS>
+		<Animation File="door_shaft_propeller" Name="on" Speed="1.5" />
+	
+	</ANIMATIONS>
+
+	
+</ENTITY>

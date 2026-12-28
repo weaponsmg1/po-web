@@ -1,0 +1,134 @@
+//////////////////////
+/*CALLBACK FUNCTIONS*/
+
+void PickExplosiveBook(string asItem)
+{
+	if (GetGlobalVar("SeenCottonString") == 1)
+	{
+		AddMessageTrans("01_05_office", "CottonStringNotice");
+		SetGlobalVar("SeenCottonString", 2);	
+	}
+	
+	SetGlobalVar("HasExplosivesBook", 1);
+}
+
+void PickArticle(string asItem)
+{
+	PlayGameMusic("penumbra_music_E1_C2", 1,0.2f,false, 7);
+}
+
+void UseKey(string asEntity, string asItem)
+{
+	SetJointProperty("coffin1_joint1","MaxLimit",120);
+	//SetJointProperty("coffin1_joint1","MinLimit",1);
+	
+	PlayGuiSound("key_unlock", 0.6f);
+	
+	RemoveItem("coffinkey");
+	
+	RemoveEntityCallback("PlayerInteract","coffin1");
+}
+void UseKeyToLate(string asEntity, string asItem)
+{
+	AddSubTitleTrans("01_05_office", "EventUseKeyBrokenChest", 3.5f);
+	
+	RemoveItem("coffinkey");
+	RemoveEntityCallback("PlayerInteract","coffin1");
+}
+void PickKeyToLate(string asItem)
+{
+	AddSubTitleTrans("01_05_office", "PickKeyToLate", 4);
+}
+void InteractLockedChest(string asEntity)
+{
+	CreateTimer("lockdelay", 0.3f, "LockDelay",false);
+	
+	PlayGuiSound("interact_closed_door", 0.4f);
+	
+	RemoveEntityCallback("PlayerInteract","coffin1");
+}
+void LockDelay(string asTimer)
+{
+	AddSubTitleTrans("01_05_office", "EventLockedChest", 3.5f);
+}
+void CoffinBreak(string asEntity)
+{
+	SetGameEntityActive("coffinkey", false);
+	
+	AddUseCallback("coffinkey", "coffin1_broken", "UseKeyToLate");
+	
+	AddPickupCallback("coffinkey", "PickKeyToLate");
+	
+	if(HasItem("coffinkey") == true)
+	 CreateTimer("hintdelay", 0.7f, "hintdelay",false);
+}
+void hintdelay(string asTimer)
+{
+	AddSubTitleTrans("01_05_office", "NoUseKeyHint", 4);
+	
+	RemoveItem("coffinkey");
+}
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{	
+	//---- INTERACT INIT ----------------------
+	AddPickupCallback("explosivebook", "PickExplosiveBook");
+	AddPickupCallback("strangearticle", "PickArticle");
+	
+	AddUseCallback("coffinkey", "coffin1", "UseKey");
+	
+	AddEntityCallback("PlayerInteract","coffin1","InteractLockedChest");
+	
+	AddEntityCallback("OnBreak","coffin1","CoffinBreak");
+	
+	
+	
+	//---- JOINTS
+	SetJointProperty("coffin1_joint1","MaxLimit",1);
+	SetJointProperty("coffin1_joint1","MinLimit",1);
+	
+	
+	//---- LINK INIT ------------
+	SetupLink(	"link01", //Link name
+			"level01_03_shafts.dae", //New map
+			"link02", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+			
+	SetMapGameNameTrans("SaveNames", "level01_05_office");
+			
+			
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("artefact","Items","ArtefactDesc");
+	SetGameEntityDescriptionOnceTrans("dextrin","Items","DextrinDesc");
+	SetGameEntityDescriptionOnceTrans("descpaperpile1","01_05_office","DescPaperPile");
+	SetGameEntityDescriptionOnceTrans("descpaperpile2","01_05_office","DescPapersFloor");
+	SetGameEntityDescriptionOnceTrans("descbookshelf1","01_05_office","DescBookShelf01");
+	SetGameEntityDescriptionOnceTrans("descgrate","01_05_office","DescGrate");
+	SetGameEntityDescriptionOnceTrans("typewriter","01_05_office","DescTypewriter");
+	SetGameEntityDescriptionOnceTrans("cabinet3","01_05_office","DescCabinet03");
+	SetGameEntityDescriptionOnceTrans("desk1","01_05_office","DescDesk01");
+	SetGameEntityDescriptionOnceTrans("descnoteboard","01_05_office","DescNoteBoard");
+	SetGameEntityDescriptionOnceTrans("coffin1","01_05_office","DescCoffin");
+	
+	
+	//---- SAVE INIT ------------
+	SetupSaveArea("save1","Save", "Flashback01","");
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	SetAmbientColor(0.2,0.2,0.2);	
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}

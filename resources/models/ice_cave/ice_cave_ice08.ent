@@ -1,0 +1,54 @@
+<ENTITY>
+	<MAIN 
+		Name="ice_cave_ice08" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		StaticMeshCollider ="true"
+		ColliderMesh = "ice8_mesh"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Ice_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "ice_cave_ice08"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+		
+		Health = "15"
+		Toughness = "4"
+		
+		Breakable = "true"
+		BreakSound = "ice_cave_ice_break"
+		BreakEntity = "ice_cave_ice08_broken.ent"
+		BreakPS = "particle_ice_break"
+		BreakImpulse = "50"
+		BreakPlayerImpulse = "2000"
+		BreakNormalSpeed = "1"
+		BreakCenterForce = "50"
+		
+		BreakExplosion = "true"
+		BreakExpl_Radius = "2"
+		BreakExpl_MinDamage = "0"
+		BreakExpl_MaxDamage = "0"
+		BreakExpl_MinForce = "1250"
+		BreakExpl_MaxForce = "2500"
+		BreakExpl_MaxImpulse = "500"
+		BreakExpl_MinMass = "0"
+	/>
+	
+</ENTITY>

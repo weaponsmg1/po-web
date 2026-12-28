@@ -1,0 +1,35 @@
+<ENTITY>
+	<MAIN 
+		Name="misc_null" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		CollideCharacter = "true"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Generic_Hard"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "1"
+		MaxLinearSpeed = "1"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "0.01"
+		AutoDisableAngularThreshold = "0.01"
+		AutoDisableNumSteps = "10"
+	/>
+
+	<GRAPHICS
+		ModelFile = "misc_null"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

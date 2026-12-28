@@ -1,0 +1,283 @@
+/////////////////////////////////////////
+// BEGIN ENTER CORRIDOR
+
+void EnterCorridor(string asParent, string asChild)
+{
+	RemoveEntityCollideCallback("Enter",asParent,asChild);	
+	
+	//SetPlayerActive(false);
+	//SetWideScreenActive(true);
+	
+	//StartPlayerLookAt("end",3, 0.6);
+	
+	//AddSubTitleTrans("01_20_base_entrance", "EventLookAtShape",2.5f);
+	
+	//CreateTimer("timer01",4.5,"EndLookAt",false);	
+}
+
+void EndLookAt(string asTimer)
+{
+	SetPlayerActive(true);
+	SetWideScreenActive(false);
+	StopPlayerLookAt();
+}
+
+// END ENTER CORRIDOR
+/////////////////////////////////////////
+
+/////////////////////////////////////////
+// BEGIN LOCKED DOORS
+
+void InteractBehindDoor(string asEntity)
+{
+	AddSubTitleTrans("01_20_base_entrance", "LockedBehind",3);
+	PlayGuiSound("interact_closed_door", 0.6f);
+	RemoveEntityCallback("PlayerInteract","mrdoor03");
+}
+
+void InteractLockedDoor(string asEntity)
+{
+	AddSubTitleTrans("01_20_base_entrance", "LockedDoor",3);
+	PlayGuiSound("interact_closed_door", 0.6f);
+	RemoveEntityCallback("PlayerInteract",asEntity);
+}
+
+void InteractBaseDoor(string asEntity)
+{
+	AddMessageTrans("01_20_base_entrance", "BaseDoor");
+	
+	PlayGuiSound("interact_locked_metal_door", 0.8f);
+	//RemoveEntityCallback("PlayerInteract",asEntity);
+}
+
+// END LOCKED DOORS
+/////////////////////////////////////////
+
+
+/////////////////////////////////////////
+// BEGIN DARKNESS EVENT
+
+void EnterStartEvent(string asParent, string asChild)
+{
+	RemoveEntityCollideCallback("Enter",asParent,asChild);	
+	
+	CreateTimer("timer01",0.5,"CloseDoor",false);
+	
+	CreateTimer("timer02",1,"TurnOffCharLight",false);
+	
+	for(int i=0; i<5; i++)
+	{
+		string sLight = "ceillight0" + (5-i);
+		CreateTimer(sLight,3.0f+1.1f*i,"TurnOffLight",false);
+	}
+	
+	PlayGameMusic("penumbra_music_E1_A11", 0.8f,0.09f,true, 0);
+	
+	FadeOutSoundEntity("amb1", 0.2f);
+	//FadeOutSoundEntity("amb2", 0.2f);
+	FadeOutSoundEntity("vent1", 0.2f);
+	FadeOutSoundEntity("vent2", 0.2f);
+	
+	FadeInSoundEntity("amb3", 0.1f);
+	FadeInSoundEntity("amb4", 0.07f);
+	FadeInSoundEntity("amb5", 0.05f);
+}
+
+
+void CloseDoor(string asTimer)
+{
+	SetDoorLocked("mrdoor03",true);
+	AddEntityCallback("PlayerInteract","mrdoor03","InteractBehindDoor");
+	
+	PlayGuiSound("horror_deep_thump", 1);
+	
+	PlaySoundEntity("slamdoor",false);
+		
+	SetLampLit("tl2",false,true);	
+}
+
+void TurnOffCharLight(string asTimer)
+{
+	FadeLight3D("lampa",0.0f,0.0f,0.0f,0.0f,30.0f,2.0f);	
+	
+	/*Horror effect
+	 */
+	CreateParticleSystemOnCamera("player_ps","particle_water_fog_invert.ps");
+}
+
+void TurnOffLight(string asTimer)
+{
+	SetLampLit(asTimer,false,true);	
+	
+	AddLocalVar("amblight", -1);
+	float fAmb = GetLocalVar("amblight") * 0.02f;
+	
+	SetAmbientColor(fAmb,fAmb,fAmb);
+	
+	SetFlashlightDisabled(true);
+	
+	if(GetLocalVar("amblight")==0)
+	{
+		if(GetLocalVar("attack")==1) StartAttack();
+	}
+}
+
+
+// END DARKNESS EVENT
+/////////////////////////////////////////
+
+/////////////////////////////////////////
+// BEGIN ATTACK
+
+void EnterAttack(string asParent, string asChild)
+{
+	RemoveEntityCollideCallback("Enter",asParent,asChild);	
+	
+	SetLocalVar("attack", 1);
+	
+	if(GetLocalVar("amblight")==0)
+	{
+		StartAttack();	
+	}
+}
+
+
+void StartAttack()
+{
+	FadeOut(1.2f);
+	SetPlayerActive(false);
+	//StartScreenShake(0.09, 1,0.1,0.4);
+	
+	SetPlayerHealth(100);
+	GivePlayerDamage(30,"BloodSplash");
+	
+	PlayGuiSound("horror_spider_thump", 1);
+	
+	PlaySoundEntity("attack",false);
+	PlayGuiSound("base_attack", 1);
+	
+	CreateTimer("view1",0.1f,"view01",false);
+	CreateTimer("view2",0.5f,"view02",false);
+	CreateTimer("view3",0.8f,"view03",false);
+	CreateTimer("view4",1,"view04",false);
+	
+	CreateTimer("lastsound",2,"LastSound",false);
+	CreateTimer("finaltext",5,"FinalText",false);
+	//CreateTimer("finalend",5,"FinalEnd",false);
+}
+void view01(string asTimer)
+{
+	StartPlayerLookAt("look1",0.5f, 0.5f);
+}
+void view02(string asTimer)
+{
+	StartPlayerLookAt("look2",2, 2);
+	
+	PlayGuiSound("horror_attack_player", 1);
+}
+void view03(string asTimer)
+{
+	StartPlayerLookAt("look3",5, 5);
+}
+void view04(string asTimer)
+{
+	SetPlayerPose("Crouch", false);
+}
+void LastSound(string asTimer)
+{
+	PlayGuiSound("base_drag_body", 1);
+}
+void FinalText(string asTimer)
+{
+	AddMessageTrans("01_20_base_entrance", "EventEnd");
+	
+	SetMessagesOverCallback("FinalEnd01");
+}
+void FinalEnd01()
+{
+	AddMessageTrans("01_20_base_entrance", "EventEnd02");
+	
+	SetMessagesOverCallback("FinalEnd02");
+}
+void FinalEnd02()
+{
+	StartCredits();
+	
+	//PlayGameMusic("penumbra_music_E1_E", 1,1,true, 8);
+	
+	FadeOutSoundEntity("amb3", 0.2f);
+	FadeOutSoundEntity("amb4", 0.2f);
+	FadeOutSoundEntity("amb5", 0.2f);
+}
+// END ATTACK
+/////////////////////////////////////////
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	SetMapGameNameTrans("SaveNames", "level01_20_base_entrance");
+	
+	
+	//---- SCENE INIT ------------
+	
+	SetAmbientColor(0.1,0.1,0.1);
+
+	SetSkyboxActive(false);
+	SetSkybox("");
+	SetSkyboxColor(0.0,0.0,0.0,1);
+	
+	SetFogActive(false);
+	
+	//---- ENTITY INIT ----------
+	AttachBillboardToLight3D("halo3","lampa",true);
+	
+	AddEntityCallback("PlayerInteract","mrdoor01","InteractLockedDoor");
+	AddEntityCallback("PlayerInteract","mrdoor02","InteractLockedDoor");
+	AddEntityCallback("PlayerInteract","basedoor","InteractBaseDoor");
+	
+	//SetDoorLocked("mrdoor01",true); //static models now
+	//SetDoorLocked("mrdoor02",true);
+		
+	
+	//---- AREA INIT ------------
+	AddEntityCollideCallback("Enter","Player","enter","EnterCorridor");
+	AddEntityCollideCallback("Enter","Player","startevent","EnterStartEvent");
+	AddEntityCollideCallback("Enter","Player","attack","EnterAttack");
+	
+	
+	//---- AUDIO INIT -----------
+	StopSoundEntity("amb3",false);
+	StopSoundEntity("amb4",false);
+	StopSoundEntity("amb5",false);
+	StopSoundEntity("slamdoor",false);
+	StopSoundEntity("attack",false);
+	
+	PlayGuiSound("horror_7_whisper_baseentrace", 0.7f);
+	
+	
+	//---- VAR INIT ------------
+	CreateLocalVar("amblight", 5);
+	CreateLocalVar("attack", 0);
+	
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{	
+	StopGameMusic(0.5,0);
+	
+	PreloadSound("horror_deep_thump.snt");
+	PreloadSound("horror_7_whisper_baseentrace");
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}

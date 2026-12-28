@@ -1,0 +1,1036 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.0">
+  <asset>
+    <contributor>
+      <author>Thomas</author>
+      <authoring_tool>Maya 7.0 | ColladaMaya v0.90 May  4 2006 at 09:20:32</authoring_tool>
+      <comments>Collada Maya Export Options: bakeTransforms=0;exportPolygonMeshes=1;bakeLighting=0;isSampling=0;
+curveConstrainSampling=0;exportCameraAsLookat=0;relativePaths=0;
+exportLights=1;exportCameras=0;exportJointsAndSkin=1;
+exportAnimations=1;exportTriangles=1;exportInvisibleNodes=0;
+exportNormals=1;exportTexCoords=1;exportVertexColors=1;exportTangents=0;
+exportTexTangents=0;exportConstraints=0;exportPhysics=0;exportXRefs=1;
+dereferenceXRefs=0;cameraXFov=0;cameraYFov=1</comments>
+      <source_data>file://C|/penumbra2/work_models/items/dynamite/dynamite_thrown.mb</source_data>
+    </contributor>
+    <created>2006-10-12T05:16:07Z</created>
+    <modified>2006-10-12T05:16:07Z</modified>
+    <unit name="meter" meter="1.000000"/>
+    <up_axis>Y_UP</up_axis>
+  </asset>
+  <library_images>
+    <image id="dynamite1:file2-image" name="dynamite1:file2">
+      <init_from>C:/penumbra2/redist/models/items/item_dynamite.jpg</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="blinn1" name="blinn1">
+      <instance_effect url="#blinn1-fx"/>
+    </material>
+    <material id="dynamite1_lambert5" name="lambert5">
+      <instance_effect url="#dynamite1_lambert5-fx"/>
+    </material>
+  </library_materials>
+  <library_effects>
+    <effect id="blinn1-fx" name="blinn1">
+      <profile_COMMON>
+        <technique sid="standard">
+          <blinn>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <color sid="diffuse">1.000000 0 0.884833 1.000000</color>
+            </diffuse>
+            <specular>
+              <color sid="specular">0.500000 0.500000 0.500000 1.000000</color>
+            </specular>
+            <shininess>
+              <float sid="shininess">0.300000</float>
+            </shininess>
+            <reflective>
+              <color sid="reflective">0 0 0 1.000000</color>
+            </reflective>
+            <reflectivity>
+              <float sid="reflectivity">0.500000</float>
+            </reflectivity>
+            <transparent>
+              <color sid="transparent">0.479340 0.479340 0.479340 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </blinn>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="dynamite1_lambert5-fx" name="dynamite1_lambert5">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <texture texture="dynamite1:file2-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="_ps_particle_dynamite_smoke_part0Shape1-lib" name="_ps_particle_dynamite_smoke_part0Shape1">
+      <mesh>
+        <source id="_ps_particle_dynamite_smoke_part0Shape1-lib-Position">
+          <float_array count="24" id="_ps_particle_dynamite_smoke_part0Shape1-lib-Position-array">
+-0.010000 -0.010000 0.010000
+0.010000 -0.010000 0.010000
+-0.010000 0.010000 0.010000
+0.010000 0.010000 0.010000
+-0.010000 0.010000 -0.010000
+0.010000 0.010000 -0.010000
+-0.010000 -0.010000 -0.010000
+0.010000 -0.010000 -0.010000
+</float_array>
+          <technique_common>
+            <accessor source="#_ps_particle_dynamite_smoke_part0Shape1-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_ps_particle_dynamite_smoke_part0Shape1-lib-Normal">
+          <float_array count="72" id="_ps_particle_dynamite_smoke_part0Shape1-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_ps_particle_dynamite_smoke_part0Shape1-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_ps_particle_dynamite_smoke_part0Shape1-lib-map1" name="map1">
+          <float_array count="28" id="_ps_particle_dynamite_smoke_part0Shape1-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_ps_particle_dynamite_smoke_part0Shape1-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_ps_particle_dynamite_smoke_part0Shape1-lib-Vertex">
+          <input semantic="POSITION" source="#_ps_particle_dynamite_smoke_part0Shape1-lib-Position"/>
+        </vertices>
+        <triangles material="blinn1" count="12">
+          <input semantic="VERTEX" offset="0" source="#_ps_particle_dynamite_smoke_part0Shape1-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_ps_particle_dynamite_smoke_part0Shape1-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_ps_particle_dynamite_smoke_part0Shape1-lib-map1"/>
+          <p>0 0 0 1 1 1 2 3 2 1 1 1 3 2 3 2 3 2 2 4 2 3 5 3 4 7 4 3 5 3 5 6 5 4 7 4 4 8 4 5 9 5 6 11 6 5 9 5 7 10 7 6 11 6 6 12 6 7 13 7 0 15 8 7 13 7 1 14 9 0 15 8 1 16 1 7 17 10 3 19 3 7 17 10 5 18 11 3 19 3 6 20 12 0 21 0 4 23 13 0 21 0 2 22 2 4 23 13</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_ps_particle_dynamite_sparks_part0Shape2-lib" name="_ps_particle_dynamite_sparks_part0Shape2">
+      <mesh>
+        <source id="_ps_particle_dynamite_sparks_part0Shape2-lib-Position">
+          <float_array count="24" id="_ps_particle_dynamite_sparks_part0Shape2-lib-Position-array">
+-0.010000 -0.010000 0.010000
+0.010000 -0.010000 0.010000
+-0.010000 0.010000 0.010000
+0.010000 0.010000 0.010000
+-0.010000 0.010000 -0.010000
+0.010000 0.010000 -0.010000
+-0.010000 -0.010000 -0.010000
+0.010000 -0.010000 -0.010000
+</float_array>
+          <technique_common>
+            <accessor source="#_ps_particle_dynamite_sparks_part0Shape2-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_ps_particle_dynamite_sparks_part0Shape2-lib-Normal">
+          <float_array count="72" id="_ps_particle_dynamite_sparks_part0Shape2-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_ps_particle_dynamite_sparks_part0Shape2-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_ps_particle_dynamite_sparks_part0Shape2-lib-map1" name="map1">
+          <float_array count="28" id="_ps_particle_dynamite_sparks_part0Shape2-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_ps_particle_dynamite_sparks_part0Shape2-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_ps_particle_dynamite_sparks_part0Shape2-lib-Vertex">
+          <input semantic="POSITION" source="#_ps_particle_dynamite_sparks_part0Shape2-lib-Position"/>
+        </vertices>
+        <triangles material="blinn1" count="12">
+          <input semantic="VERTEX" offset="0" source="#_ps_particle_dynamite_sparks_part0Shape2-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_ps_particle_dynamite_sparks_part0Shape2-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_ps_particle_dynamite_sparks_part0Shape2-lib-map1"/>
+          <p>0 0 0 1 1 1 2 3 2 1 1 1 3 2 3 2 3 2 2 4 2 3 5 3 4 7 4 3 5 3 5 6 5 4 7 4 4 8 4 5 9 5 6 11 6 5 9 5 7 10 7 6 11 6 6 12 6 7 13 7 0 15 8 7 13 7 1 14 9 0 15 8 1 16 1 7 17 10 3 19 3 7 17 10 5 18 11 3 19 3 6 20 12 0 21 0 4 23 13 0 21 0 2 22 2 4 23 13</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_collider_cylinder_coll0Shape1-lib" name="_collider_cylinder_coll0Shape1">
+      <mesh>
+        <source id="_collider_cylinder_coll0Shape1-lib-Position">
+          <float_array count="126" id="_collider_cylinder_coll0Shape1-lib-Position-array">
+0.095106 -0.100000 -0.030902
+0.080902 -0.100000 -0.058779
+0.058779 -0.100000 -0.080902
+0.030902 -0.100000 -0.095106
+0.000000 -0.100000 -0.100000
+-0.030902 -0.100000 -0.095106
+-0.058779 -0.100000 -0.080902
+-0.080902 -0.100000 -0.058779
+-0.095106 -0.100000 -0.030902
+-0.100000 -0.100000 -0.000000
+-0.095106 -0.100000 0.030902
+-0.080902 -0.100000 0.058779
+-0.058779 -0.100000 0.080902
+-0.030902 -0.100000 0.095106
+0.000000 -0.100000 0.100000
+0.030902 -0.100000 0.095106
+0.058779 -0.100000 0.080902
+0.080902 -0.100000 0.058779
+0.095106 -0.100000 0.030902
+0.100000 -0.100000 0
+0.095106 0.100000 -0.030902
+0.080902 0.100000 -0.058779
+0.058779 0.100000 -0.080902
+0.030902 0.100000 -0.095106
+0.000000 0.100000 -0.100000
+-0.030902 0.100000 -0.095106
+-0.058779 0.100000 -0.080902
+-0.080902 0.100000 -0.058779
+-0.095106 0.100000 -0.030902
+-0.100000 0.100000 -0.000000
+-0.095106 0.100000 0.030902
+-0.080902 0.100000 0.058779
+-0.058779 0.100000 0.080902
+-0.030902 0.100000 0.095106
+0.000000 0.100000 0.100000
+0.030902 0.100000 0.095106
+0.058779 0.100000 0.080902
+0.080902 0.100000 0.058779
+0.095106 0.100000 0.030902
+0.100000 0.100000 0
+0 -0.100000 0
+0 0.100000 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_cylinder_coll0Shape1-lib-Position-array" count="42" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_cylinder_coll0Shape1-lib-Normal">
+          <float_array count="246" id="_collider_cylinder_coll0Shape1-lib-Normal-array">
+0.951057 0 -0.309016
+0.809017 0 -0.587785
+0.809017 0 -0.587785
+0.951057 0 -0.309016
+0.587785 0 -0.809017
+0.587785 0 -0.809017
+0.309017 0 -0.951057
+0.309017 0 -0.951057
+0 0 -1.000000
+0 0 -1.000000
+-0.309017 0 -0.951056
+-0.309017 0 -0.951056
+-0.587785 0 -0.809017
+-0.587785 0 -0.809017
+-0.809017 0 -0.587785
+-0.809017 0 -0.587785
+-0.951057 0 -0.309017
+-0.951057 0 -0.309017
+-1.000000 0 0
+-1.000000 0 0
+-0.951057 0 0.309017
+-0.951057 0 0.309017
+-0.809017 0 0.587785
+-0.809017 0 0.587785
+-0.587785 0 0.809017
+-0.587785 0 0.809017
+-0.309017 0 0.951057
+-0.309017 0 0.951057
+0.000000 0 1.000000
+0.000000 0 1.000000
+0.309017 0 0.951057
+0.309017 0 0.951057
+0.587785 0 0.809017
+0.587785 0 0.809017
+0.809017 0 0.587785
+0.809017 0 0.587785
+0.951057 0 0.309017
+0.951057 0 0.309017
+1.000000 0 0.000001
+1.000000 0 0.000001
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 -0.000000
+0 -1.000000 -0.000000
+0 -1.000000 -0.000000
+0 -1.000000 -0.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 -0.000000
+0 -1.000000 0
+0 -1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0.000000
+0 1.000000 0.000000
+0 1.000000 0.000000
+0 1.000000 0.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 -0.000000
+0 1.000000 0
+0 1.000000 0.000000
+0 1.000000 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_cylinder_coll0Shape1-lib-Normal-array" count="82" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_collider_cylinder_coll0Shape1-lib-map1" name="map1">
+          <float_array count="88" id="_collider_cylinder_coll0Shape1-lib-map1-array">
+0.500000 0
+0 0.159155
+0.050000 0.159155
+0.100000 0.159155
+0.150000 0.159155
+0.200000 0.159155
+0.250000 0.159155
+0.300000 0.159155
+0.350000 0.159155
+0.400000 0.159155
+0.450000 0.159155
+0.500000 0.159155
+0.550000 0.159155
+0.600000 0.159155
+0.650000 0.159155
+0.700000 0.159155
+0.750000 0.159155
+0.800000 0.159155
+0.850000 0.159155
+0.900000 0.159155
+0.950000 0.159155
+1.000000 0.159155
+0 0.477465
+0.050000 0.477465
+0.100000 0.477465
+0.150000 0.477465
+0.200000 0.477465
+0.250000 0.477465
+0.300000 0.477465
+0.350000 0.477465
+0.400000 0.477465
+0.450000 0.477465
+0.500000 0.477465
+0.550000 0.477465
+0.600000 0.477465
+0.650000 0.477465
+0.700000 0.477465
+0.750000 0.477465
+0.800000 0.477465
+0.850000 0.477465
+0.900000 0.477465
+0.950000 0.477465
+1.000000 0.477465
+0.500000 0.636620
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_cylinder_coll0Shape1-lib-map1-array" count="44" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_collider_cylinder_coll0Shape1-lib-Vertex">
+          <input semantic="POSITION" source="#_collider_cylinder_coll0Shape1-lib-Position"/>
+        </vertices>
+        <triangles material="blinn1" count="80">
+          <input semantic="VERTEX" offset="0" source="#_collider_cylinder_coll0Shape1-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_collider_cylinder_coll0Shape1-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_collider_cylinder_coll0Shape1-lib-map1"/>
+          <p>0 0 1 1 1 2 20 3 22 1 1 2 21 2 23 20 3 22 1 1 2 2 4 3 21 2 23 2 4 3 22 5 24 21 2 23 2 4 3 3 6 4 22 5 24 3 6 4 23 7 25 22 5 24 3 6 4 4 8 5 23 7 25 4 8 5 24 9 26 23 7 25 4 8 5 5 10 6 24 9 26 5 10 6 25 11 27 24 9 26 5 10 6 6 12 7 25 11 27 6 12 7 26 13 28 25 11 27 6 12 7 7 14 8 26 13 28 7 14 8 27 15 29 26 13 28 7 14 8 8 16 9 27 15 29 8 16 9 28 17 30 27 15 29 8 16 9 9 18 10 28 17 30 9 18 10 29 19 31 28 17 30 9 18 10 10 20 11 29 19 31 10 20 11 30 21 32 29 19 31 10 20 11 11 22 12 30 21 32 11 22 12 31 23 33 30 21 32 11 22 12 12 24 13 31 23 33 12 24 13 32 25 34 31 23 33 12 24 13 13 26 14 32 25 34 13 26 14 33 27 35 32 25 34 13 26 14 14 28 15 33 27 35 14 28 15 34 29 36 33 27 35 14 28 15 15 30 16 34 29 36 15 30 16 35 31 37 34 29 36 15 30 16 16 32 17 35 31 37 16 32 17 36 33 38 35 31 37 16 32 17 17 34 18 36 33 38 17 34 18 37 35 39 36 33 38 17 34 18 18 36 19 37 35 39 18 36 19 38 37 40 37 35 39 18 36 19 19 38 20 38 37 40 19 38 20 39 39 41 38 37 40 19 38 20 0 0 21 39 39 41 0 0 21 20 3 42 39 39 41 1 40 2 0 41 1 40 42 0 2 43 3 1 40 2 40 42 0 3 44 4 2 43 3 40 42 0 4 45 5 3 44 4 40 42 0 5 46 6 4 45 5 40 42 0 6 47 7 5 46 6 40 42 0 7 48 8 6 47 7 40 42 0 8 49 9 7 48 8 40 42 0 9 50 10 8 49 9 40 42 0 10 51 11 9 50 10 40 42 0 11 52 12 10 51 11 40 42 0 12 53 13 11 52 12 40 42 0 13 54 14 12 53 13 40 42 0 14 55 15 13 54 14 40 42 0 15 56 16 14 55 15 40 42 0 16 57 17 15 56 16 40 42 0 17 58 18 16 57 17 40 42 0 18 59 19 17 58 18 40 42 0 19 60 20 18 59 19 40 42 0 0 41 21 19 60 20 40 42 0 20 61 22 21 62 23 41 63 43 21 62 23 22 64 24 41 63 43 22 64 24 23 65 25 41 63 43 23 65 25 24 66 26 41 63 43 24 66 26 25 67 27 41 63 43 25 67 27 26 68 28 41 63 43 26 68 28 27 69 29 41 63 43 27 69 29 28 70 30 41 63 43 28 70 30 29 71 31 41 63 43 29 71 31 30 72 32 41 63 43 30 72 32 31 73 33 41 63 43 31 73 33 32 74 34 41 63 43 32 74 34 33 75 35 41 63 43 33 75 35 34 76 36 41 63 43 34 76 36 35 77 37 41 63 43 35 77 37 36 78 38 41 63 43 36 78 38 37 79 39 41 63 43 37 79 39 38 80 40 41 63 43 38 80 40 39 81 41 41 63 43 39 81 41 20 61 42 41 63 43</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_sound_item_dynamite_loop_sound0Shape1-lib" name="_sound_item_dynamite_loop_sound0Shape1">
+      <mesh>
+        <source id="_sound_item_dynamite_loop_sound0Shape1-lib-Position">
+          <float_array count="24" id="_sound_item_dynamite_loop_sound0Shape1-lib-Position-array">
+-0.010000 -0.010000 0.010000
+0.010000 -0.010000 0.010000
+-0.010000 0.010000 0.010000
+0.010000 0.010000 0.010000
+-0.010000 0.010000 -0.010000
+0.010000 0.010000 -0.010000
+-0.010000 -0.010000 -0.010000
+0.010000 -0.010000 -0.010000
+</float_array>
+          <technique_common>
+            <accessor source="#_sound_item_dynamite_loop_sound0Shape1-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_sound_item_dynamite_loop_sound0Shape1-lib-Normal">
+          <float_array count="72" id="_sound_item_dynamite_loop_sound0Shape1-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_sound_item_dynamite_loop_sound0Shape1-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_sound_item_dynamite_loop_sound0Shape1-lib-map1" name="map1">
+          <float_array count="28" id="_sound_item_dynamite_loop_sound0Shape1-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_sound_item_dynamite_loop_sound0Shape1-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_sound_item_dynamite_loop_sound0Shape1-lib-Vertex">
+          <input semantic="POSITION" source="#_sound_item_dynamite_loop_sound0Shape1-lib-Position"/>
+        </vertices>
+        <triangles material="blinn1" count="12">
+          <input semantic="VERTEX" offset="0" source="#_sound_item_dynamite_loop_sound0Shape1-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_sound_item_dynamite_loop_sound0Shape1-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_sound_item_dynamite_loop_sound0Shape1-lib-map1"/>
+          <p>0 0 0 1 1 1 2 3 2 1 1 1 3 2 3 2 3 2 2 4 2 3 5 3 4 7 4 3 5 3 5 6 5 4 7 4 4 8 4 5 9 5 6 11 6 5 9 5 7 10 7 6 11 6 6 12 6 7 13 7 0 15 8 7 13 7 1 14 9 0 15 8 1 16 1 7 17 10 3 19 3 7 17 10 5 18 11 3 19 3 6 20 12 0 21 0 4 23 13 0 21 0 2 22 2 4 23 13</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="dynamite1_group2_dynamite_dynamiteShape-lib" name="dynamiteShape">
+      <mesh>
+        <source id="dynamite1_group2_dynamite_dynamiteShape-lib-Position">
+          <float_array count="192" id="dynamite1_group2_dynamite_dynamiteShape-lib-Position-array">
+0.000564 0.130192 -0.001735
+-0.001476 0.130192 -0.001073
+-0.001476 0.130192 0.001073
+0.000564 0.130192 0.001735
+0.001825 0.130192 0
+0.000564 0.179665 0.001788
+-0.001476 0.179665 0.002451
+-0.001476 0.179665 0.004596
+0.000564 0.179665 0.005259
+0.001825 0.179665 0.003523
+0 0.130192 0
+0 0.179665 0.003523
+-0.001476 0.139509 0.000807
+0.000564 0.139509 0.000144
+0.001825 0.139509 0.001879
+0.000564 0.139509 0.003615
+-0.001476 0.139509 0.002952
+-0.001476 0.154353 0.001464
+0.000564 0.154353 0.000801
+0.001825 0.154353 0.002536
+0.000564 0.154353 0.004272
+-0.001476 0.154353 0.003609
+-0.001476 0.168818 -0.002581
+0.000564 0.168818 -0.003244
+0.001825 0.168818 -0.001509
+0.000564 0.168818 0.000227
+-0.001476 0.168818 -0.000436
+-0.001476 0.161719 0.000772
+-0.001476 0.161719 -0.001373
+0.000564 0.161719 -0.002036
+0.001825 0.161719 -0.000300
+0.000564 0.161719 0.001435
+-0.001688 0.171258 0.000056
+-0.001688 0.171258 -0.002089
+0.000353 0.171258 -0.002752
+0.001614 0.171258 -0.001016
+0.000353 0.171258 0.000719
+0.001825 0.152880 0.002728
+0.000564 0.152880 0.004464
+-0.001476 0.152880 0.003801
+-0.001476 0.152880 0.001656
+0.000564 0.152880 0.000993
+0.016101 -0.132969 -0.011698
+0.006150 -0.132969 -0.018928
+-0.006150 -0.132969 -0.018928
+-0.016101 -0.132969 -0.011698
+-0.019902 -0.132969 0.000000
+-0.016101 -0.132969 0.011698
+-0.006150 -0.132969 0.018928
+0.006150 -0.132969 0.018928
+0.016101 -0.132969 0.011698
+0.019902 -0.132969 0
+0.016101 0.132969 -0.011698
+0.006150 0.132969 -0.018928
+-0.006150 0.132969 -0.018928
+-0.016101 0.132969 -0.011698
+-0.019902 0.132969 0.000000
+-0.016101 0.132969 0.011698
+-0.006150 0.132969 0.018928
+0.006150 0.132969 0.018928
+0.016101 0.132969 0.011698
+0.019902 0.132969 0
+0 -0.132969 0
+0 0.132969 0
+</float_array>
+          <technique_common>
+            <accessor source="#dynamite1_group2_dynamite_dynamiteShape-lib-Position-array" count="64" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="dynamite1_group2_dynamite_dynamiteShape-lib-Normal">
+          <float_array count="282" id="dynamite1_group2_dynamite_dynamiteShape-lib-Normal-array">
+0.307259 0.188137 -0.932843
+-0.807306 0.116669 -0.578486
+-0.808720 0.076992 -0.583133
+0.308691 0.124625 -0.942963
+-0.807306 -0.116669 0.578486
+-0.808720 -0.076992 0.583133
+0.307259 -0.188137 0.932843
+0.308691 -0.124625 0.942963
+1.000000 0 0
+1.000000 0 0
+0 -1.000000 0.000001
+0 -1.000000 0.000003
+0 -1.000000 0.000001
+0 -1.000000 -0.000003
+0 -1.000000 0.000001
+0 -1.000000 0.000003
+0 1.000000 0.000004
+0 1.000000 -0.000005
+0 1.000000 0.000000
+0 1.000000 -0.000007
+0 1.000000 0.000000
+0 1.000000 0.000009
+-0.809870 -0.019425 -0.586287
+0.309868 -0.031547 -0.950256
+1.000000 0 0
+0.309867 0.031547 0.950256
+-0.809870 0.019425 0.586287
+0.307397 -0.235159 -0.922067
+-0.807746 -0.145247 -0.571358
+-0.806892 -0.156620 -0.569557
+0.306546 -0.252911 -0.917641
+1.000000 0 0
+1.000000 0 0.000000
+0.307397 0.235159 0.922067
+0.306546 0.252911 0.917641
+-0.807746 0.145247 0.571358
+-0.806892 0.156620 0.569557
+0.309582 0.027834 -0.950465
+-0.811158 -0.025855 -0.584255
+-0.809300 0.177311 -0.559995
+0.302784 0.334480 -0.892438
+0.999090 0.042557 0.002953
+0.999478 0.032305 0.000931
+0.314213 -0.000880 0.949352
+0.306221 -0.317457 0.897469
+-0.811700 -0.043680 0.582438
+-0.801470 -0.226126 0.553635
+-0.802073 -0.268042 0.533697
+-0.794344 0.303975 -0.525944
+0.300317 0.447364 -0.842422
+0.999730 -0.022826 -0.004258
+0.292676 -0.460031 0.838279
+0.809017 0 -0.587785
+0.309017 0 -0.951057
+0.309017 0 -0.951057
+0.809017 0 -0.587785
+-0.309017 0 -0.951056
+-0.309017 0 -0.951056
+-0.809017 0 -0.587785
+-0.809017 0 -0.587785
+-1.000000 0 0
+-1.000000 0 0
+-0.809017 0 0.587785
+-0.809017 0 0.587785
+-0.309017 0 0.951057
+-0.309017 0 0.951057
+0.309017 0 0.951057
+0.309017 0 0.951057
+0.809017 0 0.587785
+0.809017 0 0.587785
+1.000000 0 0
+1.000000 0 0
+0 -1.000000 0
+0 -1.000000 -0.000000
+0 -1.000000 -0.000000
+0 -1.000000 -0.000000
+0 -1.000000 -0.000000
+0 -1.000000 0.000001
+0 -1.000000 0.000000
+0 -1.000000 0
+0 -1.000000 -0.000000
+0 -1.000000 -0.000001
+0 -1.000000 -0.000001
+0 1.000000 0.000001
+0 1.000000 0.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 -0.000000
+0 1.000000 -0.000001
+0 1.000000 -0.000001
+0 1.000000 -0.000000
+0 1.000000 0
+0 1.000000 0.000000
+0 1.000000 0.000001
+</float_array>
+          <technique_common>
+            <accessor source="#dynamite1_group2_dynamite_dynamiteShape-lib-Normal-array" count="94" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>false</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="dynamite1_group2_dynamite_dynamiteShape-lib-map1" name="map1">
+          <float_array count="208" id="dynamite1_group2_dynamite_dynamiteShape-lib-map1-array">
+0.499871 0.959930
+0.081434 0.986229
+0.081434 0.927011
+0.081435 0.867793
+0.081435 0.808576
+0.081435 0.749358
+0.081435 0.690140
+0.460071 0.986228
+0.460071 0.927011
+0.460071 0.867793
+0.460071 0.808575
+0.460072 0.749358
+0.460072 0.690140
+0.584065 0.987529
+0.560795 0.915273
+0.499871 0.870617
+0.584065 0.843017
+0.636101 0.915273
+0.584065 0.987529
+0.499871 0.959930
+0.560795 0.915273
+0.499871 0.870617
+0.584065 0.843017
+0.636101 0.915273
+0.152747 0.927011
+0.152747 0.690140
+0.152747 0.986229
+0.152747 0.749358
+0.152747 0.808575
+0.152747 0.867793
+0.266351 0.927011
+0.266352 0.690140
+0.266351 0.986229
+0.266352 0.749358
+0.266351 0.808575
+0.266351 0.867793
+0.377056 0.927011
+0.377057 0.690140
+0.377056 0.986229
+0.377057 0.749357
+0.377056 0.808575
+0.377056 0.867793
+0.322723 0.867793
+0.322723 0.927011
+0.322723 0.690140
+0.322723 0.986229
+0.322723 0.749358
+0.322723 0.808575
+0.395734 0.867793
+0.395733 0.927011
+0.395734 0.690140
+0.395734 0.986229
+0.395734 0.749357
+0.395734 0.808575
+0.255081 0.749357
+0.255081 0.808575
+0.255080 0.867793
+0.255080 0.927011
+0.255081 0.690140
+0.255080 0.986229
+0.060389 0.016925
+0.148312 0.016925
+0.148312 0.677148
+0.060389 0.677148
+0.236234 0.016925
+0.236234 0.677148
+0.324156 0.016925
+0.324156 0.677148
+0.412078 0.016925
+0.412078 0.677148
+0.500000 0.016925
+0.500000 0.677148
+0.587922 0.016925
+0.587922 0.677148
+0.675844 0.016925
+0.675844 0.677148
+0.763766 0.016925
+0.763766 0.677148
+0.851689 0.016925
+0.851689 0.677148
+0.939611 0.016925
+0.939611 0.677148
+0.831166 0.958598
+0.901769 0.909108
+0.787530 0.829032
+0.743895 0.958598
+0.673291 0.909108
+0.646323 0.829032
+0.673291 0.748956
+0.743895 0.699466
+0.831166 0.699466
+0.901769 0.748956
+0.928738 0.829032
+0.901769 0.909108
+0.831166 0.958598
+0.787530 0.829032
+0.743895 0.958598
+0.673291 0.909108
+0.646323 0.829032
+0.673291 0.748956
+0.743895 0.699466
+0.831166 0.699466
+0.901769 0.748956
+0.928738 0.829032
+</float_array>
+          <technique_common>
+            <accessor source="#dynamite1_group2_dynamite_dynamiteShape-lib-map1-array" count="104" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="dynamite1_group2_dynamite_dynamiteShape-lib-Vertex">
+          <input semantic="POSITION" source="#dynamite1_group2_dynamite_dynamiteShape-lib-Position"/>
+        </vertices>
+        <triangles material="dynamite1_lambert5" count="120">
+          <input semantic="VERTEX" offset="0" source="#dynamite1_group2_dynamite_dynamiteShape-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#dynamite1_group2_dynamite_dynamiteShape-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#dynamite1_group2_dynamite_dynamiteShape-lib-map1"/>
+          <p>0 0 1 1 1 2 13 3 26 1 1 2 12 2 24 13 3 26 1 1 2 2 4 3 12 2 24 2 4 3 16 5 29 12 2 24 2 4 3 3 6 4 16 5 29 3 6 4 15 7 28 16 5 29 4 8 5 14 9 27 3 6 4 3 6 4 14 9 27 15 7 28 0 0 6 13 3 25 4 8 5 4 8 5 13 3 25 14 9 27 1 10 0 0 11 13 10 12 14 2 13 15 1 10 0 10 12 14 3 14 16 2 13 15 10 12 14 4 15 17 3 14 16 10 12 14 0 11 13 4 15 17 10 12 14 5 16 18 6 17 19 11 18 20 6 17 19 7 19 21 11 18 20 7 19 21 8 20 22 11 18 20 8 20 22 9 21 23 11 18 20 9 21 23 5 16 18 11 18 20 13 3 26 12 2 24 41 23 59 12 2 24 40 22 57 41 23 59 13 3 25 41 23 58 14 9 27 14 9 27 41 23 58 37 24 54 14 9 27 37 24 54 15 7 28 15 7 28 37 24 54 38 25 55 16 5 29 15 7 28 39 26 56 15 7 28 38 25 55 39 26 56 12 2 24 16 5 29 40 22 57 16 5 29 39 26 56 40 22 57 17 28 30 28 29 43 18 27 32 18 27 32 28 29 43 29 30 45 19 31 33 18 27 31 30 32 46 18 27 31 29 30 44 30 32 46 20 33 34 19 31 33 31 34 47 19 31 33 30 32 46 31 34 47 20 33 34 31 34 47 21 35 35 21 35 35 31 34 47 27 36 42 21 35 35 27 36 42 17 28 30 17 28 30 27 36 42 28 29 43 22 38 36 33 39 49 23 37 38 23 37 38 33 39 49 34 40 51 23 37 37 34 40 50 24 41 39 24 41 39 34 40 50 35 42 52 24 41 39 35 42 52 25 43 40 25 43 40 35 42 52 36 44 53 25 43 40 36 44 53 26 45 41 26 45 41 36 44 53 32 46 48 26 45 41 32 46 48 22 38 36 22 38 36 32 46 48 33 39 49 27 36 42 26 45 41 28 29 43 28 29 43 26 45 41 22 38 36 28 29 43 22 38 36 29 30 45 29 30 45 22 38 36 23 37 38 29 30 44 23 37 37 30 32 46 30 32 46 23 37 37 24 41 39 31 34 47 30 32 46 25 43 40 30 32 46 24 41 39 25 43 40 31 34 47 25 43 40 27 36 42 27 36 42 25 43 40 26 45 41 32 46 48 7 47 9 33 39 49 33 39 49 7 47 9 6 48 8 33 39 49 6 48 8 34 40 51 34 40 51 6 48 8 5 49 7 34 40 50 5 49 12 35 42 52 35 42 52 5 49 12 9 50 11 35 42 52 9 50 11 36 44 53 36 44 53 9 50 11 8 51 10 36 44 53 8 51 10 32 46 48 32 46 48 8 51 10 7 47 9 38 25 55 37 24 54 20 33 34 37 24 54 19 31 33 20 33 34 39 26 56 38 25 55 21 35 35 38 25 55 20 33 34 21 35 35 39 26 56 21 35 35 40 22 57 40 22 57 21 35 35 17 28 30 40 22 57 17 28 30 41 23 59 41 23 59 17 28 30 18 27 32 37 24 54 41 23 58 19 31 33 41 23 58 18 27 31 19 31 33 42 52 60 43 53 61 52 55 63 43 53 61 53 54 62 52 55 63 43 53 61 44 56 64 53 54 62 44 56 64 54 57 65 53 54 62 44 56 64 45 58 66 54 57 65 45 58 66 55 59 67 54 57 65 45 58 66 46 60 68 55 59 67 46 60 68 56 61 69 55 59 67 46 60 68 47 62 70 56 61 69 47 62 70 57 63 71 56 61 69 47 62 70 48 64 72 57 63 71 48 64 72 58 65 73 57 63 71 48 64 72 49 66 74 58 65 73 49 66 74 59 67 75 58 65 73 49 66 74 50 68 76 59 67 75 50 68 76 60 69 77 59 67 75 50 68 76 51 70 78 60 69 77 51 70 78 61 71 79 60 69 77 51 70 78 42 52 80 61 71 79 42 52 80 52 55 81 61 71 79 43 72 82 42 73 83 62 74 84 44 75 85 43 72 82 62 74 84 45 76 86 44 75 85 62 74 84 46 77 87 45 76 86 62 74 84 47 78 88 46 77 87 62 74 84 48 79 89 47 78 88 62 74 84 49 80 90 48 79 89 62 74 84 50 81 91 49 80 90 62 74 84 51 82 92 50 81 91 62 74 84 42 73 83 51 82 92 62 74 84 52 83 93 53 84 94 63 85 95 53 84 94 54 86 96 63 85 95 54 86 96 55 87 97 63 85 95 55 87 97 56 88 98 63 85 95 56 88 98 57 89 99 63 85 95 57 89 99 58 90 100 63 85 95 58 90 100 59 91 101 63 85 95 59 91 101 60 92 102 63 85 95 60 92 102 61 93 103 63 85 95 61 93 103 52 83 93 63 85 95</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="DefaultScene" name="dynamite_thrown">
+      <node id="group2" name="group2" sid="group2">
+        <translate sid="rotatePivot">0.000818 0.019981 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <translate sid="rotatePivotInverse">-0.000818 -0.019981 0</translate>
+        <translate sid="scalePivot">0.000818 0.019981 0</translate>
+        <translate sid="scalePivotInverse">-0.000818 -0.019981 0</translate>
+        <node id="group2_dynamite" name="dynamite" sid="group2_dynamite">
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+        </node>
+      </node>
+      <node id="_collider_cylinder_d1" name="_collider_cylinder_d1" sid="_collider_cylinder_d1">
+        <translate sid="translate">0 0.001524 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <scale sid="scale">0.021653 0.133317 0.021653</scale>
+      </node>
+      <node id="_ps_particle_dynamite_smoke_part01" name="_ps_particle_dynamite_smoke_part01" sid="_ps_particle_dynamite_smoke_part01">
+        <translate sid="translate">0 0.201126 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <instance_geometry url="#_ps_particle_dynamite_smoke_part0Shape1-lib">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="blinn1" target="#blinn1"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="_ps_particle_dynamite_sparks_part02" name="_ps_particle_dynamite_sparks_part02" sid="_ps_particle_dynamite_sparks_part02">
+        <translate sid="translate">0 0.180287 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <instance_geometry url="#_ps_particle_dynamite_sparks_part0Shape2-lib">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="blinn1" target="#blinn1"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="_collider_cylinder_coll01" name="_collider_cylinder_coll01" sid="_collider_cylinder_coll01">
+        <translate sid="translate">0 0.025911 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <scale sid="scale">0.331133 1.564179 0.331133</scale>
+        <instance_geometry url="#_collider_cylinder_coll0Shape1-lib">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="blinn1" target="#blinn1"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="_sound_item_dynamite_loop_sound01" name="_sound_item_dynamite_loop_sound01" sid="_sound_item_dynamite_loop_sound01">
+        <translate sid="translate">0 0.158866 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <instance_geometry url="#_sound_item_dynamite_loop_sound0Shape1-lib">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="blinn1" target="#blinn1"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="dynamite1_group2" name="group2" sid="dynamite1_group2">
+        <translate sid="rotatePivot">0.000818 0.019981 0</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <translate sid="rotatePivotInverse">-0.000818 -0.019981 0</translate>
+        <translate sid="scalePivot">0.000818 0.019981 0</translate>
+        <translate sid="scalePivotInverse">-0.000818 -0.019981 0</translate>
+        <node id="dynamite1_group2_dynamite" name="dynamite" sid="dynamite1_group2_dynamite">
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <instance_geometry url="#dynamite1_group2_dynamite_dynamiteShape-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="dynamite1_lambert5" target="#dynamite1_lambert5"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+      </node>
+      <extra>
+        <technique profile="MAYA">
+          <start_time>0.041667</start_time>
+          <end_time>2.000000</end_time>
+        </technique>
+      </extra>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#DefaultScene"/>
+  </scene>
+</COLLADA>

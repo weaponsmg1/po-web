@@ -1,0 +1,45 @@
+<ENTITY>
+	<MAIN 
+		Name="item_chemical_C" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+
+	<SUBMESH
+		Name="polySurfaceShape3"
+		MaterialFile="item_chemical_C"		
+	/>
+
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Glass_Bottle"
+		Mass="0.9"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_Chemical"	
+		CastShadows = "true"
+		
+	/>
+	
+	<GAME
+		ImageFile ="inventory_Chemical_C.bmp"
+		NameCat="Items" NameEntry ="ChemicalC"
+		DescCat="Items" DescEntry ="ChemicalCDesc"
+		
+		ItemType = "Normal"
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_glass"
+	/>
+	
+</ENTITY>

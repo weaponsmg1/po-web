@@ -1,0 +1,35 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_ladder" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="12"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "3.5"
+		MaxLinearSpeed = "3.5"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "mine_ladder"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		PickAtPoint = "True"
+		RotateWithPlayer = "false"
+	/>
+	
+</ENTITY>

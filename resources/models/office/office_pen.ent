@@ -1,0 +1,35 @@
+<ENTITY>
+	<MAIN 
+		Name="office_pen" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "penShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Generic_Hard"
+		Mass="1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		MaxLinearSpeed = "8"
+		BlocksSound = "false"
+	/>
+	
+
+	
+	
+	
+	<GRAPHICS
+		ModelFile = "office_pen"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		
+	/>
+	
+</ENTITY>

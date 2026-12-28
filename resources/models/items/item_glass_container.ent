@@ -1,0 +1,38 @@
+<ENTITY>
+	<MAIN 
+		Name="item_glass_container" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+
+	<SUBMESH
+		Name="powderShape"
+		MaterialFile="item_glass_container"		
+	/>
+
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Glass"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_glass_container"	
+		CastShadows = "true"
+		
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

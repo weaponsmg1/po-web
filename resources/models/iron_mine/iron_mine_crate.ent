@@ -1,0 +1,35 @@
+<ENTITY>
+	<MAIN 
+		Name="iron_mine_crate" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		CollideCharacter = "true"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Metal_Furniture"
+		Mass="90"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.6"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "2"
+		MaxLinearSpeed = "2"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+		AutoDisableLinearThreshold = "0.01"
+		AutoDisableAngularThreshold = "0.01"
+		AutoDisableNumSteps = "10"
+	/>
+
+	<GRAPHICS
+		ModelFile = "iron_mine_crate.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Push"
+	/>
+	
+</ENTITY>

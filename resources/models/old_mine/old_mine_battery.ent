@@ -1,0 +1,33 @@
+<ENTITY>
+	<MAIN 
+		Name="old_mine_battery" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Electronics"
+		Mass="4"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		MaxAngularSpeed = "8"
+		MaxLinearSpeed = "8"
+		BlocksSound = "false"
+		ContinousCollision = "false"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_generator_battery"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+	/>
+	
+</ENTITY>

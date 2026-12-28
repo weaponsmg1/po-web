@@ -1,0 +1,122 @@
+<ENTITY>
+	<MAIN 
+		Name="door_mine_shaft_broken" 
+		Type="SwingDoor" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "partShape1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "7"
+		MaxLinearSpeed = "7"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+	<PHYSICS
+		SubName = "partShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "7"
+		MaxLinearSpeed = "7"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "partShape3"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Wood"
+		Mass="3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "7"
+		MaxLinearSpeed = "7"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "partShape4"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Wood"
+		Mass="3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "7"
+		MaxLinearSpeed = "7"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "partShape5"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Wood"
+		Mass="3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "7"
+		MaxLinearSpeed = "7"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "partShape6"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Wood"
+		Mass="3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "7"
+		MaxLinearSpeed = "7"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+	<PHYSICS
+		SubName = "mountShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0"
+		LinearDamping = "0"
+		MaxAngularSpeed = "0"
+		MaxLinearSpeed = "0"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "door_mine_shaft_broken"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+		
+		Disappear = "true"		
+		DisappearMaxTime = "6"
+		DisappearMinTime = "5"
+		DisappearMinDist = "0.1"	
+	/>
+	
+</ENTITY>

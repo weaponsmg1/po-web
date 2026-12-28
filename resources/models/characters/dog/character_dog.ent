@@ -1,0 +1,440 @@
+<ENTITY>
+	<MAIN 
+		Name="Dog" 
+		Type="Enemy" 
+		Subtype="Dog" 
+	/>
+		
+	<GRAPHICS
+		ModelFile = "character_dog_base.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		ShowDebug = "false"
+		
+		Disappear = "true"
+		DisappearMinTime = "2"
+		DisappearMaxTime = "3"
+		DisappearMinDistance  = "5"
+		DisappearPS = ""
+		DisappearSound  = ""
+		DisappearFreezesRagdoll = "true"
+		
+		CloseMusic = "penumbra_music_E1_D1"
+		CloseMusicPrio = "1"
+		CloseMusicStartDist = "22"
+		CloseMusicStopDist = "25"
+				
+		AttackMusic = "penumbra_music_E1_F1"
+		AttackMusicPrio = "1"
+		
+		MaxPushMass = "50"
+		PushForce = "180"
+		
+		MaxHealth = "70.0"
+		MaxSeeDist = "30.0"
+	
+		MaxForwardSpeed = "1.1"
+		Acceleration = "11.0"
+		Deacceleration = "16.0f"
+	
+		StoppedToWalkSpeed = "0.05"
+		WalkToStoppedSpeed = "0.02"
+		WalkToRunSpeed = "2.5"
+		RunToWalkSpeed = "2.2"
+		MoveAnimSpeedMul = "0.9"
+	
+		BodySize = "0.91 1.0 0.91"
+		BodyMass = "30"
+			
+		ModelOffset_Rot = "0 180 0"
+		ModelOffset_Pos = "0 -0.46 0.425"
+		
+		AlignToGroundNormal = "true"
+		
+		HitPS = "particle_blood_splat01"
+		
+		MinKnockDamage = "3.0"
+		CertainKnockDamage = "11.0"
+		
+		LengthBodyToAss = "1.5"
+		
+		IdleFOV = "165"
+		IdleFoundPlayerSound = "enemy_dog_angry"
+		IdleMinSeeChance = "0.3"
+		IdleMinHearVolume = "0.3"
+		IdleSound="enemy_dog_idle"
+		IdleSoundMinInteraval = "2"
+		IdleSoundMaxInteraval = "6"
+		IdleCallBackupChance = "0.35"
+		
+		InvestigateSound = "enemy_dog_investigate"
+		
+		AttentionSound = "enemy_dog_attention"
+		AttentionTime = "1.9"
+		AttentionMinDist = "2"
+			
+		HuntFOV = "270"
+		HuntSpeed = "5.5"
+		HuntForLostPlayerTime = "6.0"
+		HuntMinSeeChance = "0.2"
+		HuntMinHearVolume = "0.2"
+			
+		AttackDistance = "2.25"
+		AttackSpeed = "6.8"
+		AttackJumpTime = "0.0"
+		AttackDamageTime = "0.28"
+		AttackDamageSize = "1.25 0.75 1.4f"
+		AttackDamageRange = "1.0"
+		AttackMinDamage = "25"
+		AttackMaxDamage = "45"
+		AttackStartSound = "enemy_dog_attack"
+		AttackHitSound = "enemy_dog_bite"
+		AttackMinMass = "3"
+		AttackMaxMass = "28"
+		AttackMinImpulse = "2"
+		AttackMaxImpulse = "9"
+		AttackStrength = "3"
+		
+		BreakDoorAnimation = "BreakDoor"
+		BreakDoorSpeed = "2.2"
+		BreakDoorDamageTime = "0.7"
+		BreakDoorDamageSize = "0.75 0.75 1.4f"
+		BreakDoorDamageRange = "1.0"
+		BreakDoorMinDamage = "15.0"
+		BreakDoorMaxDamage = "25.0"
+		BreakDoorStartSound = "enemy_dog_angry"
+		BreakDoorHitSound = "enemy_dog_break_door"
+		BreakDoorMinMass = "3"
+		BreakDoorMaxMass = "28"
+		BreakDoorMinImpulse = "2"
+		BreakDoorMaxImpulse = "9"
+		BreakDoorStrength = "14"
+		BreakDoorRiseAtEnd = "true"
+		
+		KnockDownSound = "enemy_dog_hurt"
+		
+		DeathSound = "enemy_dog_die"
+		
+		FleePositionChance = "0.3"
+		FleePositionMaxTime = "5.0"
+		FleePositionMinDistance = "2.0"
+		FleePositionMaxDistance = "5.0"
+		FleeBackChance = "0.8"
+		FleeBackTime = "1.0"
+		FleeBackSpeed = "3.0"
+		
+		CallBackupAnimation = "Howl"
+		CallBackupSound = "enemy_dog_howl"
+		CallBackupRange = "30"
+		
+		EatFOV = "40"
+		EatMinSeeChance = "0.5"
+		EatMinHearVolume = "0.8"
+	/>
+	
+	<ANIMATIONS>
+		<Animation File="character_dog_backward.dae" Name="Backward" Speed="1.5" >
+			<Event Time="0.4" Type="PlaySound" Value="enemy_dog_step_lower"/>
+			<Event Time="2.2" Type="PlaySound" Value="enemy_dog_step_lower"/>
+			<Event Time="1" Type="PlaySound" Value="enemy_dog_angry_lower"/>
+		</Animation>
+		
+		<Animation File="character_dog_idle.dae"  Name="Idle" Speed="1.0" />
+				
+		<Animation File="character_dog_walk.dae" Name="Walk" Speed="2.5" >
+			<Event Time="0.2" Type="PlaySound" Value="enemy_dog_step_lower"/>
+			<Event Time="1.6" Type="PlaySound" Value="enemy_dog_step_lower"/>
+			<Event Time="2.9" Type="PlaySound" Value="enemy_dog_step_lower"/>
+		</Animation>
+				
+		<Animation File="character_dog_run.dae" Name="Run" Speed="2.0" >
+			<Event Time="0.2" Type="PlaySound" Value="enemy_dog_step"/>
+			<Event Time="1.2" Type="PlaySound" Value="enemy_dog_step"/>
+			<Event Time="2.2" Type="PlaySound" Value="enemy_dog_step"/>
+		</Animation>
+		
+		<Animation File="character_dog_eat.dae" Name="Eating" Speed="1.0" >
+			<Event Time="0.1" Type="PlaySound" Value="enemy_dog_eat"/>
+			<Event Time="0.8" Type="PlaySound" Value="enemy_dog_eat"/>
+			<Event Time="1.9" Type="PlaySound" Value="enemy_dog_eat"/>
+		</Animation>
+		
+		<Animation File="character_dog_attack01.dae" Name="Attack" Speed="2.0" />
+		<Animation File="character_dog_rise_right.dae" Name="RiseRight" Speed="3" />
+		<Animation File="character_dog_rise_left.dae" Name="RiseLeft" Speed="3" />
+		<Animation File="character_dog_breakdoor.dae" Name="BreakDoor" Speed="1.5" />
+		<Animation File="character_dog_howl.dae" Name="Howl" Speed="1.5" />
+		
+		<Animation File="character_dog_attack_low.dae" Name="AttackLow" Speed="2.5" />
+		<Animation File="character_dog_angry.dae" Name="Angry" Speed="2.0" />
+
+	</ANIMATIONS>
+	
+	
+	<PHYSICS
+		SubName = "Hips"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="4"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "Spine2"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="4"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	<PHYSICS
+		SubName = "LeftArm"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="4"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	<PHYSICS
+		SubName = "LeftForeArm"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="4"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "RightArm"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="4"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "RightForeArm"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="4"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "Neck"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "Tail"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="0.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "RightUpLeg"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "RightLeg"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="0.8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "RightFoot"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="0.6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "LeftUpLeg"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "LeftLeg"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="0.8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "LeftFoot"
+		CollideCharacter = "false"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Flesh"
+		Mass="0.6"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.5"
+		LinearDamping = "0.5"
+		MaxAngularSpeed = "4"
+		MaxLinearSpeed = "4"
+		BlocksSound = "false"
+		ContinuousCollision = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+</ENTITY>

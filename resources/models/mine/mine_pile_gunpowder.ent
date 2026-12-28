@@ -1,0 +1,31 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_pile_gunpowder" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "false"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Dirt"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "mine_pile_gunpowder"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

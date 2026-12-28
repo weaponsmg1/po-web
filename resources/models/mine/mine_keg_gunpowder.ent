@@ -1,0 +1,51 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_keg_gunpowder" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Special_Powder_Keg"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.3"
+		LinearDamping = "0.15"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "mine_keg_gunpowder"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+		
+		Health = "25"
+		Toughness = "6"
+		
+		Breakable = "true"
+		BreakSound = "break_wooden_barrel"
+		BreakEntity = "mine_keg_gunpowder_broken.ent"
+		BreakPS = "particle_expl_dust"
+		BreakImpulse = "250"
+		BreakPlayerImpulse = "9000"
+		BreakNormalSpeed = "1"
+		BreakCenterForce = "200"
+		
+		BreakExplosion = "false"
+		BreakExpl_Radius = "5"
+		BreakExpl_MinDamage = "0"
+		BreakExpl_MaxDamage = "9"
+		BreakExpl_MinForce = "500"
+		BreakExpl_MaxForce = "4800"
+		BreakExpl_MaxImpulse = "2000"
+		BreakExpl_MinMass = "0"
+	/>
+	
+</ENTITY>

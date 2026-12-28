@@ -1,0 +1,84 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_barrel_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+
+
+	
+	<PHYSICS
+		SubName = "pieceShape1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="1.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+	<PHYSICS
+		SubName = "pieceShape4"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="1.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+	<PHYSICS
+		SubName = "pieceShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="1.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+	<PHYSICS
+		SubName = "pieceShape3"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Wood_Box"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+	
+
+
+		
+	<GRAPHICS
+		ModelFile = "mine_barrel_broken.dae"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		
+		Disappear = "true"		
+		DisappearMaxTime = "5"
+		DisappearMinTime = "4"
+		DisappearMinDist = "1.6"
+	/>
+	
+</ENTITY>

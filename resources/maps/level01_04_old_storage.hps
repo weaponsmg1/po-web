@@ -1,0 +1,678 @@
+//////////////////////
+//START ROCKS IN BOX//
+void DuringRock1(string asParent, string asChild)
+{
+	AddBodyForce("largebox","world",0,-10,0);
+}
+void DuringRock2(string asParent, string asChild)
+{
+	AddBodyForce("largebox","world",0,-10,0);
+}
+void DuringRock3(string asParent, string asChild)
+{
+	AddBodyForce("largebox","world",0,-10,0);
+}
+//START ROCKS IN BOX//
+//////////////////////
+
+
+///////////////
+//START ZIPPO//
+void PickZippo(string asItem)
+{
+	AddMessageTrans("01_04_old_storage", "EventPickZippo");
+
+	SetGlobalVar("HasPickedZippo", 1);
+}
+
+//STOP ZIPPO//
+//////////////
+
+/////////////////////
+//START LIGHTER GAS//
+void PickLighterGas(string asItem)
+{
+	SetGameEntityActive("startkill",true);
+	
+	SetLocalVar("monster", 1);
+}
+
+//STOP LIGHTER GAS//
+////////////////////
+
+
+/////////////////////
+//START LOCKED DOOR//
+void LockedDoorInteract01(string asEntity)
+{	
+	if(GetLocalVar("doortext") == 0)
+	{
+		CreateTimer("LockedDelay1", 0.7f, "LockedDelay01",false);
+	
+		PlayGuiSound("interact_closed_door_old", 0.3f);
+	}
+	
+	CreateTimer("LockedDelay2", 0.1f, "LockedDelay02",false);
+}
+void LockedDelay01(string asTimer)
+{
+	AddSubTitleTrans("01_04_old_storage", "EventLockedDoor01", 6.5f);
+	
+	SetLocalVar("doortext", 1);
+	
+	AddNotebookTask("01_04_door_with_voice", "PersonalNotes", "01_04_door_with_voice");
+
+	DestroyTimer("LockedDelay1");
+}
+void LockedDelay02(string asEntity)
+{	
+	PlaySoundEntity("react1",false);
+	
+	DestroyTimer("LockedDelay2");	
+}
+//STOP LOCKED DOOR//
+////////////////////
+
+
+////////////////////
+//START DEATH DOOR//
+void DeathDoorInteract01(string asEntity)
+{
+	CreateTimer("DeathDelay1", 0.1f, "DeathDelay01",false);
+	
+	PlayGuiSound("interact_closed_door_old", 0.4f);
+	
+	RemoveEntityCallback("PlayerInteract","deathdoor");
+}
+void DeathDelay01(string asTimer)
+{
+	AddSubTitleTrans("01_04_old_storage", "EventDeathDoor01", 2.9f);
+	
+	DestroyTimer("DeathDelay1");
+}
+//STOP DEATH DOOR//
+///////////////////
+
+
+///////////////////
+//START WIRE DOOR//
+void WireDoorInteract01(string asEntity)
+{
+	CreateTimer("WireDelay1", 0.3f, "WireDelay01",false);
+	
+	RemoveEntityCallback("PlayerInteract","wiredoor");
+}
+void WireDelay01(string asTimer)
+{
+	AddSubTitleTrans("01_04_old_storage", "EventWireDoor01", 3.6f);
+	
+	DestroyTimer("WireDelay1");
+}
+void LockBreak01(string asEntity)
+{
+	SetDoorLocked("wiredoor", false);
+	
+	SetGameEntityDescriptionOnceTrans("wiredoor","","");
+	
+	RemoveEntityCallback("PlayerInteract","wiredoor");
+}
+//STOP WIRE DOOR//
+//////////////////
+
+
+///////////////////////
+//START MONSTER EVENT//
+void StartKill01(string asParent, string asChild)
+{
+	SetPlayerActive(false);		
+	SetWideScreenActive(true);
+	StartPlayerLookAt("look3",1.2f, 1.2f);
+	
+	PlaySoundEntity("kill1",false);
+	FadeInSoundEntity("killrumble", 1);
+	
+	StopSoundEntity("react1",false);
+	StopSoundEntity("mumble1",false);
+	
+	SetDoorLocked("lockeddoor", false);
+	SetDoorLocked("hatchdoor", true);
+	SetDoorLocked("deathdoor", false);
+	
+	AddBodyImpulse("lockeddoor_doorShape","world",0,0,-6);
+	AddBodyImpulse("hatchdoor_doorShape","world",0.1f,0,0);
+	AddBodyImpulse("deathdoor_minedoorShape","world",2.5f,0,0);
+	
+	//AddEntityCallback("PlayerInteract","deathdoor","DeathDoorInteract01");
+	
+	//SetGameEntityDescriptionOnceTrans("deathdoor","01_04_old_storage","DescDeathDoor");
+	
+	RemoveEntityCallback("PlayerInteract","lockeddoor");
+	RemoveEntityCallback("PlayerInteract","deathdoor");
+	
+	SetGameEntityActive("startkill",false);
+	SetGameEntityActive("trail1",true);
+	
+	CreateTimer("MonsterSound1", 7.1f, "MonsterSound01",false);
+	CreateTimer("Shake1", 3.5f, "Shake01",false);
+	CreateTimer("LockDoor1", 12, "LockDoor01",false);
+	
+	SetLocalVar("monstertext", 1);
+}
+void Shake01(string asTimer)
+{
+	StartScreenShake(0.01f, 2,0,0);
+	
+	StartPlayerLookAt("look1",0.8, 0.7f);	
+	
+	CreateTimer("Shake2", 2, "Shake02",false);
+	
+	DestroyTimer("Shake1");
+}
+void Shake02(string asTimer)
+{
+	StartScreenShake(0.03f, 1,0,0);
+	
+	FadeOutSoundEntity("killrumble", 0.5f);
+	
+	CreateParticleSystem("dust1", "particle_dust_large", "dust1",1,1,1);
+	
+	CreateTimer("Shake3", 1, "Shake03",false);
+	
+	DestroyTimer("Shake2");
+}
+void Shake03(string asTimer)
+{
+	StartScreenShake(0.01f, 2,0,0);
+	
+	DestroyTimer("Shake3");
+}
+void MonsterSound01(string asTimer)
+{
+	PlaySoundEntity("drag1",false);
+	
+	StartPlayerLookAt("look2",0.8, 0.7f);		
+		
+	CreateParticleSystem("dust2", "particle_dust_small", "dust2",1,1,1);
+	
+	CreateTimer("MonsterSound2", 1.9f, "MonsterSound02",false);
+	
+	DestroyTimer("MonsterSound1");
+}
+void MonsterSound02(string asTimer)
+{
+	PlaySoundEntity("drag2",false);
+	
+	CreateParticleSystem("dust3", "particle_dust_small", "dust3",1,1,1);
+	
+	CreateTimer("MonsterSound3", 2.2f, "MonsterSound03",false);
+	
+	SetWideScreenActive(false);
+	StopPlayerLookAt();			
+	SetPlayerActive(true);			
+	
+	DestroyTimer("MonsterSound2");
+}
+void MonsterSound03(string asTimer)
+{
+	PlaySoundEntity("drag3",false);
+	
+	FadeInSoundEntity("door1", 0.7f);
+	
+	CreateParticleSystem("dust4", "particle_dust_small", "dust4",1,1,1);
+	
+	CreateTimer("MonsterSound4", 1.5f, "MonsterSound04",false);
+	
+	DestroyTimer("MonsterSound3");
+}
+void MonsterSound04(string asTimer)
+{
+	FadeOutSoundEntity("door1", 0.95f);
+	
+	DestroyTimer("MonsterSound4");
+}
+void LockDoor01(string asTimer)
+{
+	SetDoorLocked("hatchdoor", false);
+	
+	DestroyTimer("LockDoor1");
+}
+void PlayerLeaveMonster01(string asParent, string asChild)
+{
+	if(GetLocalVar("monstertext") == 1)
+	{
+		AddSubTitleTrans("01_04_old_storage", "EventMonsterBlood", 8.5f);
+		
+		SetLocalVar("monstertext", 0);
+		
+		PlayGameMusic("penumbra_music_E1_C5", 1,0.1f,false, 7);
+		
+		RemoveNotebookTask("01_04_door_with_voice");
+	}
+}
+//STOP MONSTER EVENT//
+//////////////////////
+
+
+/////////////////////
+//START STEAM AREAS//
+//-- Warning message
+void EnterSteamWarning01(string asParent, string asChild)
+{
+	AddSubTitleTrans("01_04_old_storage", "WarningSteam", 4.5f);
+	
+	RemoveEntityCollideCallback("Enter","Player","steamwarning");
+}
+//-- Gives player damage during steam release
+void SteamArea01(string asParent, string asChild)
+{
+	if(GetLocalVar("steamcheck") == 0)
+		GivePlayerDamage(2.3f, "BloodSplash");
+}
+void SteamArea02(string asParent, string asChild)
+{
+	if(GetLocalVar("steamcheck") == 0)
+		GivePlayerDamage(2.3f, "BloodSplash");
+}
+void SteamArea03(string asParent, string asChild)
+{
+	if(GetLocalVar("steamcheck") == 0)
+		GivePlayerDamage(2.3f, "BloodSplash");
+}
+//-- Particle Loops
+void SteamOn01(string asTimer)
+{
+	if(GetLocalVar("steamcheck") == 0)
+	{
+		SetGameEntityActive("steam1",true);
+		CreateParticleSystem("steamps1", "particle_steam", "steamps1",1,1,1);
+		FadeInSoundEntity("steamsound1", 1.2f);
+		
+		CreateTimer("Steam11", 1.1f, "SteamOff01",false);
+		DestroyTimer("Steam1");
+	}
+}
+void SteamOff01(string asTimer)
+{
+	if(GetLocalVar("steamcheck") == 0)
+	{
+		SetGameEntityActive("steam1",false);
+		KillParticleSystem("steamps1");
+		FadeOutSoundEntity("steamsound1", 2.2f);
+		
+		CreateTimer("Steam1", 1.8f, "SteamOn01",false);
+		DestroyTimer("Steam11");
+	}
+}
+void SteamOn02(string asTimer)
+{
+	if(GetLocalVar("steamcheck") == 0)
+	{
+		SetGameEntityActive("steam2",true);
+		CreateParticleSystem("steamps2", "particle_steam", "steamps2",1,1,1);
+		FadeInSoundEntity("steamsound2", 1.2f);
+		
+		CreateTimer("Steam22", 1.6f, "SteamOff02",false);
+		DestroyTimer("Steam2");
+	}
+}
+void SteamOff02(string asTimer)
+{
+	if(GetLocalVar("steamcheck") == 0)
+	{
+		SetGameEntityActive("steam2",false);
+		KillParticleSystem("steamps2");
+		FadeOutSoundEntity("steamsound2", 2.2f);
+		
+		CreateTimer("Steam2", 1.8f, "SteamOn02",false);
+		DestroyTimer("Steam22");
+	}
+}
+void SteamOn03(string asTimer)
+{
+	if(GetLocalVar("steamcheck") == 0)
+	{
+		SetGameEntityActive("steam3",true);
+		CreateParticleSystem("steamps3", "particle_steam", "steamps3",1,1,1);
+		FadeInSoundEntity("steamsound3", 1.2f);
+		
+		CreateTimer("Steam33", 2.2f, "SteamOff03",false);
+		DestroyTimer("Steam3");
+	}
+}
+void SteamOff03(string asTimer)
+{
+	if(GetLocalVar("steamcheck") == 0)
+	{
+		SetGameEntityActive("steam3",false);
+		KillParticleSystem("steamps3");
+		FadeOutSoundEntity("steamsound3", 2.2f);
+		
+		CreateTimer("Steam3", 1.8f, "SteamOn03",false);
+		DestroyTimer("Steam33");
+	}
+}
+//-- Rumble effect
+void EnterRumbleArea01(string asParent, string asChild)
+{
+	FadeInSoundEntity("ambrumb1", 1.2f);	
+}
+void DuringRumbleArea01(string asParent, string asChild)
+{
+	StartScreenShake(0.03f, 3,0,0);
+}
+void LeaveRumbleArea01(string asParent, string asChild)
+{
+	FadeOutSoundEntity("ambrumb1", 0.3f);
+	
+	SetGameEntityActive("rumblearea",false);
+}
+//STOP STEAM AREAS//
+////////////////////
+
+/////////////////////
+//START TURN VALVE//
+void OnValveMax(string asJoint)
+{
+	//AddSubTitle("laOn", 0.5f);
+	
+	SetGameEntityDescriptionOnceTrans("valve1","","");
+				
+	SetLocalVar("steamcheck",1);
+	
+	FadeOutSoundEntity("flow1", 2.4f);
+	StopSoundEntity("flow2",false);
+	StopSoundEntity("steamsound1",false);
+	StopSoundEntity("steamsound2",false);
+	StopSoundEntity("steamsound3",false);
+	
+	KillParticleSystem("steamps1");
+	KillParticleSystem("steamps2");
+	KillParticleSystem("steamps3");
+	SetGameEntityActive("steam1",false);
+	SetGameEntityActive("steam2",false);
+	SetGameEntityActive("steam3",false);
+	for(int i=1;i<=3;i++)
+		RemoveEntityCollideCallback("During","rock"+i,"boxarea");
+		
+	SetJointCallback("valve1_joint1","OnMax", "");
+	SetJointProperty("valve1_joint1","MinLimit",160);
+}
+
+//STOP TURN VALVE//
+////////////////////
+
+
+/////////////////////
+//START AUTO SAVE01//
+void OnAutoSave01(string asParent, string asChild)
+{
+	RemoveEntityCollideCallback("Enter","Player","autosave01");
+	AutoSave();	
+}
+//STOP AUTO SAVE01//
+////////////////////
+
+
+////////////////////////
+//START FENCE INTERACT//
+void FenceInteract01(string asEntity)
+{
+	PlaySoundEntity("fences1",false);	
+}
+void FenceInteract02(string asEntity)
+{
+	PlaySoundEntity("fences2",false);	
+}
+//STOP FENCE INTERACT//
+///////////////////////
+
+
+//////////////////////
+//START LADDER CLIMB//
+void OnAttach(string asArea, string asBody)
+{
+	if(StringContains(asBody, "ladder"))
+	{
+		AllowAttachment();
+		
+		SetGameEntityActive("ladder01",true);	
+	}
+}	
+
+//STOP LADDER CLIMB//
+/////////////////////
+
+
+//////////////////////
+//START SPIDER SCARE//
+void EnterSpider01(string asParent, string asChild)
+{
+	SetGameEntityActive("spider1",true);
+	
+	AddEnemyPatrolNode("spider1","n1",0,"");
+	
+	SetGameEntityActive("startspider",false);
+	
+	CreateTimer("spidersound1", 1.3f, "SpiderSound01",false);
+	CreateTimer("spidermess1", 2, "SpiderMessage01",false);	
+}
+void StopSpider01(string asParent, string asChild)
+{
+	SetGameEntityActive("spider1",false);
+	
+	SetGameEntityActive("stopspider",false);
+}
+void SpiderSound01(string asTimer)
+{
+	PlayGuiSound("horror_spider_thump", 0.9);
+}
+void SpiderMessage01(string asTimer)
+{
+	AddSubTitleTrans("01_04_old_storage", "EventSpiderRun", 3.5f);
+	
+	PlayGameMusic("penumbra_music_E1_A1",0.7,0.1,true,0);
+	
+	SetLocalVar("SpiderSeen", 1);
+}
+//STOP SPIDER SCARE//
+/////////////////////
+
+
+///////////////////////
+//START WHISPER EVENT//
+void StartWhisper01(string asParent, string asChild)
+{
+	PlayGuiSound("horror_2_whisper_storage", 0.65f);
+	
+	RemoveEntityCollideCallback("Enter","Player","startwhisper");
+}
+//STOP WHISPER EVENT//
+//////////////////////
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	//---- MAP INIT ------------
+	SetMapGameNameTrans("SaveNames","level01_04_old_storage");
+	
+	
+	//---- AREA INIT ------------
+	AddEntityCollideCallback("Enter","Player","startwhisper","StartWhisper01");
+	AddEntityCollideCallback("Enter","Player","ladderarea3","EnterLadder01");
+	AddEntityCollideCallback("Enter","Player","startkill","StartKill01");
+	for(int i=1;i<=3;i++)
+		AddEntityCollideCallback("During","Player","steam"+i,"SteamArea0"+i);
+	AddEntityCollideCallback("Enter","Player","rumblearea","EnterRumbleArea01");
+	AddEntityCollideCallback("Enter","Player","steamwarning","EnterSteamWarning01");
+	AddEntityCollideCallback("During","Player","rumblearea","DuringRumbleArea01");
+	AddEntityCollideCallback("Leave","Player","rumblearea","LeaveRumbleArea01");
+	AddEntityCollideCallback("Leave","Player","horrorarea","PlayerLeaveMonster01");
+	AddEntityCollideCallback("Enter","woodhatch","ladderarea2","EnterHatch01");
+	AddEntityCollideCallback("Leave","woodhatch","ladderarea2","LeaveHatch01");
+	for(int i=1;i<=3;i++)
+		AddEntityCollideCallback("During","rock"+i,"boxarea","DuringRock"+i);
+	AddEntityCollideCallback("Enter","Player","autosave01","OnAutoSave01");
+	AddEntityCollideCallback("Enter","Player","startspider","EnterSpider01");
+	AddEntityCollideCallback("Enter","spider1","stopspider","StopSpider01");
+	
+	SetAreaCustomIcon("fence1", "Active");
+	SetAreaCustomIcon("fence2", "Active");
+	
+	SetupStickArea("stick1", 		//Name of the area
+			false, 			//If it is possible to detach the object
+			true, true,		//If the body should 1) moved 2)rotaed into place.
+			true,			//If the centre must be in the area
+			0,			//Time for setting pose, 0 = instant.
+			"ladder_default_attach",
+			"ladder_default_detach",	//Attach and Detach Sound
+			"",
+			"", 			//Attach and Detach particle system
+			"OnAttach",
+			"");		//Attach and Detach callback function
+			
+			
+	//---- AUDIO INIT ------------
+	StopSoundEntity("react1",false);
+	StopSoundEntity("kill1",false);
+	StopSoundEntity("drag1",false);
+	StopSoundEntity("drag2",false);
+	StopSoundEntity("drag3",false);
+	StopSoundEntity("door1",false);
+	StopSoundEntity("ambrumb1",false);
+	StopSoundEntity("killrumble",false);
+	StopSoundEntity("lastrumble",false);
+	
+	
+	//---- ENTITY INIT ------------
+	SetDoorLocked("lockeddoor", true);
+	SetDoorLocked("wiredoor", true);
+	SetDoorLocked("deathdoor", true);
+	
+	SetGameEntityActive("startkill",false);
+	SetGameEntityActive("trail1",false);
+	//SetGameEntityActive("rock4",false);
+	//SetGameEntityActive("rock5",false);
+	//SetGameEntityActive("rock6",false);
+	SetGameEntityActive("ladderarea",false);
+	
+	SetGameEntityActive("ladder01",false);
+	
+	SetGameEntityActive("spider1",false);
+	
+	
+	//---- INTERACT INIT ------------
+	AddEntityCallback("PlayerInteract","ladderarea","InteractLadder01");
+	AddEntityCallback("PlayerInteract","lockeddoor","LockedDoorInteract01");
+	AddEntityCallback("PlayerInteract","wiredoor","WireDoorInteract01");
+	AddEntityCallback("PlayerInteract","deathdoor","DeathDoorInteract01");
+	AddEntityCallback("PlayerInteract","fence1","FenceInteract01");
+	AddEntityCallback("PlayerInteract","fence2","FenceInteract02");
+
+	AddPickupCallback("zippo", "PickZippo");
+	AddPickupCallback("lightergas1", "PickLighterGas");
+	
+	AddEntityCallback("OnBreak","lock","LockBreak01");
+	
+	SetJointCallback("valve1_joint1","OnMax", "OnValveMax");
+	
+	SetLampLit("plamp1",false,false);
+		
+	
+	//---- LEVEL INIT ------------
+	SetAmbientColor(0.1,0.1,0.1);
+				
+			
+	//---- LINK INIT ------------
+	SetupLink(	"link01", //Link name
+			"level01_03_shafts.dae", //New map
+			"link04", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+
+
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("valve1","01_04_old_storage","DescValve");
+	SetGameEntityDescriptionOnceTrans("tunneldesc","01_04_old_storage","DescTunnel");
+	SetGameEntityDescriptionOnceTrans("largebox","01_04_old_storage","DescLargeBox");
+	SetGameEntityDescriptionOnceTrans("desctoolshelf","01_04_old_storage","DescToolShelf");
+	SetGameEntityDescriptionOnceTrans("descpaintshelf1","01_04_old_storage","DescPaintShelf");
+	SetGameEntityDescriptionOnceTrans("descpaperpile","01_04_old_storage","DescPaperPile");
+	SetGameEntityDescriptionOnceTrans("descpaint","01_04_old_storage","DescPaint");
+	SetGameEntityDescriptionOnceTrans("woodlock1","01_04_old_storage","DescWoodLocker");
+	SetGameEntityDescriptionOnceTrans("wiredoor","01_04_old_storage","DescWireDoor");
+	SetGameEntityDescriptionOnceTrans("coffin1","01_04_old_storage","DescCoffin");
+	SetGameEntityDescriptionOnceTrans("webdesc","01_04_old_storage","DescWeb");
+	SetGameEntityDescriptionOnceTrans("woodhatch","01_04_old_storage","DescWoodHatch");
+	SetGameEntityDescriptionOnceTrans("hookdesc","01_04_old_storage","DescHooks");
+	SetGameEntityDescriptionOnceTrans("descpaintshelf2","01_04_old_storage","DescPaintShelf02");
+	SetGameEntityDescriptionOnceTrans("descpaintshelf3","01_04_old_storage","DescPaintShelf03");
+	SetGameEntityDescriptionOnceTrans("descbags","01_04_old_storage","DescBags01");
+	SetGameEntityDescriptionOnceTrans("deschole","01_04_old_storage","DescHole01");
+	
+	SetGameEntityDescriptionOnceTrans("desccarvinglighter","01_04_old_storage","DescCarvLighter");
+	SetGameEntityDescriptionOnceTrans("desccarvingsad","01_04_old_storage","DescCarvSad");
+	SetGameEntityDescriptionOnceTrans("desccarvingtrap","01_04_old_storage","DescCarvTrap");
+	SetGameEntityDescriptionOnceTrans("desccarvingevil","01_04_old_storage","DescCarvEvil");
+	SetGameEntityDescriptionOnceTrans("desccarvinghappy","01_04_old_storage","DescCarvHappy");
+	
+	SetGameEntityDescriptionOnceTrans("tonguethe","01_04_old_storage","DescTongue");
+	
+	SetGameEntityDescriptionOnceTrans("descspider","01_04_old_storage","DescSpider");
+	SetGameEntityDescriptionOnceTrans("descdog","01_04_old_storage","DescDog");
+	SetGameEntityDescriptionOnceTrans("descegg","01_04_old_storage","DescEgg");
+	SetGameEntityDescriptionOnceTrans("descnails","01_04_old_storage","DescNails");
+	//SetGameEntityDescriptionOnceTrans("shoe01","01_04_old_storage","DescShoes");
+	//SetGameEntityDescriptionOnceTrans("shoe02","01_04_old_storage","DescShoes");
+	
+	
+	//---- TIMER INIT ------------
+	//These initiate the loops for steam
+	CreateTimer("Steam1", 0.5f, "SteamOn01",false);
+	CreateTimer("Steam2", 1, "SteamOn02",false);
+	CreateTimer("Steam3", 1.5f, "SteamOn03",false);
+	
+	
+	//---- VARIABLE INIT ------------
+	CreateLocalVar("ladder",0);		//to switch between up and down on ladder
+	CreateLocalVar("rock", 0);		//area that makes rock add force to box
+	CreateLocalVar("doortext", 0);		//to show text message on the first interact on locked door
+	CreateLocalVar("monstertext", 0);	//message when coming back up after monster attack
+	CreateLocalVar("steamcheck", 0);	//Give damage if steam on
+	CreateLocalVar("valvecount", 0);	//Count length of valve turn
+	CreateLocalVar("monster", 0);		//Do the big monster attack!
+	CreateLocalVar("autosave1", 0);		//Autosave 01
+	CreateLocalVar("ladderattach", 0);	//If ladder is attached this enabled the links
+	CreateLocalVar("SpiderSeen", 0);	//Play ambient music on entrance if spider event true
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	if(GetLocalVar("SpiderSeen") == 0)
+		StopGameMusic(0.1f, 0);
+	
+	if(GetLocalVar("SpiderSeen") == 1)
+		PlayGameMusic("penumbra_music_E1_A1",0.7,0.1,true,0);
+	
+	PreloadSound("horror_2_whisper_storage");
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{		
+}
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is unloaded */
+void OnExit()
+{
+	/*Incase player leaves before rumble timer activated fade out.*/
+	StopSoundEntity("lastrumble",false);
+}

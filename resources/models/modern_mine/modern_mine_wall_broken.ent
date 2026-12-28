@@ -1,0 +1,122 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_wall_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "pieceShape1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Rock"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+	/>
+	
+	<PHYSICS
+		SubName = "pieceShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Rock"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+	/>
+	<PHYSICS
+		SubName = "pieceShape3"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Rock"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+	/>
+
+	<PHYSICS
+		SubName = "pieceShape5"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Rock"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+	/>
+
+
+
+
+	<PHYSICS
+		SubName = "pieceShape6"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Rock"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+	/>
+
+	<PHYSICS
+		SubName = "pieceShape7"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Rock"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+	/>
+	
+	<PHYSICS
+		SubName = "pieceShape8"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Rock"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "modern_mine_wall_broken"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+		
+		Disappear = "true"		
+		DisappearMaxTime = "6"
+		DisappearMinTime = "3"
+		DisappearMinDist = "0"	
+	/>
+	
+</ENTITY>

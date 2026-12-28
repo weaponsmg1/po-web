@@ -1,0 +1,138 @@
+<ENTITY>
+	<MAIN 
+		Name="iron_mine_vertical_door" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "doorShape"
+		Collides = "true"
+		HasPhysics = "true"
+		HasGravity = "false"
+		Material="Metal_Heavy"
+		Mass="800"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0"
+		LinearDamping = "0"
+		MaxAngularSpeed = "0.001"
+		MaxLinearSpeed = "0.001"
+		BlocksSound = "true"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "iron_mine_vertical_door"	
+		CastShadows = "true"	
+	/>
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.3"
+		MinLimit_MaxSpeed = "3"
+		
+		MoveSound = ""
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+	>	
+	<Controller
+			Name = "up"
+			Active = "false"
+			
+			Type = "Pid"
+			A= "10" B="2" C="5"
+			IntegralSize = "20"
+			 
+			Input = "LinearSpeed"
+			InputAxis = "X"
+			DestValue = "1"
+			
+			Output = "Force"
+			OutputAxis = "Y"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+		/>
+	<Controller
+			Name = "slowup"
+			Active = "false"
+			
+			Type = "Pid"
+			A= "10" B="2" C="5"
+			IntegralSize = "20"
+			 
+			Input = "LinearSpeed"
+			InputAxis = "X"
+			DestValue = "0.51"
+			
+			Output = "Force"
+			OutputAxis = "Y"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+		/>
+	<Controller
+			Name = "veryslowup"
+			Active = "false"
+			
+			Type = "Pid"
+			A= "10" B="2" C="5"
+			IntegralSize = "20"
+			 
+			Input = "LinearSpeed"
+			InputAxis = "X"
+			DestValue = "0.08"
+			
+			Output = "Force"
+			OutputAxis = "Y"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+		/>
+	<Controller
+			Name = "down"
+			Active = "false"
+			
+			Type = "Pid"
+			A= "10" B="2" C="5"
+			IntegralSize = "20"
+			 
+			Input = "LinearSpeed"
+			InputAxis = "X"
+			DestValue = "-0.5"
+			
+			Output = "Force"
+			OutputAxis = "Y"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"	
+		/>
+	<Controller
+			Name = "still"
+			Active = "false"
+			
+			Type = "Pid"
+			A= "10" B="2" C="5"
+			IntegralSize = "20"
+			 
+			Input = "LinearSpeed"
+			InputAxis = "X"
+			DestValue = "0"
+			
+			Output = "Force"
+			OutputAxis = "Y"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"	
+		/>
+	</JOINT>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

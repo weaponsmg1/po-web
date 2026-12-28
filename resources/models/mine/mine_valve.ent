@@ -1,0 +1,97 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_valve" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "mountShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxAngularSpeed = "0.1"
+		MaxLinearSpeed = "0.1"
+		BlocksSound = "false"
+	/>
+	
+	<PHYSICS
+		SubName = "valveShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="12"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxAngularSpeed = "0.05"
+		MaxLinearSpeed = "0.05"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+		HasGravity = "false"
+	/>
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.3"
+		MinLimit_MaxSpeed = "3"
+		
+		MoveSound = "interact_move_valve"
+		MoveType = "Angular"
+		
+		MinMoveSpeed = "0.02"
+		MinMoveFreq = "0.1"
+		MinMoveVolume = "0.2"
+		MinMoveFreqSpeed = "0.03"
+		
+		MaxMoveSpeed = "0.05"
+		MaxMoveFreq = "0.5"
+		MaxMoveVolume = "0.6"
+		MaxMoveFreqSpeed = "0.04"
+				
+		MiddleMoveSpeed = "0.03"
+		MiddleMoveVolume = "0.8"
+	>
+		<Controller
+			Name = "slowdown"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "8" B="4" C="0"
+			IntegralSize = "40"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "X"
+			DestValue = "0"
+			
+			Output = "Torque"
+			OutputAxis = "X"
+			MaxOutput = "0"
+			MulMassWithOutput = "false"
+			LogInfo = "false"
+		/>
+	</JOINT>
+	
+	<GRAPHICS
+		ModelFile = "mine_valve"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Move"
+		
+		
+		HapticTorqueMul = "100"
+	/>
+	
+</ENTITY>

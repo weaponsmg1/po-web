@@ -1,0 +1,28 @@
+<ENTITY>
+	<MAIN 
+		Name="boat_lock_static" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "boat_lock"	
+		CastShadows = "true"	
+	/>	
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

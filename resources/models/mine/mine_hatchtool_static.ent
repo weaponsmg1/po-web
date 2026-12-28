@@ -1,0 +1,91 @@
+<ENTITY>
+	<MAIN 
+		Name="mine_hatchtool" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "holderShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		BlocksSound = "false"
+		CollideCharacter = "true"
+	/>
+	<PHYSICS
+		SubName = "holeShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		MaxAngularSpeed = "2"
+		MaxLinearSpeed = "2"
+		BlocksSound = "false"
+		CollideCharacter = "true"
+	/>
+
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = "metal_hatch_large_max"
+		MaxLimit_MinSpeed = "0.1"
+		MaxLimit_MaxSpeed = "2"
+		
+		MinLimit_Sound = "metal_hatch_large_min"
+		MinLimit_MinSpeed = "0.1"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = "open_metal_hatch"
+		MinMoveSpeed = "0.1"
+		MaxMoveSpeed = "1.8"
+			
+		MinMoveFreq = "0.90"
+		MinMoveVolume = "0.1"
+		MinMoveFreqSpeed = "0.4"
+		
+		MaxMoveFreq = "1.1"
+		MaxMoveVolume = "0.7"
+		MaxMoveFreqSpeed = "1"
+				
+		MiddleMoveSpeed = "0.7"
+		MiddleMoveVolume = "0.4"
+	>
+		<Controller
+			Name = "slowdown"
+			Active = "true"
+			
+			Type = "Pid"
+			A= "5" B="1" C="0"
+			IntegralSize = "20"
+			 
+			Input = "AngularSpeed"
+			InputAxis = "Y"
+			DestValue = "0"
+			
+			Output = "Torque"
+			OutputAxis = "Y"
+			MaxOutput = "0"
+			MulMassWithOutput = "false"
+			LogInfo = "false"
+		/>
+	</JOINT>
+
+	
+	<GRAPHICS
+		ModelFile = "mine_hatchtool_static.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"	
+	/>
+	
+</ENTITY>

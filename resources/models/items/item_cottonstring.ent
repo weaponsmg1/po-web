@@ -1,0 +1,33 @@
+<ENTITY>
+	<MAIN 
+		Name="item_cottonstring" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Generic_Soft"
+		Mass="1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	<GAME
+		ImageFile ="inventory_cottonstring.bmp"
+		NameCat="Items" NameEntry ="CottonString"
+		DescCat="Items" DescEntry ="CottonStringDesc"
+		
+		ItemType = "Normal"
+		
+		CanBeDropped="false"
+		
+		PickUpSound = "pick_generic_small"
+	/>
+	
+</ENTITY>

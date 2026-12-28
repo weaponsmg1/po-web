@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="ModulativeX2" PhysicsMaterial="Dyn_Glass_Bottle" UseAlpha="False" DepthTest="True" Value="1" />
+  <TextureUnits>
+    <Diffuse File="item_chemical_D.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

@@ -1,0 +1,206 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_machine_on" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "   polySurfaceShape1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "1"
+		MaxLinearSpeed = "4"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+
+
+
+
+
+
+	<PHYSICS
+		SubName = "   polySurfaceShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "1"
+		MaxLinearSpeed = "4"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+
+
+
+
+
+
+
+	<PHYSICS
+		SubName = "   polySurfaceShape3"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "1"
+		MaxLinearSpeed = "4"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+
+
+
+
+
+
+
+<PHYSICS
+		SubName = "   polySurfaceShape4"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "1"
+		MaxLinearSpeed = "4"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+
+
+
+
+
+
+<PHYSICS
+		SubName = "   polySurfaceShape5"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "1"
+		MaxLinearSpeed = "4"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+
+
+
+
+
+
+
+<PHYSICS
+		SubName = "   polySurfaceShape6"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "1"
+		MaxLinearSpeed = "4"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+	<PHYSICS
+		SubName = "harvesterShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "1"
+		MaxLinearSpeed = "4"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+
+
+
+
+	
+
+
+
+
+
+
+	<PHYSICS
+		SubName = "machineShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0"
+		LinearDamping = "0"
+		MaxAngularSpeed = "0"
+		MaxLinearSpeed = "0"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+		
+
+
+
+
+	
+
+
+
+
+
+
+
+
+	<GRAPHICS
+		ModelFile = "modern_mine_machine_on"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		
+	/>
+	
+</ENTITY>

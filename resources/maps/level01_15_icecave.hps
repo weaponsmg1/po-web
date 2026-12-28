@@ -1,0 +1,398 @@
+////////////////////
+//START ICE PUZZLE//
+/*Player walking on ice
+ */
+ void TouchIce1(string asParent, string asChild)
+{
+	CreateTimer("icedelay1", 0.34f, "IceDelay1",false);
+	
+	PlayGuiSound("ice_cave_ice_crack", 1);
+	
+	StartScreenShake(0.1f, 0,0.4,0.1);
+	
+	//AddSubTitle("ICE 1", 1);
+}
+void IceDelay1(string asTimer)
+{
+	SetEntityHealth("ice1", 0);
+	
+	RemoveEntityCollideCallback("Enter","Player","ice1");
+	
+	DestroyTimer("icedelay1");
+}
+void TouchIce2(string asParent, string asChild)
+{
+	CreateTimer("icedelay2", 0.34f, "IceDelay2",false);
+	
+	PlayGuiSound("ice_cave_ice_crack", 1);
+	
+	StartScreenShake(0.1f, 0,0.4,0.1);
+	
+	//AddSubTitle("ICE 2", 1);
+}
+void IceDelay2(string asTimer)
+{
+	SetEntityHealth("ice2", 0);
+	
+	RemoveEntityCollideCallback("Enter","Player","ice2");
+	
+	DestroyTimer("icedelay2");
+}
+void TouchIce3(string asParent, string asChild)
+{
+	CreateTimer("icedelay3", 0.34f, "IceDelay3",false);
+	
+	PlayGuiSound("ice_cave_ice_crack", 1);
+	
+	StartScreenShake(0.1f, 0,0.4,0.1);
+	
+	//AddSubTitle("ICE 3", 1);
+}
+void IceDelay3(string asTimer)
+{
+	SetEntityHealth("ice3", 0);
+	
+	RemoveEntityCollideCallback("Enter","Player","ice3");
+	
+	DestroyTimer("icedelay3");
+}
+void TouchIce4(string asParent, string asChild)
+{
+	CreateTimer("icedelay4", 0.34f, "IceDelay4",false);
+	
+	PlayGuiSound("ice_cave_ice_crack", 1);
+	
+	StartScreenShake(0.1f, 0,0.4,0.1);
+	
+	//AddSubTitle("ICE 4", 1);
+}
+void IceDelay4(string asTimer)
+{
+	SetEntityHealth("ice4", 0);
+	
+	RemoveEntityCollideCallback("Enter","Player","ice4");
+	
+	DestroyTimer("icedelay4");
+}
+void TouchIce5(string asParent, string asChild)
+{
+	CreateTimer("icedelay5", 0.34f, "IceDelay5",false);
+	
+	PlayGuiSound("ice_cave_ice_crack", 1);
+	
+	StartScreenShake(0.1f, 0,0.4,0.1);
+	
+	//AddSubTitle("ICE 5", 1);
+}
+void IceDelay5(string asTimer)
+{
+	SetEntityHealth("ice5", 0);
+	
+	RemoveEntityCollideCallback("Enter","Player","ice5");
+	
+	DestroyTimer("icedelay5");
+}
+void TouchIce6(string asParent, string asChild)
+{
+	CreateTimer("icedelay6", 0.34f, "IceDelay6",false);
+	
+	PlayGuiSound("ice_cave_ice_crack", 1);
+	
+	StartScreenShake(0.1f, 0,0.4,0.1);
+	
+	//AddSubTitle("ICE 6", 1);
+}
+void IceDelay6(string asTimer)
+{
+	SetEntityHealth("ice6", 0);
+	
+	RemoveEntityCollideCallback("Enter","Player","ice6");
+	
+	DestroyTimer("icedelay6");
+}
+void TouchIce7(string asParent, string asChild)
+{
+	CreateTimer("icedelay7", 0.34f, "IceDelay7",false);
+	
+	PlayGuiSound("ice_cave_ice_crack", 1);
+	
+	StartScreenShake(0.1f, 0,0.4,0.1);
+	
+	//AddSubTitle("ICE 7", 1);
+}
+void IceDelay7(string asTimer)
+{
+	SetEntityHealth("ice7", 0);
+	
+	RemoveEntityCollideCallback("Enter","Player","ice7");
+	
+	DestroyTimer("icedelay7");
+}
+void TouchIce8(string asParent, string asChild)
+{
+	CreateTimer("icedelay8", 0.34f, "IceDelay8",false);
+	
+	PlayGuiSound("ice_cave_ice_crack", 1);
+	
+	StartScreenShake(0.1f, 0,0.4,0.1);
+	
+	//AddSubTitle("ICE 8", 1);
+}
+void IceDelay8(string asTimer)
+{
+	SetEntityHealth("ice8", 0);
+	
+	RemoveEntityCollideCallback("Enter","Player","ice8");
+	
+	DestroyTimer("icedelay8");
+}
+void TouchIce9(string asParent, string asChild)
+{
+	CreateTimer("icedelay9", 0.34f, "IceDelay9",false);
+	
+	PlayGuiSound("ice_cave_ice_crack", 1);
+	
+	StartScreenShake(0.1f, 0,0.4,0.1);
+	
+	//AddSubTitle("ICE 9", 1);
+}
+void IceDelay9(string asTimer)
+{
+	SetEntityHealth("ice9", 0);
+	
+	RemoveEntityCollideCallback("Enter","Player","ice9");
+	
+	DestroyTimer("icedelay9");
+}
+/*Player into water
+ */
+void EnterWater01(string asParent, string asChild)
+{
+	PlayGuiSound("player_drown", 1);
+}
+
+int lDuringWaterCount =0;
+void DuringWater01(string asParent, string asChild)
+{
+	if(GetPlayerHealth() <= 0) return;
+	
+	//Only update every 3rd update (60/4 = 15 times per sec).
+	lDuringWaterCount++;
+	if(lDuringWaterCount % 3 != 0) return;
+	
+	CreateParticleSystemOnCamera("player_ps","particle_water_death");
+	
+	GivePlayerDamage(3, "Ice");
+	
+	//CreateTimer("deathdelay", 2, "DeathDelay",false);
+}
+/*void DeathDelay(string asTimer)
+{
+	SetGameEntityActive("waterevents", false);
+	
+	DestroyTimer("deathdelay");
+}*/
+//STOP ICE PUZZLE//
+///////////////////
+
+
+/////////////////////
+//START FROZEN HAND//
+void SawHand01(string asItem, string asEntity)
+{
+	SetPlayerActive(false);
+	SetWideScreenActive(true);
+	
+	StartPlayerLookAt("cuthand",1, 1);
+
+	CreateTimer("sawhand2", 0.4f, "SawHand02",false);
+	
+	RemoveNotebookTask("01_15_locate_frozen_hand");
+}
+void SawHand02(string asTimer)
+{
+	CreateSoundEntity("sawsound","ice_cave_cut_hand", "cuthand");
+	
+	CreateParticleSystem("sawparticle1", "particle_dust_saw_hand", "cuthand", 1, 1, 1);
+	
+	CreateTimer("sawhand3", 2.3f, "SawHand03",false);
+	
+	//PlayGuiSound("horror_deep_thump", 0.8f);
+}
+void SawHand03(string asTimer)
+{
+	SetGameEntityActive("hand", false);
+	
+	SetGameEntityActive("sawedhand", true);
+	AddBodyImpulse("sawedhand_handpieceShape2","world", 0.1f,0.1f,0.1f);
+	
+	SetGameEntityActive("crowbar", true);
+	AddBodyImpulse("crowbar","world", 0.1f,0.1f,0.1f);
+	
+	KillParticleSystem("sawparticle1");
+	
+	CreateTimer("sawhand4", 0.2f, "SawHand04",false);
+}
+void SawHand04(string asTimer)
+{
+	SetWideScreenActive(false);
+	StopPlayerLookAt();
+	SetPlayerActive(true);
+	
+	AutoSave();
+}
+void InteractHand(string asEntity)
+{
+	AddSubTitleTrans("01_15_icecave", "EventInteractFrozenHand", 3.7f);
+	
+	RemoveEntityCallback("PlayerInteract","hand");
+}
+//STOP FROZEN HAND//
+////////////////////
+
+
+//////////////////
+//START BACKPACK//
+void InteractBackpack01(string asEntity)
+{
+	AddSubTitleTrans("01_15_icecave", "EventBackpack", 3.7f);
+	
+	GiveItem("flare01","items_flare.ent", -1);
+	GiveItem("painkillers01","item_painkillers.ent", -1);
+	
+	CreateTimer("pickdelay1", 0.8f, "PickDelay1",false);
+	CreateTimer("pickdelay2", 0.5f, "PickDelay2",false);
+	
+	PlayGuiSound("player_ladder_default_attach", 1);
+	
+	RemoveEntityCallback("PlayerInteract","backpack");
+}
+void PickDelay1(string asTimer)
+{
+	PlayGuiSound("pick_painkillers", 1);
+	
+	DestroyTimer("pickdelay1");
+}	
+void PickDelay2(string asTimer)
+{
+	PlayGuiSound("pick_generic", 1);
+	
+	DestroyTimer("pickdelay2");
+}
+void PickExplorerDiary(string asEntity)
+{
+	if(HasItem("crowbar") == false)
+		AddNotebookTask("01_15_locate_frozen_hand", "PersonalNotes", "01_15_locate_frozen_hand");
+}
+//STOP BACKPACK //
+//////////////////
+
+
+///////////////////////
+//START WHISPER EVENT//
+void StartWhisper01(string asParent, string asChild)
+{
+	PlayGuiSound("horror_6_whisper_icecave", 0.7f);
+	
+	RemoveEntityCollideCallback("Enter","Player","startwhisper");
+}
+//STOP WHISPER EVENT//
+//////////////////////
+
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{	
+	SetMapGameNameTrans("SaveNames", "level01_15_icecave");
+	
+	
+	//---- AREA INIT -----------------------
+	/*SetupForceArea("water",
+			10, 10,		//MaxForce, Constant
+			1, 10,		//DestSpeed, MaxMass
+			true, false, 	//MulWithMass, ForceAtPoint (still not stable)
+			true , false); 	//Affect bodies, Affect Characters*/
+			
+	SetupLiquidArea("water", 70, 1, 1, 
+			"NormalWater",
+			0.5,0.65,1,
+			true);
+	SetGameEntityActive("water", true);
+	
+			
+	for(int i=1;i<=9;i++)	
+		AddEntityCollideCallback("Enter","Player","ice"+i,"TouchIce"+i);
+	
+	AddEntityCollideCallback("During","Player","waterevents","DuringWater01");
+	AddEntityCollideCallback("Enter","Player","waterevents","EnterWater01");
+	AddEntityCollideCallback("Enter","Player","startwhisper","StartWhisper01");
+	
+
+	//---- ENTITY INIT ---------------------
+	SetGameEntityActive("sawedhand", false);
+	SetGameEntityActive("crowbar", false);
+	
+	
+	//---- INTERACT INIT -------------------
+	AddUseCallback("saw01", "hand", "SawHand01");
+	
+	AddPickupCallback("explorersdiary", "PickExplorerDiary");
+	
+	AddEntityCallback("PlayerInteract","backpack","InteractBackpack01");
+	AddEntityCallback("PlayerInteract","hand","InteractHand");
+	
+	
+	//---- LINK INIT -----------------------
+	SetupLink(	"link01", //Link name
+			"level01_13_C_iron_base_tunnels.dae", //New map
+			"link03", //Positon on new map
+			"door_metal_turnlock_open","door_metal_turnlock_close", //Stop and end sound.
+			0.5f , 0.5f);//Fade out and in time (seconds).
+	
+			
+	//---- TEXT INIT -----------------------
+	SetGameEntityDescriptionOnceTrans("shed","01_15_icecave","DescShed");
+	SetGameEntityDescriptionOnceTrans("backpack","01_15_icecave","DescBackpack");
+	SetGameEntityDescriptionOnceTrans("light","01_15_icecave","DescLight");
+		SetGameEntityMaxExamineDist("light",100);
+	SetGameEntityDescriptionOnceTrans("hand","01_15_icecave","DescHand");
+	for(int i=1;i<=9;i++)
+		SetGameEntityDescriptionOnceTrans("ice"+i,"01_15_icecave","DescIce");
+	SetGameEntityDescriptionOnceTrans("descwaterhole","01_15_icecave","DescWaterHole");
+		SetGameEntityMaxExamineDist("descwaterhole",20);
+
+	
+	AutoSave();
+}
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{	
+	PlayGameMusic("penumbra_music_E1_A9", 0.8f,0.4f,true, 0);
+	
+	PreloadSound("horror_deep_thump.snt");
+	PreloadSound("horror_6_whisper_icecave");
+	
+	SetAmbientColor(0.1,0.15,0.23);
+
+	SetSkyboxActive(true);
+	//SetSkybox("stevecube");
+	SetSkyboxColor(0.7,0.7,0.7,1);
+	
+	SetFogActive(true);
+	SetFogProperties(1, //The distance at which fog start
+			90,  //The distance at which fog has reach max intensity
+			0.1,0.15,0.23 //Color of fog (r,g,b)
+			);
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}

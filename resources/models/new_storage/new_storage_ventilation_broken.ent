@@ -1,0 +1,114 @@
+<ENTITY>
+	<MAIN 
+		Name="new_storage_ventilation_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+
+
+
+	<PHYSICS
+		SubName = "frameShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+
+	<PHYSICS
+		SubName = "pieceShape1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+	<PHYSICS
+		SubName = "pieceShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+
+
+<PHYSICS
+		SubName = "pieceShape3"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+
+<PHYSICS
+		SubName = "pieceShape4"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+
+
+<PHYSICS
+		SubName = "pieceShape5"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxAngularSpeed = "30"
+		MaxLinearSpeed = "30"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+	/>
+
+	<GRAPHICS
+		ModelFile = "new_storage_ventilation_broken.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"	
+	/>
+	
+</ENTITY>

@@ -1,0 +1,11 @@
+<BILLBOARD>
+	<MAIN
+		Material = "light_star_halo01.mat"
+		Type = "point"
+		UseOffset = "False"
+		
+		IsHalo = "True"
+		HaloSourceIsParent = "False"
+		HaloSourceSize = "0.1 0.1 0.1"		
+	/>
+</BILLBOARD>

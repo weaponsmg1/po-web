@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.0">
+  <asset>
+    <contributor>
+      <author>jens</author>
+      <authoring_tool>Maya 7.0 | ColladaMaya v0.86</authoring_tool>
+      <source_data>file://C|/Documents and Settings/jens/My Documents/maya/projects/default/untitled</source_data>
+    </contributor>
+    <created>2006-12-19T22:50:55Z</created>
+    <modified>2006-12-19T22:50:55Z</modified>
+    <unit name="meter" meter="1.000000"/>
+    <up_axis>Y_UP</up_axis>
+  </asset>
+  <library_images>
+    <image id="file1-image" name="file1">
+      <init_from>file://C|/penumbra2/redist/textures/ice_cave/ice_cave_env_reflect.tga</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="blinn1" name="blinn1">
+      <instance_effect url="#blinn1-fx"/>
+    </material>
+  </library_materials>
+  <library_effects>
+    <effect id="blinn1-fx" name="blinn1">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <texture texture="file1-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </diffuse>
+            <transparent>
+              <texture texture="file1-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="ice5_mesh-lib" name="ice5_mesh">
+      <mesh>
+        <source id="ice5_mesh-lib-Position">
+          <float_array count="96" id="ice5_mesh-lib-Position-array">
+0.707041 -0.065005 -5.100400
+-1.955224 -0.065004 0.288366
+4.358182 -0.065005 8.412167
+8.853565 -0.065004 8.487501
+2.691608 -0.065005 10.306870
+1.006308 -0.065004 10.058451
+-0.782026 -0.065004 7.465379
+-3.149669 -0.065005 6.019663
+-7.328934 -0.065005 6.445361
+-8.853512 -0.065004 4.780879
+3.490938 -0.065005 -10.306899
+4.555353 -0.065005 -6.341926
+6.790874 -0.065005 -4.485409
+8.522032 -0.065005 -1.446875
+6.559841 -0.065004 2.767206
+7.390867 -0.065004 7.167204
+0.707041 0.064995 -5.100401
+-1.955224 0.064996 0.288366
+4.358182 0.064996 8.412167
+8.853565 0.064996 8.487501
+2.691608 0.064996 10.306869
+1.006308 0.064996 10.058451
+-0.782026 0.064996 7.465379
+-3.149669 0.064995 6.019663
+-7.328934 0.064996 6.445361
+-8.853512 0.064996 4.780879
+3.490938 0.064996 -10.306899
+4.555353 0.064995 -6.341926
+6.790874 0.064995 -4.485409
+8.522032 0.064995 -1.446875
+6.559841 0.064996 2.767205
+7.390867 0.064996 7.167204
+</float_array>
+          <technique_common>
+            <accessor source="#ice5_mesh-lib-Position-array" count="32" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="ice5_mesh-lib-Normal">
+          <float_array count="540" id="ice5_mesh-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0.871964 -0.489570 0
+0.670049 -0.742317 0
+0.670049 -0.742317 0
+0.670049 -0.742317 0
+0.871964 -0.489570 0
+0.871964 -0.489570 0
+-0.016755 0.999860 0
+-0.016755 0.999860 0
+-0.016755 0.999860 0
+-0.016755 0.999860 0
+-0.016755 0.999860 0
+-0.016755 0.999860 0
+0.992253 0.124230 0
+0.871964 -0.489570 0
+0.871964 -0.489570 0
+0.871964 -0.489570 0
+0.992253 0.124230 0
+0.992253 0.124230 0
+0.750863 0.660458 0
+0.750863 0.660458 0
+0.750863 0.660458 0
+0.750863 0.660458 0
+0.750863 0.660458 0
+0.750863 0.660458 0
+0.906544 0.422112 0
+0.992253 0.124230 0
+0.992253 0.124230 0
+0.992253 0.124230 0
+0.906544 0.422112 0
+0.906544 0.422112 0
+-0.145826 0.989310 0
+-0.145826 0.989310 0
+-0.145826 0.989310 0
+-0.145826 0.989310 0
+-0.145826 0.989310 0
+-0.145826 0.989310 0
+-0.823212 0.567735 0
+-0.687192 0.726476 0
+-0.687192 0.726476 0
+-0.687192 0.726476 0
+-0.823212 0.567735 0
+-0.823212 0.567735 0
+-0.221487 0.975163 0
+0.101335 0.994852 0
+0.101335 0.994852 0
+0.101335 0.994852 0
+-0.221487 0.975163 0
+-0.221487 0.975163 0
+-0.737418 0.675436 0
+-0.737418 0.675436 0
+-0.737418 0.675436 0
+-0.737418 0.675436 0
+-0.737418 0.675436 0
+-0.737418 0.675436 0
+-0.545725 -0.837965 0
+-0.747700 -0.664037 0
+-0.747700 -0.664037 0
+-0.747700 -0.664037 0
+-0.545725 -0.837965 0
+-0.545725 -0.837965 0
+-0.687192 0.726476 0
+-0.221487 0.975163 0
+-0.221487 0.975163 0
+-0.221487 0.975163 0
+-0.687192 0.726476 0
+-0.687192 0.726476 0
+-0.747700 -0.664037 0
+-0.889319 -0.457288 0
+-0.889319 -0.457288 0
+-0.889319 -0.457288 0
+-0.747700 -0.664037 0
+-0.747700 -0.664037 0
+-0.889319 -0.457288 0
+-0.881853 -0.471524 0
+-0.881853 -0.471524 0
+-0.881853 -0.471524 0
+-0.889319 -0.457288 0
+-0.889319 -0.457288 0
+0.965804 -0.259274 0
+0.841894 -0.539643 0
+0.841894 -0.539643 0
+0.841894 -0.539643 0
+0.965804 -0.259274 0
+0.965804 -0.259274 0
+0.766250 -0.642542 0
+0.868876 -0.495029 0
+0.868876 -0.495029 0
+0.868876 -0.495029 0
+0.766250 -0.642542 0
+0.766250 -0.642542 0
+0.841894 -0.539643 0
+0.766250 -0.642542 0
+0.766250 -0.642542 0
+0.766250 -0.642542 0
+0.841894 -0.539643 0
+0.841894 -0.539643 0
+</float_array>
+          <technique_common>
+            <accessor source="#ice5_mesh-lib-Normal-array" count="180" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="ice5_mesh-lib-map1" name="map1">
+          <float_array count="212" id="ice5_mesh-lib-map1-array">
+-0.488965 0.088160
+-0.456720 0.307322
+-0.095053 0.421262
+0.042803 0.329321
+-0.105861 0.513631
+-0.162158 0.541425
+-0.270722 0.500301
+-0.372799 0.506101
+-0.490570 0.606604
+-0.571676 0.588102
+-0.513701 -0.128025
+-0.398327 -0.030138
+-0.291644 -0.020716
+-0.175475 0.035111
+-0.146630 0.203988
+-0.029213 0.319955
+-0.513701 -0.128025
+-0.488965 0.088160
+-0.456720 0.307322
+-0.571676 0.588102
+-0.490570 0.606604
+-0.372799 0.506101
+-0.456720 0.307322
+-0.571676 0.588102
+-0.372799 0.506101
+-0.456720 0.307322
+-0.372799 0.506101
+-0.270722 0.500301
+-0.270722 0.500301
+-0.162158 0.541425
+-0.105861 0.513631
+-0.095053 0.421262
+0.042803 0.329321
+-0.029213 0.319955
+-0.095053 0.421262
+-0.029213 0.319955
+-0.146630 0.203988
+-0.105861 0.513631
+-0.095053 0.421262
+-0.146630 0.203988
+-0.105861 0.513631
+-0.146630 0.203988
+-0.175475 0.035111
+-0.175475 0.035111
+-0.291644 -0.020716
+-0.398327 -0.030138
+-0.105861 0.513631
+-0.175475 0.035111
+-0.398327 -0.030138
+-0.270722 0.500301
+-0.105861 0.513631
+-0.398327 -0.030138
+-0.456720 0.307322
+-0.270722 0.500301
+-0.398327 -0.030138
+-0.513701 -0.128025
+-0.456720 0.307322
+-0.398327 -0.030138
+-0.029213 0.319955
+0.042803 0.329321
+-0.029213 0.319955
+0.042803 0.329321
+-0.095053 0.421262
+0.042803 0.329321
+-0.146630 0.203988
+-0.029213 0.319955
+-0.146630 0.203988
+-0.095053 0.421262
+-0.105861 0.513631
+-0.095053 0.421262
+-0.175475 0.035111
+-0.146630 0.203988
+-0.175475 0.035111
+-0.105861 0.513631
+-0.162158 0.541425
+-0.105861 0.513631
+-0.162158 0.541425
+-0.270722 0.500301
+-0.162158 0.541425
+-0.372799 0.506101
+-0.490570 0.606604
+-0.372799 0.506101
+-0.490570 0.606604
+-0.571676 0.588102
+-0.490570 0.606604
+-0.571676 0.588102
+-0.456720 0.307322
+-0.571676 0.588102
+-0.270722 0.500301
+-0.372799 0.506101
+-0.270722 0.500301
+-0.456720 0.307322
+-0.488965 0.088160
+-0.456720 0.307322
+-0.488965 0.088160
+-0.513701 -0.128025
+-0.488965 0.088160
+-0.513701 -0.128025
+-0.398327 -0.030138
+-0.513701 -0.128025
+-0.291644 -0.020716
+-0.175475 0.035111
+-0.291644 -0.020716
+-0.398327 -0.030138
+-0.291644 -0.020716
+-0.398327 -0.030138
+</float_array>
+          <technique_common>
+            <accessor source="#ice5_mesh-lib-map1-array" count="106" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="ice5_mesh-lib-Vertex">
+          <input semantic="POSITION" source="#ice5_mesh-lib-Position"/>
+        </vertices>
+        <triangles material="blinn1" count="60">
+          <input semantic="VERTEX" offset="0" source="#ice5_mesh-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#ice5_mesh-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#ice5_mesh-lib-map1"/>
+          <p>1 0 1 0 1 0 10 2 10 1 3 1 10 4 10 11 5 11 11 6 11 12 7 12 13 8 13 15 9 15 3 10 3 2 11 2 14 12 14 15 13 15 2 14 2 14 15 14 2 16 2 4 17 4 13 18 13 14 19 14 4 20 4 11 21 11 13 22 13 4 23 4 4 24 4 5 25 5 6 26 6 11 27 11 4 28 4 6 29 6 1 30 1 11 31 11 6 32 6 1 33 1 6 34 6 7 35 7 7 36 7 8 37 8 9 38 9 1 39 1 7 40 7 9 41 9 26 42 16 16 43 17 17 44 18 25 45 19 24 46 20 23 47 21 17 48 22 25 49 23 23 50 24 17 51 25 23 52 26 22 53 27 22 54 28 21 55 29 20 56 30 18 57 31 19 58 32 31 59 33 18 60 34 31 61 35 30 62 36 20 63 37 18 64 38 30 65 39 20 66 40 30 67 41 29 68 42 29 69 43 28 70 44 27 71 45 20 72 46 29 73 47 27 74 48 22 75 49 20 76 50 27 77 51 17 78 52 22 79 53 27 80 54 26 81 55 17 82 56 27 83 57 31 84 58 19 85 59 3 86 3 3 87 3 15 88 15 31 89 60 19 90 61 18 91 62 2 92 2 2 93 2 3 94 3 19 95 63 30 96 64 31 97 65 15 98 15 15 99 15 14 100 14 30 101 66 18 102 67 20 103 68 4 104 4 4 105 4 2 106 2 18 107 69 29 108 70 30 109 71 14 110 14 14 111 14 13 112 13 29 113 72 20 114 73 21 115 74 5 116 5 5 117 5 4 118 4 20 119 75 21 120 76 22 121 77 6 122 6 6 123 6 5 124 5 21 125 78 23 126 79 24 127 80 8 128 8 8 129 8 7 130 7 23 131 81 24 132 82 25 133 83 9 134 9 9 135 9 8 136 8 24 137 84 25 138 85 17 139 86 1 140 1 1 141 1 9 142 9 25 143 87 22 144 88 23 145 89 7 146 7 7 147 7 6 148 6 22 149 90 17 150 91 16 151 92 0 152 0 0 153 0 1 154 1 17 155 93 16 156 94 26 157 95 10 158 10 10 159 10 0 160 0 16 161 96 26 162 97 27 163 98 11 164 11 11 165 11 10 166 10 26 167 99 28 168 100 29 169 101 13 170 13 13 171 13 12 172 12 28 173 102 27 174 103 28 175 104 12 176 12 12 177 12 11 178 11 27 179 105</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="DefaultScene" name="untitled">
+      <node id="ice5" name="ice5" sid="ice5">
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <instance_geometry url="#ice5_mesh-lib">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="blinn1" target="#blinn1">
+                <bind semantic="UVSET0" target="#ice5_mesh-lib-map1"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <extra>
+        <technique profile="MAYA">
+          <start_time>0.041667</start_time>
+          <end_time>2.000000</end_time>
+        </technique>
+      </extra>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#DefaultScene"/>
+  </scene>
+</COLLADA>

@@ -1,0 +1,39 @@
+<ENTITY>
+	<MAIN 
+		Name="item_officers_log" 
+		Type="Item" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Dyn_Book"
+		Mass="0.9"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		BlocksSound = "false"
+		ContinousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "item_officers_log"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		ImageFile =""
+		
+		NameCat="Items" NameEntry ="NoteOfficersLog"
+		DescCat="Items" DescEntry ="NoteOfficersLogDesc"
+		
+		ItemType = "Note"
+		CanBeDropped = "false"
+		
+		PickUpSound = "gui_notebook_open"
+	/>
+	
+</ENTITY>

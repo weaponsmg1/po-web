@@ -1,0 +1,95 @@
+<ENTITY>
+	<MAIN 
+		Name="Rockworm" 
+		Type="Enemy" 
+		Subtype="Worm" 
+	/>
+		
+	<GRAPHICS
+		ModelFile = "character_rockworm_base.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		ShowDebug = "false"
+		
+		Disappear = "false"
+				
+		CloseMusic = "penumbra_music_E1_D2"
+		CloseMusicPrio = "1"
+		CloseMusicStartDist = "8"
+		CloseMusicStopDist = "10"	
+		
+		AttackMusic = "penumbra_music_E1_F3"
+		AttackMusicPrio = "3"
+			
+		MaxPushMass = "300"
+		PushForce = "300"
+		
+		MaxHealth = "40000000.0"
+		MaxSeeDist = "50.0"
+		
+		AlignToGroundNormal = "false"
+	
+		MaxForwardSpeed = "0.6"
+		Acceleration = "5.0"
+		Deacceleration = "12.0f"
+		
+		mfMaxTurnSpeed =  "9.5"
+		mfAngleDistTurnMul =  "6.3"
+
+		mfMinBreakAngle =  "25"
+		mfBreakAngleMul =  "1.2"
+	
+		StoppedToWalkSpeed = "0.05"
+		WalkToStoppedSpeed = "0.02"
+		WalkToRunSpeed = "2.5"
+		RunToWalkSpeed = "2.2"
+		MoveAnimSpeedMul = "1.3"
+	
+		BodySize = "1.5 1.5 1.5"
+		BodyMass = "1000"
+	
+		ModelOffset_Rot = "0 180 0"
+		ModelOffset_Pos = "-0.032 -0.65 0"
+		
+		HitPS = "particle_spider_blood_splat01"
+		
+		MoveSound = "enemy_rock_worm_move"
+		
+		IdleFOV = "230"
+		IdleFoundPlayerSound = ""
+		IdleMinSeeChance = "0.3"
+		IdleMinHearVolume = "0.8"
+		IdleMinWaitLength = "1.0"
+		IdleMaxWaitLength = "6.0"
+			
+		HuntFOV = "350"
+		HuntSpeed = "4.8"
+		HuntForLostPlayerTime = "6.0"
+		HuntMinSeeChance = "0.2"
+		HuntMinHearVolume = "0.5"
+		
+		HuntSound="enemy_dog_idle"
+		HuntSoundMinInteraval = "1"
+		HuntSoundMaxInteraval = "4"
+		
+		AttackInterval = "0.25"
+		AttackDamage = "300"
+		AttackHitSound = "enemy_rock_worm_attack"
+		AttackHitSoundInterval = "1.2"
+		AttackMinMass = "3"
+		AttackMaxMass = "200"
+		AttackMinImpulse = "2"
+		AttackMaxImpulse = "8"
+		AttackStrength = "100"
+						
+		AttackDamageSize = "2.0 0.9 1.6f"
+	/>
+	
+	<ANIMATIONS>
+		<Animation File="character_rockworm_idle.dae"  Name="Idle" Speed="0.6">
+		</Animation>
+	</ANIMATIONS>
+		
+</ENTITY>

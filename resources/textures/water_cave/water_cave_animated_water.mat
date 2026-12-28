@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Alpha" PhysicsMaterial="NormalWater" UseAlpha="False" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="water_cave_animated_water.gif" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="Loop" AnimFrameTime="16" />
+  </TextureUnits>
+</Material>

@@ -1,0 +1,45 @@
+<ENTITY>
+	<MAIN 
+		Name="door_worm_nest_verybuckled" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+
+	<PHYSICS
+		SubName = "doorShape1"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		Volatile = "true"
+	/>
+
+	<PHYSICS
+		SubName = "doorShape2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		Volatile = "true"
+	/>
+	
+		
+	<GRAPHICS
+		ModelFile = "door_worm_nest_verybuckled"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

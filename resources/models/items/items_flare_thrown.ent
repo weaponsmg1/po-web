@@ -1,0 +1,41 @@
+<ENTITY>
+	<MAIN 
+		Name="items_flare_thrown" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		CollideCharacter = "false"
+		Material="Dyn_Generic_Hard"
+		Mass="2"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.9"
+		LinearDamping = "0.9"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "items_flare_thrown"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		
+		Disappear = "true"		
+		DisappearMaxTime = "47"
+		DisappearMinTime = "47"
+		DisappearMinDist = "0"
+		
+		DisappearMinCloseDist = "6"
+		
+		ForceLightOffset = "true"
+		LightOffset = "0 0.3 0"		
+	/>
+	
+</ENTITY>

@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Alpha" PhysicsMaterial="Generic_Hard" UseAlpha="True" DepthTest="True" Value="1" />
+  <TextureUnits>
+    <Diffuse File="ice_cave_blend02.tga" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="" />
+  </TextureUnits>
+</Material>

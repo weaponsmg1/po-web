@@ -1,0 +1,567 @@
+////////////////////////////
+//START INDIANA JONES DOOR//
+void Up_Enter(string asParent, string asChild)
+{
+	SetJointControllerActive("verticaldoor01_joint1","down", false);
+	SetJointControllerActive("verticaldoor01_joint1","up", true);
+	
+	CreateSoundEntityAt("Entity","stickup","StickActivate1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stickdown","StickActivate1","lm_attach_fuse");
+	
+	CreateTimer("alarmdelay1", 0.5f, "AlarmDelay01",false);	
+	CreateTimer("doordelay1", 17, "DoorDelay01",false);
+	CreateTimer("deathcounter1", 19, "DeathCounter",false);
+	CreateTimer("deathcounter2", 38, "DeathCounterStop",false);
+	
+	SetGameEntityActive("spider3",true);
+	SetGameEntityActive("spider4",true);
+	SetGameEntityActive("spider5",true);
+	
+	RemoveEntityCollideCallback("Enter","stick01","stickup");
+	RemoveEntityCollideCallback("Enter","stick01","stickdown");
+}
+void Down_Enter(string asParent, string asChild)
+{
+	SetJointControllerActive("verticaldoor01_joint1","down", false);
+	SetJointControllerActive("verticaldoor01_joint1","up", true);
+	
+	CreateSoundEntityAt("Entity","stickup","StickActivate1","metal_drawer_max");
+	CreateSoundEntityAt("Entity","stickdown","StickActivate1","lm_attach_fuse");
+	
+	CreateTimer("alarmdelay1", 0.5f, "AlarmDelay01",false);	
+	CreateTimer("doordelay1", 17, "DoorDelay01",false);
+	CreateTimer("deathcounter1", 19, "DeathCounter",false);
+	CreateTimer("deathcounter2", 38, "DeathCounterStop",false);
+	
+	SetGameEntityActive("spider3",true);
+	SetGameEntityActive("spider4",true);
+	SetGameEntityActive("spider5",true);
+		
+	RemoveEntityCollideCallback("Enter","stick01","stickup");
+	RemoveEntityCollideCallback("Enter","stick01","stickdown");	
+}
+void AlarmDelay01(string asTimer)
+{
+	PlaySoundEntity("alarm",false);
+	
+	SetGameEntityActive("elight01", false);
+	SetGameEntityActive("elight02", true);
+	
+	DestroyTimer("alarmdelay1");
+}
+void DoorDelay01(string asTimer)
+{
+	SetJointControllerActive("verticaldoor01_joint1","up", false);
+	SetJointControllerActive("verticaldoor01_joint1","down", true);
+	
+	CreateSoundEntityAt("Entity","doorsounds","DoorRun","im_door_run");
+	
+	AddEntityCollideCallback("Enter","stick01","stickup","Up_Enter");
+	AddEntityCollideCallback("Enter","stick01","stickdown","Down_Enter");
+	
+	DestroyTimer("doordelay1");
+}
+void DeathCounter(string asTimer)
+{
+	SetGameEntityActive("activatedamageplayer", true);
+	
+	DestroyTimer("deathcounter1");
+}
+void DeathCounterStop(string asTimer)
+{
+	SetGameEntityActive("activatedamageplayer", false);
+	
+	FadeOutSoundEntity("alarm", 1);
+	FadeOutSoundEntity("DoorRun", 1);
+	
+	SetGameEntityActive("elight02", false);
+	SetGameEntityActive("elight01", true);
+	
+	RemoveEntityCollideCallback("During","Player","verticaldoor01");
+	RemoveEntityCollideCallback("Enter","Player","verticaldoor01");
+	
+	DestroyTimer("deathcounter2");
+}
+void PlayerDamageEnter(string asParent, string asChild)
+{
+	AddEntityCollideCallback("During","Player","verticaldoor01","PlayerDamageReceive");
+	AddEntityCollideCallback("Enter","Player","verticaldoor01","PlayerDamageSound");
+}
+void PlayerDamageReceive(string asParent, string asChild)
+{
+	GivePlayerDamage(1, "BloodSplash");	
+}
+void PlayerDamageSound(string asParent, string asChild)
+{
+	CreateSoundEntityAt("Entity","doorsounds1","DoorKill","im_door_kill");
+}
+void PlayerDamageLeave(string asParent, string asChild)
+{
+	RemoveEntityCollideCallback("During","Player","verticaldoor01");
+	RemoveEntityCollideCallback("Enter","Player","verticaldoor01");
+}
+//STOP INDIANA JONES DOOR//
+///////////////////////////
+
+
+////////////////////////////
+//SPECIAL INTRO WORM SHAKE//
+void SpecialIntro01(string asTimer)
+{
+	FadeOutSoundEntity("wormrumble", 0.1f);
+}
+void DustEffect01(string asTimer)
+{
+	CreateParticleSystem("particle1", "particle_dust_falling", "wormdust1",1,1,1);
+	
+	DestroyTimer("dusteffect1");
+}
+void DustEffect02(string asTimer)
+{
+	CreateParticleSystem("particle2", "particle_dust_falling", "wormdust2",1,1,1);
+	
+	PlaySoundEntity("wormamb2",false);
+	
+	DestroyTimer("dusteffect2");
+}
+void DustEffect03(string asTimer)
+{
+	CreateParticleSystem("particle3", "particle_dust_falling", "wormdust3",1,1,1);
+	
+	DestroyTimer("dusteffect3");
+}
+void DustEffect04(string asTimer)
+{
+	CreateParticleSystem("particle4", "particle_dust_falling", "wormdust4",1,1,1);
+	
+	DestroyTimer("dusteffect4");
+}
+void DustEffect05(string asTimer)
+{
+	CreateParticleSystem("particle5", "particle_dust_falling", "wormdust5",1,1,1);
+	
+	DestroyTimer("dusteffect5");
+}
+void DustEffect06(string asTimer)
+{
+	CreateParticleSystem("particle6", "particle_dust_falling", "wormdust6",1,1,1);
+	
+	PlaySoundEntity("wormamb1",false);
+	
+	DestroyTimer("dusteffect6");
+}
+//STOP SPECIAL INTRO WORM SHAKE//
+/////////////////////////////////
+
+////////////////////////
+//START WORM ENCOUNTER//
+void TriggerMusic01(string asParent, string asChild)
+{
+	//PlayGameMusic("penumbra_music_E1_D3", 0.7f,0.5f,true, 0);
+}
+void TriggerWorm01(string asParent, string asChild)
+{
+	StartScreenShake(0.01f, 1,2,4);
+	
+	FadeInSoundEntity("wormrumble", 0.2f);
+	PlaySoundEntity("wormamb3",false);
+	
+	CreateTimer("wormtimer1", 5, "WormBang1",false);
+	CreateTimer("sounddelay1", 2.8f, "SoundDelay01",false);
+	CreateTimer("sounddelay12", 4, "SoundDelay012",false);
+	
+	SetGameEntityActive("triggerworm", false);
+}
+void SoundDelay01(string asTimer)
+{
+	PlaySoundEntity("wormamb4",false);
+	FadeOutSoundEntity("wormrumble", 0.2f);
+	
+	DestroyTimer("sounddelay1");
+}
+void SoundDelay012(string asTimer)
+{
+	CreateSoundEntityAt("Entity","wormeffect3","WormAttack11","enemy_rock_worm_attack");
+	
+	DestroyTimer("sounddelay12");
+}
+void WormBang1(string asTimer)
+{
+	AddBodyImpulse("rustydoors_door0Shape1", "world" ,-7,0,0);
+	AddBodyImpulse("rustydoors_door0Shape2", "world" ,-4,0,0);
+	
+	CreateSoundEntityAt("Entity","wormeffect1","ImpactSound1","break_impact_metal");
+	CreateSoundEntityAt("Entity","wormeffect2","ImpactSound2","break_impact_rock");
+	CreateSoundEntityAt("Entity","wormeffect3","ImpactSound3","break_metal_door");
+	
+	CreateParticleSystem("wormeffect1", "particle_dust_falling", "wormeffect1",1,1,1);
+	CreateParticleSystem("wormeffect2", "particle_expl_dust_small", "wormeffect3",1,1,1);
+	
+	StartScreenShake(0.05f, 0,0.4,0.1);
+	
+	CreateTimer("wormtimer2", 1.4f, "WormBang2",false);
+	
+	DestroyTimer("wormtimer1");
+}
+void WormBang2(string asTimer)
+{
+	AddBodyImpulse("rustydoors_door0Shape1", "world" ,-4,0,0);
+	AddBodyImpulse("rustydoors_door0Shape2", "world" ,-5,0,0);
+	
+	CreateSoundEntityAt("Entity","wormeffect1","ImpactSound1","break_impact_metal");
+	CreateSoundEntityAt("Entity","wormeffect3","ImpactSound3","break_metal_door");
+	
+	CreateParticleSystem("wormeffect3", "particle_expl_dust_small", "wormeffect2",1,1,1);
+	
+	CreateTimer("wormtimer3pre", 1.5f, "WormBang3pre",false);
+	
+	CreateTimer("wormtimer3", 2.4f, "WormBang3",false);
+	
+	StartScreenShake(0.025f, 0,0.3,0.1);
+	
+	DestroyTimer("wormtimer2");
+}
+void WormBang3pre(string asTimer)
+{
+	CreateSoundEntityAt("Entity","wormeffect1","WormAttack1","enemy_rock_worm_attack");
+	
+	DestroyTimer("wormtimer3pre");
+}
+void WormBang3(string asTimer)
+{
+	SetDoorLocked("rustydoors", false);
+	
+	SetEntityHealth("rustydoors", 0);
+	
+	CreateSplashDamage("wormeffect4", 3, 50, 100, 500, 500, 500, 1);
+                        
+	CreateSoundEntityAt("Entity","wormeffect1","ImpactSound1","break_impact_metal");
+	CreateSoundEntityAt("Entity","wormeffect2","ImpactSound2","break_impact_rock");
+	CreateSoundEntityAt("Entity","wormeffect3","ImpactSound3","break_metal_sheet");
+	
+	CreateParticleSystem("wormeffect4", "particle_dust_falling", "wormeffect1",1,1,1);
+	CreateParticleSystem("wormeffect5", "particle_expl_dust_small", "wormeffect2",1,1,1);
+	CreateParticleSystem("wormeffect6", "particle_expl_dust_small", "wormeffect3",1,1,1);
+	
+	CreateTimer("wormtimer4", 0.05f, "WormBang4",false);
+	
+	StartScreenShake(0.1f, 0,0.5,0.1);
+	
+	SetGameEntityActive("worm",true);
+	ShowEnemyPlayer("worm");
+	
+	//StopGameMusic(0.8f, 0);
+		
+	DestroyTimer("wormtimer3");
+}
+void WormBang4(string asTimer)
+{
+	CreateSplashDamage("wormeffect5", 3, 50, 100, 1000, 1000, 1000, 1);
+	
+	DestroyTimer("wormtimer4");
+}
+
+void DisableWorm(string asParent, string asChild)
+{
+	SetEntityHealth("worm",0);
+	SetGameEntityActive("worm",false);
+	
+	//SetGameEntityActive("descbrokendoor", true);
+	
+	//AddSubTitleTrans("01_13_A_iron_mine", "EventWormDeath", 4);
+}
+
+void MessageWorm(string asParent, string asChild)
+{
+	SetGameEntityActive("descbrokendoor", true);
+	
+	AddSubTitleTrans("01_13_A_iron_mine", "EventWormDeath", 4);
+}
+//STOP WORM ENCOUNTER//
+///////////////////////
+
+
+///////////////////////
+//START FALL TO DEATH//
+void KillPlayer01(string asParent, string asChild)
+{
+	GivePlayerDamage(100, "BloodSplash");
+}
+void KillPlayer02(string asParent, string asChild)
+{
+	GivePlayerDamage(100, "BloodSplash");
+}
+//STOP FALL TO DEATH//
+//////////////////////
+
+/////////////////////
+//START SPIDER EGGS//
+void BreakEgg01(string asEntity)
+{
+	SetGameEntityActive("eggspider1",true);
+}
+void BreakEgg02(string asEntity)
+{
+	SetGameEntityActive("eggspider2",true);
+}
+void BreakEgg03(string asEntity)
+{
+	SetGameEntityActive("eggspider3",true);
+}
+void BreakEgg04(string asEntity)
+{
+	SetGameEntityActive("eggspider4",true);
+}
+void BreakEgg05(string asEntity)
+{
+	SetGameEntityActive("eggspider5",true);
+}
+void HatchEggs01(string asParent, string asChild)
+{
+	PlaySoundEntity("egghatch",false);
+	
+	CreateTimer("spiderdelay1", 3.4f, "SpiderDelay01",false);
+}
+void SpiderDelay01(string asTimer)
+{
+	if (GetLocalVar("spider") <= 2)
+	{
+		SetEntityHealth("egg0"+GetLocalVar("spider"), 0);
+	
+		AddLocalVar("spider", 1);
+	
+		DestroyTimer("spiderdelay1");
+	
+		CreateTimer("spiderdelay1", 0.1f+(GetLocalVar("spider")*0.05), "SpiderDelay01",false);
+	}
+	
+	else if (GetLocalVar("stupid") == 1 && GetLocalVar("spider") >= 3 && GetLocalVar("spider") <= 5)
+	{
+		SetEntityHealth("egg0"+GetLocalVar("spider"), 0);
+		
+		AddLocalVar("spider", 1);
+		
+		CreateTimer("spiderdelay1", 0.1f+(GetLocalVar("spider")*0.05), "SpiderDelay01",false);
+		
+		DestroyTimer("spiderdelay1");
+		
+		if (GetLocalVar("spider") == 5)
+		{
+			SetEntityHealth("egg0"+GetLocalVar("spider"), 0);
+			
+			SetGameEntityActive("descegg",false);
+			
+			DestroyTimer("spiderdelay1");
+		}
+	}
+	
+	else if (GetLocalVar("stupid") == 0 && GetLocalVar("spider") == 3)
+		SetLocalVar("stupid", 1);
+}
+//STOP SPIDER EGGS//
+////////////////////
+
+
+/////////////////////////////////
+//START SPIDERS IN CAVE ALREADY//
+void ActivateSpider01(string asParent, string asChild)
+{
+	SetGameEntityActive("spider1",true);
+	SetGameEntityActive("spider2",true);
+}
+//STOP SPIDERS IN CAVE ALREADY//
+////////////////////////////////
+
+
+/////////////////////////////
+//START BEGIN AND END LEVEL//
+void StartDoorInteract01(string asEntity)
+{
+	AddSubTitleTrans("01_13_A_iron_mine", "EventStartDoor01", 2.8f);
+	
+	PlayGuiSound("interact_locked_metal_door", 0.8f);
+}
+void EndLevel01(string asParent, string asChild)
+{
+	ChangeMap(	"level01_13_B_iron_storage_tunnels.dae", //New map
+			"link01", //Positon on new map
+			"","", //Stop and end sound.
+			0.5f , 0.5f,//Fade out and in time (seconds).
+			"", ""); //Load text (cat and entry)
+}
+//STOP BEGIN AND END LEVEL//
+////////////////////////////
+
+////////////////////////////
+//START SAVE GAME
+
+void SaveAfterWorm(string asParent, string asChild)
+{
+	RemoveEntityCollideCallback("Enter",asParent,asChild);
+	
+	CreateTimer("whisperdelay1", 1.5f, "WhisperDelay01",false);
+	
+	AutoSave();	
+}
+void WhisperDelay01(string asTimer)
+{
+	PlayGuiSound("horror_5_whisper_ironminea", 0.7f);
+}
+//END SAVE GAME
+////////////////////////////
+
+
+//START EXIT//
+void ExamineExit(string asEntity)
+{
+	AddNotebookTask("01_13_exit", "PersonalNotes", "01_13_exit");
+	
+	RemoveEntityCallback("PlayerExamine","verticaldoor01");
+}
+void RemoveDoorDesc(string asParent, string asChild)
+{
+	SetGameEntityDescriptionOnceTrans("verticaldoor01","","");
+	
+	RemoveEntityCallback("PlayerExamine","verticaldoor01");
+	
+	RemoveEntityCollideCallback("Enter","Player","removedesc");
+}
+
+//STOP EXIT//
+
+//////////////////////////////////////////////////////////
+/*This function is run the FIRST time the map is loaded */
+void OnStart()
+{
+	SetGlobalVar("iron_mine_shafts_visited",1);
+	if(GetGlobalVar("lead_mine_shafts_visited")==1) ClearSavedMaps();
+	
+	SetMapGameNameTrans("SaveNames", "level01_13_A_iron_mine_shafts");
+	
+	
+	//---- AREA INIT ------------
+	AddEntityCollideCallback("Enter","Player","removedesc","RemoveDoorDesc");
+	AddEntityCollideCallback("Enter","stick01","stickup","Up_Enter");
+	AddEntityCollideCallback("Enter","stick01","stickdown","Down_Enter");
+	AddEntityCollideCallback("Enter","Player","activatedamageplayer","PlayerDamageEnter");
+	AddEntityCollideCallback("Leave","Player","activatedamageplayer","PlayerDamageLeave");
+	AddEntityCollideCallback("Enter","Player","triggermusic","TriggerMusic01");
+	AddEntityCollideCallback("Enter","Player","triggerworm","TriggerWorm01");
+	AddEntityCollideCallback("During","Player","killplayer1","KillPlayer01");
+	AddEntityCollideCallback("During","Player","killplayer2","KillPlayer02");
+	AddEntityCollideCallback("Enter","Player","descegg","HatchEggs01");
+	AddEntityCollideCallback("Enter","Player","trigger2spiders","ActivateSpider01");
+	AddEntityCollideCallback("Enter","Player","endlevel","EndLevel01");
+	AddEntityCollideCallback("Enter","worm","disableworm","DisableWorm");
+	AddEntityCollideCallback("Enter","worm","wormmessage","MessageWorm");
+
+	AddEntityCollideCallback("Enter","Player","afterwormattack","SaveAfterWorm");
+		
+	SetAreaCustomIcon("startdoor", "DoorLink");
+	
+	SetupDamageArea("disablespiders",1000,2,100,true,true);
+
+
+	//---- AUDIO INIT ------------
+	StopSoundEntity("wormamb1",false);
+	StopSoundEntity("wormamb2",false);
+	StopSoundEntity("wormamb3",false);
+	StopSoundEntity("wormamb4",false);
+	StopSoundEntity("egghatch",false);
+	StopSoundEntity("alarm",false);
+	
+	
+	//---- ENTITY INIT ------------
+	SetGameEntityActive("worm",false);
+	
+	SetGameEntityActive("descbrokendoor", false);
+		
+	SetGameEntityActive("activatedamageplayer", false);
+	SetGameEntityActive("elight02", false);
+	
+	SetDoorLocked("rustydoors", true);
+	
+	for(int i=1;i<=5;i++)
+		AddEntityCallback("OnBreak","egg0"+i,"BreakEgg0"+i);
+	for(int i=1;i<=5;i++)	
+		SetGameEntityActive("eggspider"+i,false);
+	for(int i=1;i<=5;i++)	
+		SetGameEntityActive("spider"+i,false);	
+	
+	
+	//---- INTERACT INIT ------------
+	AddEntityCallback("PlayerInteract","startdoor","StartDoorInteract01");
+	AddEntityCallback("PlayerExamine","verticaldoor01","ExamineExit");
+	
+	
+	//---- TEXT INIT ------------
+	SetGameEntityDescriptionOnceTrans("descpit1","01_13_A_iron_mine","DescPit01");
+	SetGameEntityDescriptionOnceTrans("descpit2","01_13_A_iron_mine","DescPit02");
+	SetGameEntityDescriptionOnceTrans("descstick","01_13_A_iron_mine","DescStick01");
+	SetGameEntityDescriptionOnceTrans("descmachines","01_13_A_iron_mine","DescMachines01");
+	SetGameEntityDescriptionOnceTrans("descegg","01_13_A_iron_mine","DescEggs01");
+	SetGameEntityDescriptionOnceTrans("verticaldoor01","01_13_A_iron_mine","DescDoor01");
+	SetGameEntityDescriptionOnceTrans("descbrokendoor","01_13_A_iron_mine","DescBrokenDoor");
+	SetGameEntityDescriptionOnceTrans("descblood","01_13_A_iron_mine","DescBlood");
+	SetGameEntityDescriptionOnceTrans("descbagpile","01_13_A_iron_mine","DescBagPile");
+	SetGameEntityDescriptionOnceTrans("descpaperpile","01_13_A_iron_mine","DescPaperPile");
+	
+	
+	//---- SPECIAL ENTER EFFECTS ------------
+	StopSoundEntity("wormrumble",false);
+	FadeInSoundEntity("wormrumble", 0.2f);
+	StartScreenShake(0.02f, 4,4,4);
+	CreateTimer("special1", 4, "SpecialIntro01",false);
+	for(int i=1;i<=6;i++)
+	{
+		CreateTimer("dusteffect"+i, 0.9f+(i/2), "DustEffect0"+i,false);
+	}
+	
+	
+	//---- VARIABLE INIT ------------
+	CreateLocalVar("spider", 1); //Used to spawn a set ammount of spiders.
+	CreateLocalVar("stupid", 0); //Used to spawn additional spiders.
+	
+	
+	AutoSave();
+}	
+
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is loaded */
+void OnLoad()
+{
+	//---- MAP INIT ------------
+	PlayGameMusic("penumbra_music_E1_A8", 0.6f,0.4f,true, 0);
+	
+	PreloadSound("horror_5_whisper_ironminea");
+	
+	SetSkyboxActive(true);
+	SetSkyboxColor(	0.1, 	//Red 
+			0.07, 	//Green
+			0.07, 	//Blue
+			1); 	//Alpha, always set this to 1.
+	SetSkybox("");	
+	
+	SetAmbientColor(0.1,0.07,0.07);
+	SetFogActive(true);
+	SetFogProperties(7, //The distance at which fog start
+			25,  //The distance at which fog has reach max intensity
+			0.1,0.07,0.07 //Color of fog (r,g,b)
+			);
+}
+
+
+///////////////////////////////////////
+/*This function is run 60 times a sec*/
+void OnUpdate()
+{	
+
+}
+
+/////////////////////////////////////////////////////
+/*This function is run everytime the map is unloaded */
+void OnExit()
+{
+	RemoveNotebookTask("01_13_exit");
+}

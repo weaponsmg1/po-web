@@ -1,0 +1,52 @@
+<ENTITY>
+	<MAIN 
+		Name="door_explosiveroom" 
+		Type="SwingDoor" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "doorShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Expl_Door"
+		Mass="21"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.8"
+		LinearDamping = "0.3"
+		MaxAngularSpeed = "10"
+		MaxLinearSpeed = "10"
+		BlocksSound = "true"
+	/>
+
+	<PHYSICS
+		SubName = "karmShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Special_Expl_Door"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0"
+		LinearDamping = "0"
+		MaxAngularSpeed = "0"
+		MaxLinearSpeed = "0"
+		BlocksSound = "true"
+		ContinuousCollision = "true"
+	/>
+
+	
+	<GRAPHICS
+		ModelFile = "door_explosiveroom.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		Health = "65"
+		Toughness = "9"
+		
+		BreakSound = "break_wooden_door"
+		BreakEntity = "door_explosiveroom_broken.ent"
+		BreakPS = "particle_expl_dust_small"
+	/>
+	
+</ENTITY>

@@ -1,0 +1,33 @@
+<ENTITY>
+	<MAIN 
+		Name="boat_life_ring" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Hard"
+		Mass="4.8"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxLinearSpeed = "6"
+		MaxAngularSpeed = "1"
+		BlocksSound = "false"
+	/>
+	
+		
+	<GRAPHICS
+		ModelFile = "boat_life_ring.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		PickAtPoint = "True"
+	/>
+	
+</ENTITY>

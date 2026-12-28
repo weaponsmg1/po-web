@@ -1,0 +1,37 @@
+<ENTITY>
+	<MAIN 
+		Name="iron_mine_wall_piece" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Rock"
+		Mass="40"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxLinearSpeed = "6"
+		MaxAngularSpeed = "8"
+		BlocksSound = "false"
+		ContinuousCollision = "true"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	
+	<GRAPHICS
+		ModelFile = "iron_mine_wall_piece"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+		MaxInteractDist = "2"
+		PickAtPoint = "True"
+	/>
+	
+</ENTITY>

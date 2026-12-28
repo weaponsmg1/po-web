@@ -1,0 +1,4 @@
+<SOUNDENTITY>
+  <MAIN MainSound="mine_crunch_loop" StartSound="" StopSound="" />
+  <PROPERTIES Volume="0.8" MinDistance="2" MaxDistance="22" Random="1" Interval="0" FadeEnd="False" FadeStart="False" Stream="False" Loop="True" Use3D="True" Blockable="True" BlockVolumeMul="0.1" Priority="0" />
+</SOUNDENTITY>

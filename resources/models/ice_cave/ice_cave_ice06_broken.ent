@@ -1,0 +1,80 @@
+<ENTITY>
+	<MAIN 
+		Name="ice_cave_ice06_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "pieceShape1"
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Ice_Heavy"
+		Mass="600"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxLinearSpeed = "4"
+		MaxAngularSpeed = "4"
+		BlocksSound = "false"
+		PushedByCharacterGravity = "true"
+	/>
+	<PHYSICS
+		SubName = "pieceShape2"
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Ice_Heavy"
+		Mass="80"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxLinearSpeed = "4"
+		MaxAngularSpeed = "4"
+		BlocksSound = "false"
+		PushedByCharacterGravity = "true"
+	/>
+	<PHYSICS
+		SubName = "pieceShape3"
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Ice_Heavy"
+		Mass="80"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxLinearSpeed = "4"
+		MaxAngularSpeed = "4"
+		BlocksSound = "false"
+		PushedByCharacterGravity = "true"
+	/>
+	<PHYSICS
+		SubName = "pieceShape4"
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		Material="Ice_Heavy"
+		Mass="140"
+		InertiaScale = "1 1 1"
+		AngularDamping = "1"
+		LinearDamping = "1"
+		MaxLinearSpeed = "4"
+		MaxAngularSpeed = "4"
+		BlocksSound = "false"
+		PushedByCharacterGravity = "true"
+	/>
+
+	<GRAPHICS
+		ModelFile = "ice_cave_ice06_broken"	
+		CastShadows = "True"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+		
+		CanBeThrown = "False"
+	/>
+	
+</ENTITY>

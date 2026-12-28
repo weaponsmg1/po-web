@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="ModulativeX2" PhysicsMaterial="Generic_Soft" UseAlpha="False" DepthTest="True" />
+  <TextureUnits>
+    <Diffuse File="mine_spiderweb.jpg" Compress="false" Type="2D" Mipmaps="true" Wrap="Repeat" AnimMode="None" AnimFrameTime="1" />
+  </TextureUnits>
+</Material>

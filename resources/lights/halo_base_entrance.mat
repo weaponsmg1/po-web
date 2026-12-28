@@ -1,0 +1,6 @@
+<Material>
+  <Main Type="Additive" PhysicsMaterial="Default" UseAlpha="False" DepthTest="False" Value="" />
+  <TextureUnits>
+    <Diffuse File="halo_base_entrance.jpg" Compress="false" Type="2D" Mipmaps="false" Wrap="Repeat" AnimMode="None" AnimFrameTime="" />
+  </TextureUnits>
+</Material>

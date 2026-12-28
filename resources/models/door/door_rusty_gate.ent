@@ -1,0 +1,113 @@
+<ENTITY>
+	<MAIN 
+		Name="door_rusty_gate" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "rightgShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="50"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "1"
+		MaxLinearSpeed = "1"
+		BlocksSound = "false"
+	/>
+
+	<PHYSICS
+		SubName = "leftgShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal_Heavy"
+		Mass="50"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "1"
+		MaxLinearSpeed = "1"
+		BlocksSound = "false"
+	/>
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = "metal_hatch_large_max"
+		MaxLimit_MinSpeed = "0.1"
+		MaxLimit_MaxSpeed = "2"
+		
+		MinLimit_Sound = "metal_hatch_large_min"
+		MinLimit_MinSpeed = "0.1"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = "open_metal_hatch"
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "7"
+	>
+		<Controller
+			Name = "Move"
+			Active = "false"
+			
+			Type = "Pid"
+			A= "1" B="0" C="0"
+			IntegralSize = "10"
+			 
+			Input = "JointDist"
+			InputAxis = "X"
+			DestValue = "1.5"
+			
+			Output = "Force"
+			OutputAxis = "X"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			LogInfo = "false"
+		/>
+	</JOINT>
+	
+	<JOINT
+		Name = "joint2"
+	
+		MaxLimit_Sound = "metal_hatch_large_max"
+		MaxLimit_MinSpeed = "0.1"
+		MaxLimit_MaxSpeed = "2"
+		
+		MinLimit_Sound = "metal_hatch_large_min"
+		MinLimit_MinSpeed = "0.1"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = "open_metal_hatch"
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "7"
+	>
+		<Controller
+			Name = "Move"
+			Active = "false"
+			
+			Type = "Pid"
+			A= "1" B="0" C="0"
+			IntegralSize = "10"
+			 
+			Input = "JointDist"
+			InputAxis = "X"
+			DestValue = "-1.5"
+			
+			Output = "Force"
+			OutputAxis = "X"
+			MaxOutput = "0"
+			MulMassWithOutput = "true"
+			LogInfo = "false"
+		/>
+	</JOINT>
+	
+	<GRAPHICS
+		ModelFile = "door_rusty_gate"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

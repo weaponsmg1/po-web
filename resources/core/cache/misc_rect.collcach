@@ -1,0 +1,38 @@
+<ColladaCache>
+    <ImageRoot Size="1">
+        <Image Id="file1" Name="file1" Source="misc_rect.jpg" />
+    </ImageRoot>
+    <TextureRoot Size="1">
+        <Texture Id="file1-DIFFUSE" Name="" Image="#file1" />
+    </TextureRoot>
+    <MaterialRoot Size="1">
+        <Material Id="blinn1" Name="blinn1" Texture="#file1-DIFFUSE" Color="0 0 0 1" />
+    </MaterialRoot>
+    <LightRoot Size="0" />
+    <AnimationRoot Size="0" />
+    <ControllerRoot Size="0" />
+    <GeometryRoot Size="1">
+        <Geometry Id="pPlaneShape1-lib" Name="pPlaneShape1" Material="blinn1">
+            <IndexVec Size="6">
+                <Indices>0 1 2 1 3 2 </Indices>
+            </IndexVec>
+            <VertexVec Size="4">
+                <Positions>-1 -2.22045e-016 1 1 -2.22045e-016 1 -1 2.22045e-016 -1 1 2.22045e-016 -1 </Positions>
+                <Normals>0 1 2.22045e-016 0 1 2.22045e-016 0 1 2.22045e-016 0 1 2.22045e-016 </Normals>
+                <UV>0 1 0 1 1 0 0 0 0 1 0 0 </UV>
+                <Tangents>1 0 0 -1 1 0 0 -1 1 0 0 -1 1 0 0 -1 </Tangents>
+            </VertexVec>
+            <ExtraVertexVec Size="4">
+                <ExtraVertex Size="4">0 0 0 0 1 1 1 1 2 2 2 2 3 3 3 3 </ExtraVertex>
+                <ExtraNum>1 1 1 1 </ExtraNum>
+            </ExtraVertexVec>
+        </Geometry>
+    </GeometryRoot>
+    <Scene StartTime="0.000000" EndTime="3.000000" DeltaTime="3.000000">
+        <Root>
+            <Node Id="pPlane1" Name="pPlane1" Type="" Source="pPlaneShape1-lib" SourceIsFile="false" Transform="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1" WorldTransform="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1" Scale="1 1 1" Count="0">
+                <TransformRoot />
+            </Node>
+        </Root>
+    </Scene>
+</ColladaCache>

@@ -1,0 +1,50 @@
+<ENTITY>
+	<MAIN 
+		Name="refinery_ladder_joint" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "ladderShape"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		HasGravity = "true"
+		Material="Metal"
+		Mass="20"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.9"
+		LinearDamping = "0.9"
+		BlocksSound = "false"
+	/>
+	
+	<JOINT
+		Name = "joint1"
+	
+		MaxLimit_Sound = ""
+		MaxLimit_MinSpeed = "0.3"
+		MaxLimit_MaxSpeed = "3"
+		
+		MinLimit_Sound = ""
+		MinLimit_MinSpeed = "0.2"
+		MinLimit_MaxSpeed = "2"
+		
+		MoveSound = ""
+		MinMoveSpeed = "0.5"
+		MaxMoveSpeed = "3"
+		
+		MinLimit = "0"
+		MaxLimit = "0"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "refinery_ladder_joint"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

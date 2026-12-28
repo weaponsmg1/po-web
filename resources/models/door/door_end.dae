@@ -1,0 +1,3504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.0">
+  <asset>
+    <contributor>
+      <author>Laptop</author>
+      <authoring_tool>Maya 7.0 | ColladaMaya v0.88</authoring_tool>
+      <comments>Collada Maya Export Options: bakeTransforms=0;exportPolygonMeshes=1;bakeLighting=0;isSampling=0;
+curveConstrainSampling=0;exportCameraAsLookat=0;relativePaths=0;
+exportLights=1;exportCameras=1;exportJointsAndSkin=1;
+exportAnimations=1;exportTriangles=1;exportInvisibleNodes=0;
+exportNormals=1;exportTexCoords=1;exportVertexColors=1;exportTangents=1;
+exportTexTangents=1;exportConstraints=1;exportPhysics=1;exportXRefs=1;
+dereferenceXRefs=0;cameraXFov=0;cameraYFov=1</comments>
+      <source_data>file://C|/penumbra2/work_models/door/end_door/end_door.mb</source_data>
+    </contributor>
+    <created>2006-12-16T15:09:41Z</created>
+    <modified>2006-12-16T15:09:41Z</modified>
+    <unit name="meter" meter="1.000000"/>
+    <up_axis>Y_UP</up_axis>
+  </asset>
+  <library_images>
+    <image id="file1-image" name="file1">
+      <init_from>file://C|/penumbra2/redist/models/door/door_end.jpg</init_from>
+    </image>
+    <image id="file2-image" name="file2">
+      <init_from>file://C|/penumbra2/redist/billboards/flashlight_lightray.jpg</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="lambert1" name="lambert1">
+      <instance_effect url="#lambert1-fx"/>
+    </material>
+    <material id="lambert3" name="lambert3">
+      <instance_effect url="#lambert3-fx"/>
+    </material>
+    <material id="lambert4" name="lambert4">
+      <instance_effect url="#lambert4-fx"/>
+    </material>
+  </library_materials>
+  <library_effects>
+    <effect id="lambert1-fx" name="lambert1">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <color sid="diffuse">0.500000 0.500000 0.500000 1.000000</color>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="lambert3-fx" name="lambert3">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <texture texture="file1-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="lambert4-fx" name="lambert4">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <texture texture="file2-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="_collider_box_bShape1-lib" name="_collider_box_bShape1">
+      <mesh>
+        <source id="_collider_box_bShape1-lib-Position">
+          <float_array count="24" id="_collider_box_bShape1-lib-Position-array">
+-0.500000 -0.500000 0.500000
+0.500000 -0.500000 0.500000
+-0.500000 0.500000 0.500000
+0.500000 0.500000 0.500000
+-0.500000 0.500000 -0.500000
+0.500000 0.500000 -0.500000
+-0.500000 -0.500000 -0.500000
+0.500000 -0.500000 -0.500000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape1-lib-Normal">
+          <float_array count="72" id="_collider_box_bShape1-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_collider_box_bShape1-lib-Tangent">
+          <float_array count="72" id="_collider_box_bShape1-lib-Tangent-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-Tangent-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape1-lib-Binormal">
+          <float_array count="72" id="_collider_box_bShape1-lib-Binormal-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-Binormal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape1-lib-map1" name="map1">
+          <float_array count="28" id="_collider_box_bShape1-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape1-lib-map1-tangents">
+          <float_array count="18" id="_collider_box_bShape1-lib-map1-tangents-array">
+0 0 -1.000000
+0 0 1.000000
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-map1-tangents-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape1-lib-map1-binormals">
+          <float_array count="18" id="_collider_box_bShape1-lib-map1-binormals-array">
+0 1.000000 0
+0 1.000000 0
+0 -1.000000 0
+0 0 -1.000000
+0 0 1.000000
+0 1.000000 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-map1-binormals-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_collider_box_bShape1-lib-Vertex">
+          <input semantic="POSITION" source="#_collider_box_bShape1-lib-Position"/>
+        </vertices>
+        <triangles material="lambert1" count="12">
+          <input semantic="VERTEX" offset="0" source="#_collider_box_bShape1-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_collider_box_bShape1-lib-Normal"/>
+          <input semantic="TANGENT" offset="1" source="#_collider_box_bShape1-lib-Tangent"/>
+          <input semantic="BINORMAL" offset="1" source="#_collider_box_bShape1-lib-Binormal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_collider_box_bShape1-lib-map1"/>
+          <input semantic="TEXTANGENT" offset="3" set="0" source="#_collider_box_bShape1-lib-map1-tangents"/>
+          <input semantic="TEXBINORMAL" offset="3" set="0" source="#_collider_box_bShape1-lib-map1-binormals"/>
+          <p>0 0 0 5 1 1 1 5 2 3 2 5 1 1 1 5 3 2 3 5 2 3 2 5 2 4 2 3 3 5 3 3 4 7 4 3 3 5 3 3 5 6 5 3 4 7 4 3 4 8 4 2 5 9 5 2 6 11 6 2 5 9 5 2 7 10 7 2 6 11 6 2 6 12 6 4 7 13 7 4 0 15 8 4 7 13 7 4 1 14 9 4 0 15 8 4 1 16 1 0 7 17 10 0 3 19 3 0 7 17 10 0 5 18 11 0 3 19 3 0 6 20 12 1 0 21 0 1 4 23 13 1 0 21 0 1 2 22 2 1 4 23 13 1</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_collider_box_bShape2-lib" name="_collider_box_bShape2">
+      <mesh>
+        <source id="_collider_box_bShape2-lib-Position">
+          <float_array count="24" id="_collider_box_bShape2-lib-Position-array">
+-0.500000 -0.500000 0.500000
+0.500000 -0.500000 0.500000
+-0.500000 0.500000 0.500000
+0.500000 0.500000 0.500000
+-0.500000 0.500000 -0.500000
+0.500000 0.500000 -0.500000
+-0.500000 -0.500000 -0.500000
+0.500000 -0.500000 -0.500000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape2-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape2-lib-Normal">
+          <float_array count="72" id="_collider_box_bShape2-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape2-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_collider_box_bShape2-lib-Tangent">
+          <float_array count="72" id="_collider_box_bShape2-lib-Tangent-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape2-lib-Tangent-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape2-lib-Binormal">
+          <float_array count="72" id="_collider_box_bShape2-lib-Binormal-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape2-lib-Binormal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape2-lib-map1" name="map1">
+          <float_array count="28" id="_collider_box_bShape2-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape2-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape2-lib-map1-tangents">
+          <float_array count="18" id="_collider_box_bShape2-lib-map1-tangents-array">
+0 0 -1.000000
+0 0 1.000000
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape2-lib-map1-tangents-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape2-lib-map1-binormals">
+          <float_array count="18" id="_collider_box_bShape2-lib-map1-binormals-array">
+0 1.000000 0
+0 1.000000 0
+0 -1.000000 0
+0 0 -1.000000
+0 0 1.000000
+0 1.000000 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape2-lib-map1-binormals-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_collider_box_bShape2-lib-Vertex">
+          <input semantic="POSITION" source="#_collider_box_bShape2-lib-Position"/>
+        </vertices>
+        <triangles material="lambert1" count="12">
+          <input semantic="VERTEX" offset="0" source="#_collider_box_bShape2-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_collider_box_bShape2-lib-Normal"/>
+          <input semantic="TANGENT" offset="1" source="#_collider_box_bShape2-lib-Tangent"/>
+          <input semantic="BINORMAL" offset="1" source="#_collider_box_bShape2-lib-Binormal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_collider_box_bShape2-lib-map1"/>
+          <input semantic="TEXTANGENT" offset="3" set="0" source="#_collider_box_bShape2-lib-map1-tangents"/>
+          <input semantic="TEXBINORMAL" offset="3" set="0" source="#_collider_box_bShape2-lib-map1-binormals"/>
+          <p>0 0 0 5 1 1 1 5 2 3 2 5 1 1 1 5 3 2 3 5 2 3 2 5 2 4 2 3 3 5 3 3 4 7 4 3 3 5 3 3 5 6 5 3 4 7 4 3 4 8 4 2 5 9 5 2 6 11 6 2 5 9 5 2 7 10 7 2 6 11 6 2 6 12 6 4 7 13 7 4 0 15 8 4 7 13 7 4 1 14 9 4 0 15 8 4 1 16 1 0 7 17 10 0 3 19 3 0 7 17 10 0 5 18 11 0 3 19 3 0 6 20 12 1 0 21 0 1 4 23 13 1 0 21 0 1 2 22 2 1 4 23 13 1</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_collider_box_bShape3-lib" name="_collider_box_bShape3">
+      <mesh>
+        <source id="_collider_box_bShape3-lib-Position">
+          <float_array count="24" id="_collider_box_bShape3-lib-Position-array">
+-0.500000 -0.500000 0.500000
+0.500000 -0.500000 0.500000
+-0.500000 0.500000 0.500000
+0.500000 0.500000 0.500000
+-0.500000 0.500000 -0.500000
+0.500000 0.500000 -0.500000
+-0.500000 -0.500000 -0.500000
+0.500000 -0.500000 -0.500000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape3-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape3-lib-Normal">
+          <float_array count="72" id="_collider_box_bShape3-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape3-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_collider_box_bShape3-lib-Tangent">
+          <float_array count="72" id="_collider_box_bShape3-lib-Tangent-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape3-lib-Tangent-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape3-lib-Binormal">
+          <float_array count="72" id="_collider_box_bShape3-lib-Binormal-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape3-lib-Binormal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape3-lib-map1" name="map1">
+          <float_array count="28" id="_collider_box_bShape3-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape3-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape3-lib-map1-tangents">
+          <float_array count="18" id="_collider_box_bShape3-lib-map1-tangents-array">
+0 0 -1.000000
+0 0 1.000000
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape3-lib-map1-tangents-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape3-lib-map1-binormals">
+          <float_array count="18" id="_collider_box_bShape3-lib-map1-binormals-array">
+0 1.000000 0
+0 1.000000 0
+0 -1.000000 0
+0 0 -1.000000
+0 0 1.000000
+0 1.000000 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape3-lib-map1-binormals-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_collider_box_bShape3-lib-Vertex">
+          <input semantic="POSITION" source="#_collider_box_bShape3-lib-Position"/>
+        </vertices>
+        <triangles material="lambert1" count="12">
+          <input semantic="VERTEX" offset="0" source="#_collider_box_bShape3-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_collider_box_bShape3-lib-Normal"/>
+          <input semantic="TANGENT" offset="1" source="#_collider_box_bShape3-lib-Tangent"/>
+          <input semantic="BINORMAL" offset="1" source="#_collider_box_bShape3-lib-Binormal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_collider_box_bShape3-lib-map1"/>
+          <input semantic="TEXTANGENT" offset="3" set="0" source="#_collider_box_bShape3-lib-map1-tangents"/>
+          <input semantic="TEXBINORMAL" offset="3" set="0" source="#_collider_box_bShape3-lib-map1-binormals"/>
+          <p>0 0 0 5 1 1 1 5 2 3 2 5 1 1 1 5 3 2 3 5 2 3 2 5 2 4 2 3 3 5 3 3 4 7 4 3 3 5 3 3 5 6 5 3 4 7 4 3 4 8 4 2 5 9 5 2 6 11 6 2 5 9 5 2 7 10 7 2 6 11 6 2 6 12 6 4 7 13 7 4 0 15 8 4 7 13 7 4 1 14 9 4 0 15 8 4 1 16 1 0 7 17 10 0 3 19 3 0 7 17 10 0 5 18 11 0 3 19 3 0 6 20 12 1 0 21 0 1 4 23 13 1 0 21 0 1 2 22 2 1 4 23 13 1</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="doorShape-lib" name="doorShape">
+      <mesh>
+        <source id="doorShape-lib-Position">
+          <float_array count="390" id="doorShape-lib-Position-array">
+-0.860049 1.755792 0.062164
+1.152030 1.755792 0.062164
+-0.860049 4.308574 0.062164
+1.152030 4.308574 0.062164
+-0.860049 4.308574 -0.144743
+1.152030 4.308574 -0.144743
+-0.860049 1.755792 -0.144743
+1.152030 1.755792 -0.144743
+-0.860049 4.123698 0.062164
+-0.860049 4.123698 -0.144743
+1.152030 4.123698 -0.144743
+1.152030 4.123698 0.062164
+-0.860049 3.931871 0.062164
+-0.860049 3.931871 -0.144743
+1.152030 3.931871 -0.144743
+1.152030 3.931871 0.062164
+-0.355634 4.123698 0.062164
+-0.603359 3.931871 0.062164
+-0.603359 1.755792 0.062164
+-0.603359 1.755792 -0.144743
+-0.603359 3.931871 -0.144743
+-0.603359 4.123698 -0.144743
+-0.603359 4.308574 -0.144743
+-0.603359 4.308574 0.062164
+0.644722 4.123698 0.062164
+0.853161 3.931871 0.062164
+0.853161 1.755792 0.062164
+0.853161 1.755792 -0.144743
+0.853161 3.931871 -0.144743
+0.853161 4.123698 -0.144743
+0.853161 4.308574 -0.144743
+0.853161 4.308574 0.062164
+-0.603359 2.144913 0.062164
+0.853161 2.144913 0.062164
+1.152030 2.144913 0.062164
+1.152030 2.144913 -0.144743
+0.853161 2.144913 -0.144743
+-0.603359 2.144913 -0.144743
+-0.860049 2.144913 -0.144743
+-0.860049 2.144913 0.062164
+-0.362457 1.951234 0.062164
+0.588318 1.951234 0.062164
+1.152030 1.951234 0.062164
+1.152030 1.951234 -0.144743
+0.853161 1.951234 -0.144743
+-0.603359 1.951234 -0.144743
+-0.860049 1.951234 -0.144743
+-0.860049 1.951234 0.062164
+0.780335 3.842431 0.168967
+-0.530533 3.842431 0.168967
+0.592740 4.015074 0.168967
+-0.307581 4.015074 0.168967
+-0.530533 2.234168 0.168967
+0.780335 2.234168 0.168967
+-0.313721 2.059857 0.168967
+0.541976 2.059857 0.168967
+0.780335 3.568798 0.168967
+0.853161 3.658238 0.062164
+1.152030 3.658238 0.062164
+1.152030 3.658238 -0.144743
+0.853161 3.658238 -0.144743
+-0.603359 3.658238 -0.144743
+-0.860049 3.658238 -0.144743
+-0.860049 3.658238 0.062164
+-0.603359 3.658238 0.062164
+-0.530533 3.568798 0.168967
+-0.160826 3.842431 0.168967
+-0.160826 3.568798 0.168967
+-0.160826 2.234168 0.168967
+-0.072387 2.059857 0.168967
+-0.094308 1.951234 0.062164
+-0.192574 1.755792 0.062164
+-0.192574 1.755792 -0.144743
+-0.192574 1.951234 -0.144743
+-0.192574 2.144913 -0.144743
+-0.192574 3.658238 -0.144743
+-0.192574 3.931871 -0.144743
+-0.192574 4.123698 -0.144743
+-0.192574 4.308574 -0.144743
+-0.192574 4.308574 0.062164
+-0.073501 4.123698 0.062164
+-0.053661 4.015074 0.168967
+0.438714 3.842431 0.168967
+0.438714 3.568798 0.168967
+0.438714 2.234168 0.168967
+0.318976 2.059857 0.168967
+0.340539 1.951234 0.062164
+0.473582 1.755792 0.062164
+0.473582 1.755792 -0.144743
+0.473582 1.951234 -0.144743
+0.473582 2.144913 -0.144743
+0.473582 3.658238 -0.144743
+0.473582 3.931871 -0.144743
+0.473582 4.123698 -0.144743
+0.473582 4.308574 -0.144743
+0.473582 4.308574 0.062164
+0.384022 4.123698 0.062164
+0.358110 4.015074 0.168967
+-0.115861 3.589319 0.168951
+0.393748 3.589319 0.168967
+0.393748 3.821907 0.168967
+-0.115861 3.821907 0.168951
+-0.115861 3.589319 0.128434
+0.393748 3.589319 0.128450
+0.393748 3.821907 0.128450
+-0.115861 3.821907 0.128434
+-0.160826 3.568798 0.205499
+0.438714 3.568798 0.205499
+0.393748 3.589319 0.205499
+-0.115861 3.589319 0.205483
+0.438714 3.842431 0.205499
+0.393748 3.821907 0.205499
+-0.160826 3.842431 0.205499
+-0.115861 3.821907 0.205483
+-1.163970 0.082461 0.196536
+-0.858591 0.082461 0.196536
+-1.163970 5.195931 0.196536
+-0.858591 5.195931 0.196536
+-1.163970 5.195931 -0.059325
+-0.858591 5.195931 -0.059325
+-1.163970 0.082461 -0.059325
+-0.858591 0.082461 -0.059325
+1.167924 0.082461 0.196536
+1.473303 0.082461 0.196536
+1.167924 5.195931 0.196536
+1.473303 5.195931 0.196536
+1.167924 5.195931 -0.059325
+1.473303 5.195931 -0.059325
+1.167924 0.082461 -0.059325
+1.473303 0.082461 -0.059325
+</float_array>
+          <technique_common>
+            <accessor source="#doorShape-lib-Position-array" count="130" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="doorShape-lib-Normal">
+          <float_array count="1440" id="doorShape-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 -0.000000
+0 1.000000 -0.000000
+0 1.000000 -0.000000
+0 1.000000 -0.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+-0.000000 -1.000000 0
+-0.000000 -1.000000 0
+-0.000000 -1.000000 0
+-0.000000 -1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 1.000000 0.000000
+0 1.000000 0.000000
+0 1.000000 0.000000
+0 1.000000 0.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 1.000000 0.000000
+0 1.000000 0.000000
+0 1.000000 0.000000
+0 1.000000 0.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0.460550 0.500434 0.733117
+0.460550 0.500434 0.733117
+0.460550 0.500434 0.733117
+0.460550 0.500434 0.733117
+0 0.701106 0.713057
+0 0.701106 0.713057
+0 0.701106 0.713057
+0 0.701106 0.713057
+-0.416051 0.537288 0.733637
+-0.416051 0.537288 0.733637
+-0.416051 0.537288 0.733637
+-0.416051 0.537288 0.733637
+0.826207 0.000000 0.563367
+0.826207 0.000000 0.563367
+0.826207 0.000000 0.563367
+0.826207 0.000000 0.563367
+-0.826205 0 0.563369
+-0.826205 0 0.563369
+-0.826205 0 0.563369
+-0.826205 0 0.563369
+0 -0.701109 0.713054
+0 -0.701109 0.713054
+0 -0.701109 0.713054
+0 -0.701109 0.713054
+0.401637 -0.549212 0.732839
+0.401637 -0.549212 0.732839
+0.401637 -0.549212 0.732839
+0.401637 -0.549212 0.732839
+-0.426011 -0.529883 0.733307
+-0.426011 -0.529883 0.733307
+-0.426011 -0.529883 0.733307
+-0.426011 -0.529883 0.733307
+0.826207 0 0.563367
+0.826207 0 0.563367
+0.826207 0 0.563367
+0.826207 0 0.563367
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+-0.826205 0 0.563369
+-0.826205 0 0.563369
+-0.826205 0 0.563369
+-0.826205 0 0.563369
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 -0.701109 0.713054
+0 -0.701109 0.713054
+0 -0.701109 0.713054
+0 -0.701109 0.713054
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 1.000000 0.000000
+0 1.000000 0.000000
+0 1.000000 0.000000
+0 1.000000 0.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0.701106 0.713057
+0 0.701106 0.713057
+0 0.701106 0.713057
+0 0.701106 0.713057
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+-0.000031 0 1.000000
+-0.000031 0 1.000000
+-0.000031 0 1.000000
+-0.000031 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 -0.701109 0.713054
+0 -0.701109 0.713054
+0 -0.701109 0.713054
+0 -0.701109 0.713054
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 -1.000000 0.000000
+0 -1.000000 0.000000
+0 -1.000000 0.000000
+0 -1.000000 0.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 1.000000 -0.000000
+0 1.000000 -0.000000
+0 1.000000 -0.000000
+0 1.000000 -0.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0.701106 0.713057
+0 0.701106 0.713057
+0 0.701106 0.713057
+0 0.701106 0.713057
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0.000170 0.000194 1.000000
+-0.000007 0.000194 1.000000
+-0.000007 0.000194 1.000000
+0.000170 0.000194 1.000000
+-0.000007 -0.000194 1.000000
+-0.000007 -0.000194 1.000000
+0.000170 -0.000194 1.000000
+0.000170 -0.000194 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 -0.000000
+0 1.000000 -0.000000
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 -0.000001
+0 -1.000000 -0.000001
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+0 -1.000000 0.000000
+0 -1.000000 0.000000
+0 -1.000000 0.000000
+0 -1.000000 0.000000
+0 1.000000 0.000000
+0 1.000000 0.000000
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 -1.000000 0.000001
+0 -1.000000 0.000001
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#doorShape-lib-Normal-array" count="480" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="doorShape-lib-Tangent">
+          <float_array count="1440" id="doorShape-lib-Tangent-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#doorShape-lib-Tangent-array" count="480" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="doorShape-lib-Binormal">
+          <float_array count="1440" id="doorShape-lib-Binormal-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#doorShape-lib-Binormal-array" count="480" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="doorShape-lib-map1" name="map1">
+          <float_array count="484" id="doorShape-lib-map1-array">
+0.527496 0.726394
+0.601932 0.726394
+0.601932 0.828096
+0.527496 0.828096
+0.527496 0.995073
+0.465909 0.899393
+0.601932 0.899393
+0.601932 0.995073
+0.033185 0.828096
+0.097140 0.828096
+0.170335 0.899393
+0.033185 0.899393
+0.033185 0.726394
+0.097140 0.726394
+0.097140 0.995073
+0.033185 0.995073
+0.381224 0.859021
+0.405040 0.794853
+0.505978 0.794853
+0.450550 0.859021
+0.405040 0.693152
+0.505978 0.693152
+0.415342 0.995073
+0.388880 0.899393
+0.369661 0.132318
+0.435551 0.132318
+0.505978 0.197105
+0.405040 0.197105
+0.449243 0.091946
+0.601932 0.091946
+0.601932 0.163932
+0.527496 0.163932
+0.033185 0.091946
+0.168319 0.091946
+0.097140 0.163932
+0.033185 0.163932
+0.415342 0.012959
+0.527496 0.012959
+0.376032 0.091946
+0.601932 0.012959
+0.033185 0.012959
+0.097140 0.012959
+0.118658 0.794853
+0.184533 0.859021
+0.118658 0.693152
+0.182719 0.132318
+0.118658 0.197105
+0.227894 0.693152
+0.227894 0.794853
+0.227894 0.197105
+0.254025 0.132318
+0.247548 0.091946
+0.218514 0.012959
+0.253696 0.899393
+0.218514 0.995073
+0.259558 0.859021
+0.773007 0.845069
+0.773007 0.830616
+0.788766 0.830616
+0.788766 0.845069
+0.773007 0.863425
+0.788766 0.863425
+0.773007 0.895639
+0.788766 0.895639
+0.773007 0.915504
+0.788766 0.915504
+0.773007 0.927918
+0.788766 0.927918
+0.633995 0.854075
+0.619542 0.854075
+0.619542 0.837221
+0.633995 0.837221
+0.633995 0.865890
+0.619542 0.865890
+0.619542 0.744009
+0.633995 0.744009
+0.666221 0.854075
+0.666221 0.837221
+0.633995 0.877277
+0.619542 0.877277
+0.666221 0.865890
+0.619542 0.732080
+0.633995 0.732080
+0.666221 0.744009
+0.698436 0.854075
+0.698436 0.837221
+0.666221 0.877277
+0.698436 0.865890
+0.619542 0.720042
+0.633995 0.720042
+0.666221 0.732080
+0.698436 0.744009
+0.718301 0.854075
+0.718301 0.837221
+0.698436 0.877277
+0.718301 0.865890
+0.666221 0.720042
+0.698436 0.732080
+0.718301 0.744009
+0.730714 0.854075
+0.730714 0.837221
+0.718301 0.877277
+0.730714 0.865890
+0.698436 0.720042
+0.718301 0.732080
+0.730714 0.744009
+0.730714 0.877277
+0.718301 0.720042
+0.730714 0.732080
+0.730714 0.720042
+0.756194 0.892239
+0.756194 0.877786
+0.771953 0.877786
+0.771953 0.892239
+0.756194 0.910595
+0.771953 0.910595
+0.756194 0.942809
+0.771953 0.942809
+0.756194 0.962675
+0.771953 0.962675
+0.756194 0.975088
+0.771953 0.975088
+0.732191 0.837221
+0.747950 0.837221
+0.747950 0.854075
+0.732191 0.854075
+0.732191 0.744009
+0.747950 0.744009
+0.747950 0.865890
+0.732191 0.865890
+0.732191 0.732080
+0.747950 0.732080
+0.747950 0.877277
+0.732191 0.877277
+0.732191 0.720042
+0.747950 0.720042
+0.749068 0.837221
+0.764826 0.837221
+0.764826 0.854075
+0.749068 0.854075
+0.749068 0.744009
+0.764826 0.744009
+0.764826 0.865890
+0.749068 0.865890
+0.749068 0.732080
+0.764826 0.732080
+0.764826 0.877277
+0.749068 0.877277
+0.749068 0.720042
+0.764826 0.720042
+0.227894 0.693152
+0.405040 0.693152
+0.391754 0.700779
+0.241180 0.700779
+0.405040 0.794853
+0.391754 0.787226
+0.227894 0.794853
+0.241180 0.787226
+0.277043 0.734781
+0.361843 0.734781
+0.361843 0.779983
+0.277043 0.779983
+0.366482 0.793684
+0.258778 0.793690
+0.258777 0.780203
+0.366482 0.780198
+0.366482 0.805845
+0.258777 0.805850
+0.381026 0.714695
+0.381026 0.788999
+0.365022 0.788999
+0.365022 0.714695
+0.395455 0.714695
+0.395455 0.788999
+0.371036 0.795842
+0.268365 0.795837
+0.268365 0.782981
+0.371036 0.782985
+0.371036 0.807433
+0.268365 0.807429
+0.255956 0.786929
+0.255956 0.701950
+0.271990 0.701950
+0.271990 0.786929
+0.241500 0.786929
+0.241500 0.701950
+0.264404 0.698401
+0.354991 0.698402
+0.354991 0.707095
+0.264404 0.707095
+0.381777 0.713771
+0.381777 0.787431
+0.369618 0.787431
+0.369618 0.713771
+0.246486 0.713508
+0.381183 0.713508
+0.381183 0.726434
+0.246486 0.726434
+0.382430 0.787431
+0.382430 0.713771
+0.394589 0.713771
+0.394589 0.787431
+0.871835 0.063452
+0.914219 0.063452
+0.914219 0.967357
+0.871835 0.967357
+0.624820 0.136597
+0.652880 0.136597
+0.652880 0.173625
+0.624820 0.173625
+0.658433 0.282319
+0.654291 0.282319
+0.654291 0.193991
+0.658433 0.193991
+0.683784 0.173625
+0.655724 0.173625
+0.655724 0.136597
+0.683784 0.136597
+0.970146 0.063452
+0.970146 0.967357
+0.815907 0.063452
+0.815907 0.967357
+0.871835 0.063452
+0.914219 0.063452
+0.914219 0.967357
+0.871835 0.967357
+0.624820 0.136597
+0.652880 0.136597
+0.652880 0.173625
+0.624820 0.173625
+0.658433 0.282319
+0.654291 0.282319
+0.654291 0.193991
+0.658433 0.193991
+0.683784 0.173625
+0.655724 0.173625
+0.655724 0.136597
+0.683784 0.136597
+0.970146 0.063452
+0.970146 0.967357
+0.815907 0.063452
+0.815907 0.967357
+</float_array>
+          <technique_common>
+            <accessor source="#doorShape-lib-map1-array" count="242" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="doorShape-lib-map1-tangents">
+          <float_array count="66" id="doorShape-lib-map1-tangents-array">
+-1.000000 0 0
+-1.000000 0 0.000003
+-1.000000 0 0
+0 -0.000000 -1.000000
+0 0 -1.000000
+0 0 1.000000
+0 0 1.000000
+0.563367 0 -0.826207
+0.563369 0.000001 0.826205
+0.846775 0 -0.531951
+0.864676 0.000000 0.502330
+0.869858 -0.000000 0.493303
+0.876935 -0.000000 -0.480610
+1.000000 0 -0.000170
+1.000000 0 -0.000170
+1.000000 0 0
+1.000000 0 0.000004
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0.000007
+1.000000 0 0
+1.000000 0.000004 0.000007
+</float_array>
+          <technique_common>
+            <accessor source="#doorShape-lib-map1-tangents-array" count="22" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="doorShape-lib-map1-binormals">
+          <float_array count="66" id="doorShape-lib-map1-binormals-array">
+0 0 -1.000000
+0.000003 0 1.000000
+0 1.000000 0
+-1.000000 0 0
+0 1.000000 0
+-1.000000 0 0
+0 1.000000 0
+-0.000000 1.000000 -0.000000
+-0.000000 1.000000 -0.000001
+-0.266206 0.865775 -0.423755
+-0.266176 0.848071 0.458177
+0.265046 0.843399 -0.467364
+0.263957 0.835683 0.481623
+0 1.000000 -0.000194
+0 1.000000 0.000194
+0 0 -1.000000
+-0.000004 0 1.000000
+0 0.713057 -0.701106
+0 0.713054 0.701109
+0 1.000000 -0.000194
+0 1.000000 0
+-0.000004 1.000000 0.000194
+</float_array>
+          <technique_common>
+            <accessor source="#doorShape-lib-map1-binormals-array" count="22" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="doorShape-lib-Vertex">
+          <input semantic="POSITION" source="#doorShape-lib-Position"/>
+        </vertices>
+        <triangles material="lambert3" count="248">
+          <input semantic="VERTEX" offset="0" source="#doorShape-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#doorShape-lib-Normal"/>
+          <input semantic="TANGENT" offset="1" source="#doorShape-lib-Tangent"/>
+          <input semantic="BINORMAL" offset="1" source="#doorShape-lib-Binormal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#doorShape-lib-map1"/>
+          <input semantic="TEXTANGENT" offset="3" set="0" source="#doorShape-lib-map1-tangents"/>
+          <input semantic="TEXBINORMAL" offset="3" set="0" source="#doorShape-lib-map1-binormals"/>
+          <p>57 0 0 20 58 1 1 20 25 3 3 20 58 1 1 20 15 2 2 20 25 3 3 20 31 4 56 3 3 5 57 3 30 7 59 3 3 5 57 3 5 6 58 3 30 7 59 3 28 8 68 2 14 9 69 2 60 11 71 2 14 9 69 2 59 10 70 2 60 11 71 2 27 12 110 5 7 13 111 5 26 15 113 5 7 13 111 5 1 14 112 5 26 15 113 5 58 16 122 4 59 17 123 4 15 19 125 4 59 17 123 4 14 18 124 4 15 19 125 4 62 20 136 6 63 21 137 6 13 23 139 6 63 21 137 6 12 22 138 6 13 23 139 6 9 24 143 6 8 25 142 6 4 27 147 6 8 25 142 6 2 26 146 6 4 27 147 6 30 28 78 2 5 29 79 2 29 31 72 2 5 29 79 2 10 30 73 2 29 31 72 2 11 32 129 4 10 33 128 4 3 35 133 4 10 33 128 4 5 34 132 4 3 35 133 4 24 37 5 20 11 38 6 20 31 36 4 20 31 36 4 20 11 38 6 20 3 39 7 20 13 40 139 6 12 41 138 6 9 43 143 6 12 41 138 6 8 42 142 6 9 43 143 6 29 44 72 2 10 45 73 2 28 47 68 2 10 45 73 2 14 46 69 2 28 47 68 2 15 48 125 4 14 49 124 4 11 51 129 4 14 49 124 4 10 50 128 4 11 51 129 4 24 55 5 20 25 52 3 20 11 54 6 20 25 52 3 20 15 53 2 20 11 54 6 20 16 58 10 20 8 59 11 20 17 57 9 20 12 56 8 20 17 57 9 20 8 59 11 20 63 60 12 20 64 61 13 20 12 63 8 20 64 61 13 20 17 62 9 20 12 63 8 20 6 64 120 5 19 65 118 5 0 67 121 5 19 65 118 5 18 66 119 5 0 67 121 5 13 68 99 2 20 69 92 2 62 71 100 2 20 69 92 2 61 70 93 2 62 71 100 2 9 72 102 2 21 73 95 2 13 75 99 2 21 73 95 2 20 74 92 2 13 75 99 2 4 76 106 2 22 77 101 2 9 79 102 2 22 77 101 2 21 78 95 2 9 79 102 2 2 80 66 3 23 81 64 3 4 83 67 3 23 81 64 3 22 82 65 3 4 83 67 3 16 85 10 20 23 86 14 20 8 84 11 20 8 84 11 20 23 86 14 20 2 87 15 20 48 90 18 20 50 91 19 20 82 89 17 20 97 88 16 20 82 89 17 20 50 91 19 20 83 92 20 20 56 93 21 20 82 95 17 20 56 93 21 20 48 94 18 20 82 95 17 20 88 96 114 5 27 97 110 5 87 99 115 5 27 97 110 5 26 98 113 5 87 99 115 5 92 100 76 2 28 101 68 2 91 103 77 2 28 101 68 2 60 102 71 2 91 103 77 2 93 104 80 2 29 105 72 2 92 107 76 2 29 105 72 2 28 106 68 2 92 107 76 2 94 108 86 2 30 109 78 2 93 111 80 2 30 109 78 2 29 110 72 2 93 111 80 2 95 112 60 3 31 113 56 3 94 115 61 3 31 113 56 3 30 114 59 3 94 115 61 3 31 119 4 20 95 116 22 20 24 118 5 20 95 116 22 20 96 117 23 20 24 118 5 20 53 122 26 20 84 123 27 20 55 121 25 20 85 120 24 20 55 121 25 20 84 123 27 20 41 124 28 20 42 125 29 20 33 127 31 20 42 125 29 20 34 126 30 20 33 127 31 20 42 128 130 4 43 129 131 4 34 131 126 4 43 129 131 4 35 130 127 4 34 131 126 4 36 132 75 2 35 133 74 2 44 135 82 2 35 133 74 2 43 134 81 2 44 135 82 2 90 136 83 2 36 137 75 2 89 139 90 2 36 137 75 2 44 138 82 2 89 139 90 2 38 140 105 2 37 141 98 2 46 143 108 2 37 141 98 2 45 142 104 2 46 143 108 2 46 144 144 6 47 145 145 6 38 147 140 6 47 145 145 6 39 146 141 6 38 147 140 6 40 149 33 20 32 150 34 20 47 148 32 20 47 148 32 20 32 150 34 20 39 151 35 20 26 153 37 20 41 154 28 20 87 152 36 20 87 152 36 20 41 154 28 20 86 155 38 20 41 159 28 20 26 156 37 20 42 158 29 20 26 156 37 20 1 157 39 20 42 158 29 20 1 160 134 4 7 161 135 4 42 163 130 4 7 161 135 4 43 162 131 4 42 163 130 4 44 164 82 2 43 165 81 2 27 167 89 2 43 165 81 2 7 166 88 2 27 167 89 2 89 168 90 2 44 169 82 2 88 171 96 2 44 169 82 2 27 170 89 2 88 171 96 2 46 172 108 2 45 173 104 2 6 175 109 2 45 173 104 2 19 174 107 2 6 175 109 2 6 176 148 6 0 177 149 6 46 179 144 6 0 177 149 6 47 178 145 6 46 179 144 6 40 182 33 20 47 183 32 20 18 181 41 20 0 180 40 20 18 181 41 20 47 183 32 20 24 185 5 9 50 186 19 9 25 184 3 9 25 184 3 9 50 186 19 9 48 187 18 9 24 188 5 17 96 189 23 17 50 191 19 17 96 189 23 17 97 190 16 17 50 191 19 17 16 192 10 11 17 193 9 11 51 195 43 11 17 193 9 11 49 194 42 11 51 195 43 11 25 197 3 7 48 198 18 7 57 196 0 7 57 196 0 7 48 198 18 7 56 199 21 7 17 200 9 8 64 201 13 8 49 203 42 8 64 201 13 8 65 202 44 8 49 203 42 8 41 205 28 18 55 206 25 18 86 204 38 18 86 204 38 18 55 206 25 18 85 207 24 18 41 208 28 12 33 209 31 12 55 211 25 12 33 209 31 12 53 210 26 12 55 211 25 12 40 213 33 10 54 214 45 10 32 212 34 10 32 212 34 10 54 214 45 10 52 215 46 10 33 216 31 7 57 217 0 7 53 219 26 7 57 217 0 7 56 218 21 7 53 219 26 7 33 220 31 20 34 221 30 20 57 223 0 20 34 221 30 20 58 222 1 20 57 223 0 20 34 224 126 4 35 225 127 4 58 227 122 4 35 225 127 4 59 226 123 4 58 227 122 4 60 228 71 2 59 229 70 2 36 231 75 2 59 229 70 2 35 230 74 2 36 231 75 2 91 232 77 2 60 233 71 2 90 235 83 2 60 233 71 2 36 234 75 2 90 235 83 2 62 236 100 2 61 237 93 2 38 239 105 2 61 237 93 2 37 238 98 2 38 239 105 2 38 240 140 6 39 241 141 6 62 243 136 6 39 241 141 6 63 242 137 6 62 243 136 6 39 244 35 20 32 245 34 20 63 247 12 20 32 245 34 20 64 246 13 20 63 247 12 20 64 249 13 8 32 250 34 8 65 248 44 8 65 248 44 8 32 250 34 8 52 251 46 8 84 252 27 20 53 253 26 20 83 255 20 20 53 253 26 20 56 254 21 20 83 255 20 20 65 256 44 20 67 257 47 20 49 259 42 20 67 257 47 20 66 258 48 20 49 259 42 20 52 260 46 20 68 261 49 20 65 263 44 20 68 261 49 20 67 262 47 20 65 263 44 20 52 267 46 20 54 264 45 20 68 266 49 20 54 264 45 20 69 265 50 20 68 266 49 20 40 268 33 18 70 269 51 18 54 271 45 18 70 269 51 18 69 270 50 18 54 271 45 18 18 272 41 20 71 273 52 20 40 275 33 20 71 273 52 20 70 274 51 20 40 275 33 20 19 276 118 5 72 277 116 5 18 279 119 5 72 277 116 5 71 278 117 5 18 279 119 5 45 280 104 2 73 281 97 2 19 283 107 2 73 281 97 2 72 282 103 2 19 283 107 2 37 284 98 2 74 285 91 2 45 287 104 2 74 285 91 2 73 286 97 2 45 287 104 2 61 288 93 2 75 289 85 2 37 291 98 2 75 289 85 2 74 290 91 2 37 291 98 2 20 292 92 2 76 293 84 2 61 295 93 2 76 293 84 2 75 294 85 2 61 295 93 2 21 296 95 2 77 297 87 2 20 299 92 2 77 297 87 2 76 298 84 2 20 299 92 2 22 300 101 2 78 301 94 2 21 303 95 2 78 301 94 2 77 302 87 2 21 303 95 2 23 304 64 3 79 305 62 3 22 307 65 3 79 305 62 3 78 306 63 3 22 307 65 3 23 308 14 20 16 309 10 20 79 311 54 20 16 309 10 20 80 310 53 20 79 311 54 20 16 314 10 17 51 315 43 17 80 313 53 17 81 312 55 17 80 313 53 17 51 315 43 17 49 316 42 20 66 317 48 20 51 319 43 20 66 317 48 20 81 318 55 20 51 319 43 20 102 320 158 20 103 321 159 20 105 323 161 20 103 321 159 20 104 322 160 20 105 323 161 20 68 324 49 20 84 325 27 20 67 327 47 20 84 325 27 20 83 326 20 20 67 327 47 20 84 330 27 20 68 331 49 20 85 329 24 20 69 328 50 20 85 329 24 20 68 331 49 20 70 332 51 18 86 333 38 18 69 335 50 18 86 333 38 18 85 334 24 18 69 335 50 18 87 337 36 20 86 338 38 20 71 336 52 20 71 336 52 20 86 338 38 20 70 339 51 20 72 340 116 5 88 341 114 5 71 343 117 5 88 341 114 5 87 342 115 5 71 343 117 5 73 344 97 2 89 345 90 2 72 347 103 2 89 345 90 2 88 346 96 2 72 347 103 2 74 348 91 2 90 349 83 2 73 351 97 2 90 349 83 2 89 350 90 2 73 351 97 2 75 352 85 2 91 353 77 2 74 355 91 2 91 353 77 2 90 354 83 2 74 355 91 2 76 356 84 2 92 357 76 2 75 359 85 2 92 357 76 2 91 358 77 2 75 359 85 2 77 360 87 2 93 361 80 2 76 363 84 2 93 361 80 2 92 362 76 2 76 363 84 2 78 364 94 2 94 365 86 2 77 367 87 2 94 365 86 2 93 366 80 2 77 367 87 2 79 368 62 3 95 369 60 3 78 371 63 3 95 369 60 3 94 370 61 3 78 371 63 3 79 372 54 20 80 373 53 20 95 375 22 20 80 373 53 20 96 374 23 20 95 375 22 20 96 377 23 17 80 378 53 17 97 376 16 17 97 376 16 17 80 378 53 17 81 379 55 17 66 381 48 20 82 382 17 20 81 380 55 20 81 380 55 20 82 382 17 20 97 383 16 20 106 384 150 13 107 385 151 19 109 387 153 13 107 385 151 19 108 386 152 19 109 387 153 13 107 385 151 19 110 388 154 21 108 386 152 19 110 388 154 21 111 389 155 21 108 386 152 19 110 388 154 21 112 390 156 14 111 389 155 21 112 390 156 14 113 391 157 14 111 389 155 21 112 390 156 14 106 384 150 13 113 391 157 14 106 384 150 13 109 387 153 13 113 391 157 14 99 393 163 1 103 394 164 1 98 392 162 1 98 392 162 1 103 394 164 1 102 395 165 1 99 396 168 6 100 397 169 6 103 399 171 6 100 397 169 6 104 398 170 6 103 399 171 6 100 400 174 16 101 401 175 16 104 403 177 16 101 401 175 16 105 402 176 16 104 403 177 16 101 404 180 4 98 405 181 4 105 407 183 4 98 405 181 4 102 406 182 4 105 407 183 4 67 408 186 16 83 409 187 16 106 411 189 16 83 409 187 16 107 410 188 16 106 411 189 16 98 392 162 1 109 412 166 1 99 393 163 1 99 393 163 1 109 412 166 1 108 413 167 1 83 414 190 4 82 415 191 4 107 417 193 4 82 415 191 4 110 416 192 4 107 417 193 4 100 397 169 6 99 396 168 6 111 419 173 6 99 396 168 6 108 418 172 6 111 419 173 6 82 420 194 1 66 421 195 1 110 423 197 1 66 421 195 1 112 422 196 1 110 423 197 1 101 401 175 16 100 400 174 16 113 425 179 16 100 400 174 16 111 424 178 16 113 425 179 16 66 426 198 6 67 427 199 6 112 429 201 6 67 427 199 6 106 428 200 6 112 429 201 6 98 405 181 4 101 404 180 4 109 431 185 4 101 404 180 4 113 430 184 4 109 431 185 4 114 432 202 20 115 433 203 20 116 435 205 20 115 433 203 20 117 434 204 20 116 435 205 20 116 436 206 15 117 437 207 15 118 439 209 15 117 437 207 15 119 438 208 15 118 439 209 15 118 440 210 2 119 441 211 2 120 443 213 2 119 441 211 2 121 442 212 2 120 443 213 2 120 444 214 0 121 445 215 0 114 447 217 0 121 445 215 0 115 446 216 0 114 447 217 0 115 448 203 4 121 449 218 4 117 451 204 4 121 449 218 4 119 450 219 4 117 451 204 4 120 452 220 6 114 453 202 6 118 455 221 6 114 453 202 6 116 454 205 6 118 455 221 6 122 456 222 20 123 457 223 20 124 459 225 20 123 457 223 20 125 458 224 20 124 459 225 20 124 460 226 15 125 461 227 15 126 463 229 15 125 461 227 15 127 462 228 15 126 463 229 15 126 464 230 2 127 465 231 2 128 467 233 2 127 465 231 2 129 466 232 2 128 467 233 2 128 468 234 0 129 469 235 0 122 471 237 0 129 469 235 0 123 470 236 0 122 471 237 0 123 472 223 4 129 473 238 4 125 475 224 4 129 473 238 4 127 474 239 4 125 475 224 4 128 476 240 6 122 477 222 6 126 479 241 6 122 477 222 6 124 478 225 6 126 479 241 6</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_bb_end_door_lightray_heja2Shape-lib" name="_bb_end_door_lightray_heja2Shape">
+      <mesh>
+        <source id="_bb_end_door_lightray_heja2Shape-lib-Position">
+          <float_array count="24" id="_bb_end_door_lightray_heja2Shape-lib-Position-array">
+-0.500000 -0.500000 0.500000
+0.500000 -0.500000 0.500000
+-0.500000 0.500000 0.500000
+0.500000 0.500000 0.500000
+-0.500000 0.500000 -0.500000
+0.500000 0.500000 -0.500000
+-0.500000 -0.500000 -0.500000
+0.500000 -0.500000 -0.500000
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja2Shape-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja2Shape-lib-Normal">
+          <float_array count="72" id="_bb_end_door_lightray_heja2Shape-lib-Normal-array">
+0 0.000000 1.000000
+0 0.000000 1.000000
+0 0.000000 1.000000
+0 0.000000 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0.000000 -1.000000
+0 0.000000 -1.000000
+0 0.000000 -1.000000
+0 0.000000 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0.000000 0
+1.000000 0.000000 0
+1.000000 0.000000 0
+1.000000 0.000000 0
+-1.000000 0.000000 0
+-1.000000 0.000000 0
+-1.000000 0.000000 0
+-1.000000 0.000000 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja2Shape-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_bb_end_door_lightray_heja2Shape-lib-Tangent">
+          <float_array count="72" id="_bb_end_door_lightray_heja2Shape-lib-Tangent-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja2Shape-lib-Tangent-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja2Shape-lib-Binormal">
+          <float_array count="72" id="_bb_end_door_lightray_heja2Shape-lib-Binormal-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja2Shape-lib-Binormal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja2Shape-lib-map1" name="map1">
+          <float_array count="28" id="_bb_end_door_lightray_heja2Shape-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja2Shape-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja2Shape-lib-map1-tangents">
+          <float_array count="18" id="_bb_end_door_lightray_heja2Shape-lib-map1-tangents-array">
+0 0 -1.000000
+0 0 1.000000
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja2Shape-lib-map1-tangents-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja2Shape-lib-map1-binormals">
+          <float_array count="18" id="_bb_end_door_lightray_heja2Shape-lib-map1-binormals-array">
+-0.000000 1.000000 0
+0.000000 1.000000 0
+0 -1.000000 -0.000000
+0 0 -1.000000
+0 0 1.000000
+0 1.000000 -0.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja2Shape-lib-map1-binormals-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_bb_end_door_lightray_heja2Shape-lib-Vertex">
+          <input semantic="POSITION" source="#_bb_end_door_lightray_heja2Shape-lib-Position"/>
+        </vertices>
+        <triangles material="lambert4" count="12">
+          <input semantic="VERTEX" offset="0" source="#_bb_end_door_lightray_heja2Shape-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_bb_end_door_lightray_heja2Shape-lib-Normal"/>
+          <input semantic="TANGENT" offset="1" source="#_bb_end_door_lightray_heja2Shape-lib-Tangent"/>
+          <input semantic="BINORMAL" offset="1" source="#_bb_end_door_lightray_heja2Shape-lib-Binormal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_bb_end_door_lightray_heja2Shape-lib-map1"/>
+          <input semantic="TEXTANGENT" offset="3" set="0" source="#_bb_end_door_lightray_heja2Shape-lib-map1-tangents"/>
+          <input semantic="TEXBINORMAL" offset="3" set="0" source="#_bb_end_door_lightray_heja2Shape-lib-map1-binormals"/>
+          <p>0 0 0 5 1 1 1 5 2 3 2 5 1 1 1 5 3 2 3 5 2 3 2 5 2 4 2 3 3 5 3 3 4 7 4 3 3 5 3 3 5 6 5 3 4 7 4 3 4 8 4 2 5 9 5 2 6 11 6 2 5 9 5 2 7 10 7 2 6 11 6 2 6 12 6 4 7 13 7 4 0 15 8 4 7 13 7 4 1 14 9 4 0 15 8 4 1 16 1 0 7 17 10 0 3 19 3 0 7 17 10 0 5 18 11 0 3 19 3 0 6 20 12 1 0 21 0 1 4 23 13 1 0 21 0 1 2 22 2 1 4 23 13 1</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_bb_end_door_lightray_heja1Shape-lib" name="_bb_end_door_lightray_heja1Shape">
+      <mesh>
+        <source id="_bb_end_door_lightray_heja1Shape-lib-Position">
+          <float_array count="24" id="_bb_end_door_lightray_heja1Shape-lib-Position-array">
+-0.500000 -0.500000 0.500000
+0.500000 -0.500000 0.500000
+-0.500000 0.500000 0.500000
+0.500000 0.500000 0.500000
+-0.500000 0.500000 -0.500000
+0.500000 0.500000 -0.500000
+-0.500000 -0.500000 -0.500000
+0.500000 -0.500000 -0.500000
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja1Shape-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja1Shape-lib-Normal">
+          <float_array count="72" id="_bb_end_door_lightray_heja1Shape-lib-Normal-array">
+0 0.000000 1.000000
+0 0.000000 1.000000
+0 0.000000 1.000000
+0 0.000000 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0.000000 -1.000000
+0 0.000000 -1.000000
+0 0.000000 -1.000000
+0 0.000000 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0.000000 0
+1.000000 0.000000 0
+1.000000 0.000000 0
+1.000000 0.000000 0
+-1.000000 0.000000 0
+-1.000000 0.000000 0
+-1.000000 0.000000 0
+-1.000000 0.000000 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja1Shape-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_bb_end_door_lightray_heja1Shape-lib-Tangent">
+          <float_array count="72" id="_bb_end_door_lightray_heja1Shape-lib-Tangent-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja1Shape-lib-Tangent-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja1Shape-lib-Binormal">
+          <float_array count="72" id="_bb_end_door_lightray_heja1Shape-lib-Binormal-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja1Shape-lib-Binormal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja1Shape-lib-map1" name="map1">
+          <float_array count="28" id="_bb_end_door_lightray_heja1Shape-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja1Shape-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja1Shape-lib-map1-tangents">
+          <float_array count="18" id="_bb_end_door_lightray_heja1Shape-lib-map1-tangents-array">
+0 0 -1.000000
+0 0 1.000000
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja1Shape-lib-map1-tangents-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja1Shape-lib-map1-binormals">
+          <float_array count="18" id="_bb_end_door_lightray_heja1Shape-lib-map1-binormals-array">
+-0.000000 1.000000 0
+0.000000 1.000000 0
+0 -1.000000 -0.000000
+0 0 -1.000000
+0 0 1.000000
+0 1.000000 -0.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja1Shape-lib-map1-binormals-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_bb_end_door_lightray_heja1Shape-lib-Vertex">
+          <input semantic="POSITION" source="#_bb_end_door_lightray_heja1Shape-lib-Position"/>
+        </vertices>
+        <triangles material="lambert4" count="12">
+          <input semantic="VERTEX" offset="0" source="#_bb_end_door_lightray_heja1Shape-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_bb_end_door_lightray_heja1Shape-lib-Normal"/>
+          <input semantic="TANGENT" offset="1" source="#_bb_end_door_lightray_heja1Shape-lib-Tangent"/>
+          <input semantic="BINORMAL" offset="1" source="#_bb_end_door_lightray_heja1Shape-lib-Binormal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_bb_end_door_lightray_heja1Shape-lib-map1"/>
+          <input semantic="TEXTANGENT" offset="3" set="0" source="#_bb_end_door_lightray_heja1Shape-lib-map1-tangents"/>
+          <input semantic="TEXBINORMAL" offset="3" set="0" source="#_bb_end_door_lightray_heja1Shape-lib-map1-binormals"/>
+          <p>0 0 0 5 1 1 1 5 2 3 2 5 1 1 1 5 3 2 3 5 2 3 2 5 2 4 2 3 3 5 3 3 4 7 4 3 3 5 3 3 5 6 5 3 4 7 4 3 4 8 4 2 5 9 5 2 6 11 6 2 5 9 5 2 7 10 7 2 6 11 6 2 6 12 6 4 7 13 7 4 0 15 8 4 7 13 7 4 1 14 9 4 0 15 8 4 1 16 1 0 7 17 10 0 3 19 3 0 7 17 10 0 5 18 11 0 3 19 3 0 6 20 12 1 0 21 0 1 4 23 13 1 0 21 0 1 2 22 2 1 4 23 13 1</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_bb_end_door_lightray_heja3Shape-lib" name="_bb_end_door_lightray_heja3Shape">
+      <mesh>
+        <source id="_bb_end_door_lightray_heja3Shape-lib-Position">
+          <float_array count="24" id="_bb_end_door_lightray_heja3Shape-lib-Position-array">
+-0.500000 -0.500000 0.500000
+0.500000 -0.500000 0.500000
+-0.500000 0.500000 0.500000
+0.500000 0.500000 0.500000
+-0.500000 0.500000 -0.500000
+0.500000 0.500000 -0.500000
+-0.500000 -0.500000 -0.500000
+0.500000 -0.500000 -0.500000
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja3Shape-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja3Shape-lib-Normal">
+          <float_array count="72" id="_bb_end_door_lightray_heja3Shape-lib-Normal-array">
+0 0.000000 1.000000
+0 0.000000 1.000000
+0 0.000000 1.000000
+0 0.000000 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0.000000 -1.000000
+0 0.000000 -1.000000
+0 0.000000 -1.000000
+0 0.000000 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0.000000 0
+1.000000 0.000000 0
+1.000000 0.000000 0
+1.000000 0.000000 0
+-1.000000 0.000000 0
+-1.000000 0.000000 0
+-1.000000 0.000000 0
+-1.000000 0.000000 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja3Shape-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_bb_end_door_lightray_heja3Shape-lib-Tangent">
+          <float_array count="72" id="_bb_end_door_lightray_heja3Shape-lib-Tangent-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja3Shape-lib-Tangent-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja3Shape-lib-Binormal">
+          <float_array count="72" id="_bb_end_door_lightray_heja3Shape-lib-Binormal-array">
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja3Shape-lib-Binormal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja3Shape-lib-map1" name="map1">
+          <float_array count="28" id="_bb_end_door_lightray_heja3Shape-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja3Shape-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja3Shape-lib-map1-tangents">
+          <float_array count="18" id="_bb_end_door_lightray_heja3Shape-lib-map1-tangents-array">
+0 0 -1.000000
+0 0 1.000000
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja3Shape-lib-map1-tangents-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_bb_end_door_lightray_heja3Shape-lib-map1-binormals">
+          <float_array count="18" id="_bb_end_door_lightray_heja3Shape-lib-map1-binormals-array">
+-0.000000 1.000000 0
+0.000000 1.000000 0
+0 -1.000000 -0.000000
+0 0 -1.000000
+0 0 1.000000
+0 1.000000 -0.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_bb_end_door_lightray_heja3Shape-lib-map1-binormals-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_bb_end_door_lightray_heja3Shape-lib-Vertex">
+          <input semantic="POSITION" source="#_bb_end_door_lightray_heja3Shape-lib-Position"/>
+        </vertices>
+        <triangles material="lambert4" count="12">
+          <input semantic="VERTEX" offset="0" source="#_bb_end_door_lightray_heja3Shape-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_bb_end_door_lightray_heja3Shape-lib-Normal"/>
+          <input semantic="TANGENT" offset="1" source="#_bb_end_door_lightray_heja3Shape-lib-Tangent"/>
+          <input semantic="BINORMAL" offset="1" source="#_bb_end_door_lightray_heja3Shape-lib-Binormal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_bb_end_door_lightray_heja3Shape-lib-map1"/>
+          <input semantic="TEXTANGENT" offset="3" set="0" source="#_bb_end_door_lightray_heja3Shape-lib-map1-tangents"/>
+          <input semantic="TEXBINORMAL" offset="3" set="0" source="#_bb_end_door_lightray_heja3Shape-lib-map1-binormals"/>
+          <p>0 0 0 5 1 1 1 5 2 3 2 5 1 1 1 5 3 2 3 5 2 3 2 5 2 4 2 3 3 5 3 3 4 7 4 3 3 5 3 3 5 6 5 3 4 7 4 3 4 8 4 2 5 9 5 2 6 11 6 2 5 9 5 2 7 10 7 2 6 11 6 2 6 12 6 4 7 13 7 4 0 15 8 4 7 13 7 4 1 14 9 4 0 15 8 4 1 16 1 0 7 17 10 0 3 19 3 0 7 17 10 0 5 18 11 0 3 19 3 0 6 20 12 1 0 21 0 1 4 23 13 1 0 21 0 1 2 22 2 1 4 23 13 1</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_lights>
+    <light id="end_door_light_elightShape-lib" name="end_door_light_elightShape">
+      <technique_common>
+        <spot>
+          <color sid="color">1.000000 1.000000 1.000000</color>
+          <constant_attenuation>1.000000</constant_attenuation>
+          <linear_attenuation>0</linear_attenuation>
+          <quadratic_attenuation>0</quadratic_attenuation>
+          <falloff_angle sid="angle">41.657764</falloff_angle>
+          <falloff_exponent>1</falloff_exponent>
+        </spot>
+      </technique_common>
+      <technique profile="MAYA">
+        <intensity sid="intensity">1.000000</intensity>
+        <penumbra_angle sid="penumbra">0</penumbra_angle>
+        <dropoff sid="dropoff">0</dropoff>
+      </technique>
+    </light>
+    <light id="pointLightShape1-lib" name="pointLightShape1">
+      <technique_common>
+        <point>
+          <color sid="color">1.000000 1.000000 1.000000</color>
+          <constant_attenuation>1.000000</constant_attenuation>
+          <linear_attenuation>0</linear_attenuation>
+          <quadratic_attenuation>0</quadratic_attenuation>
+        </point>
+      </technique_common>
+      <technique profile="MAYA">
+        <intensity sid="intensity">0.082600</intensity>
+      </technique>
+    </light>
+  </library_lights>
+  <library_visual_scenes>
+    <visual_scene id="DefaultScene" name="end_door">
+      <node id="end_door_light_elight" name="end_door_light_elight" sid="end_door_light_elight">
+        <translate sid="translate">0.065679 3.704493 0.206219</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 209.809479</rotate>
+        <scale sid="scale">10.000000 1.000000 1.000000</scale>
+        <instance_light url="#end_door_light_elightShape-lib"/>
+      </node>
+      <node id="group1" name="group1" sid="group1">
+        <translate sid="rotatePivot">0.100347 2.062109 0.011126</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <translate sid="rotatePivotInverse">-0.100347 -2.062109 -0.011126</translate>
+        <translate sid="scalePivot">0.100347 2.062109 0.011126</translate>
+        <translate sid="scalePivotInverse">-0.100347 -2.062109 -0.011126</translate>
+        <node id="_collider_box_b1" name="_collider_box_b1" sid="_collider_box_b1">
+          <translate sid="translate">0.153174 3.051412 0</translate>
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <scale sid="scale">1.968529 2.484050 0.380791</scale>
+          <instance_geometry url="#_collider_box_bShape1-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert1" target="#lambert1"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="_collider_box_b2" name="_collider_box_b2" sid="_collider_box_b2">
+          <translate sid="translate">-1.011837 2.656042 0.057478</translate>
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <scale sid="scale">0.267403 4.982261 0.310341</scale>
+          <instance_geometry url="#_collider_box_bShape2-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert1" target="#lambert1"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="_collider_box_b3" name="_collider_box_b3" sid="_collider_box_b3">
+          <translate sid="translate">1.328306 2.629569 0.057478</translate>
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <scale sid="scale">0.267463 5.101548 0.310341</scale>
+          <instance_geometry url="#_collider_box_bShape3-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert1" target="#lambert1"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="door" name="door" sid="door">
+          <translate sid="rotatePivot">0 0.089270 0</translate>
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <translate sid="rotatePivotInverse">0 -0.089270 0</translate>
+          <translate sid="scalePivot">0 0.089270 0</translate>
+          <translate sid="scalePivotInverse">0 -0.089270 0</translate>
+          <instance_geometry url="#doorShape-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert3" target="#lambert3">
+                  <bind semantic="UVSET0" target="#doorShape-lib-map1"/>
+                </instance_material>
+                <instance_material symbol="lambert1" target="#lambert1"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+      </node>
+      <node id="_bb_end_door_lightray_heja2" name="_bb_end_door_lightray_heja2" sid="_bb_end_door_lightray_heja2">
+        <translate sid="translate">0.116685 2.692480 2.542487</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 -66.280289</rotate>
+        <scale sid="scale">0.642702 5.152670 0.790455</scale>
+        <instance_geometry url="#_bb_end_door_lightray_heja2Shape-lib">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="lambert4" target="#lambert4">
+                <bind semantic="UVSET0" target="#_bb_end_door_lightray_heja2Shape-lib-map1"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="_bb_end_door_lightray_heja1" name="_bb_end_door_lightray_heja1" sid="_bb_end_door_lightray_heja1">
+        <translate sid="translate">-0.281006 2.811179 2.524442</translate>
+        <rotate sid="rotateZ">0 0 1 -3.278452</rotate>
+        <rotate sid="rotateY">0 1 0 -8.020642</rotate>
+        <rotate sid="rotateX">1 0 0 -68.476555</rotate>
+        <scale sid="scale">0.642702 5.152670 0.790455</scale>
+        <instance_geometry url="#_bb_end_door_lightray_heja1Shape-lib">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="lambert4" target="#lambert4">
+                <bind semantic="UVSET0" target="#_bb_end_door_lightray_heja1Shape-lib-map1"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="_bb_end_door_lightray_heja3" name="_bb_end_door_lightray_heja3" sid="_bb_end_door_lightray_heja3">
+        <translate sid="translate">0.535460 2.580657 2.501685</translate>
+        <rotate sid="rotateZ">0 0 1 3.869250</rotate>
+        <rotate sid="rotateY">0 1 0 9.706745</rotate>
+        <rotate sid="rotateX">1 0 0 -62.056301</rotate>
+        <scale sid="scale">0.642702 5.152670 0.790455</scale>
+        <instance_geometry url="#_bb_end_door_lightray_heja3Shape-lib">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="lambert4" target="#lambert4">
+                <bind semantic="UVSET0" target="#_bb_end_door_lightray_heja3Shape-lib-map1"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="pointLight1" name="pointLight1" sid="pointLight1">
+        <translate sid="translate">0.070105 2.273326 0.459366</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <scale sid="scale">1.000000 0.900000 0.000000</scale>
+        <instance_light url="#pointLightShape1-lib"/>
+      </node>
+      <extra>
+        <technique profile="MAYA">
+          <start_time>0.041667</start_time>
+          <end_time>0.833333</end_time>
+        </technique>
+      </extra>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#DefaultScene"/>
+  </scene>
+</COLLADA>

@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.0">
+  <asset>
+    <contributor>
+      <author>Laptop</author>
+      <authoring_tool>Maya 7.0 | ColladaMaya v0.88</authoring_tool>
+      <comments>Collada Maya Export Options: bakeTransforms=0;exportPolygonMeshes=1;bakeLighting=0;isSampling=0;
+curveConstrainSampling=0;exportCameraAsLookat=0;relativePaths=0;
+exportLights=1;exportCameras=1;exportJointsAndSkin=1;
+exportAnimations=1;exportTriangles=1;exportInvisibleNodes=0;
+exportNormals=1;exportTexCoords=1;exportVertexColors=1;exportTangents=0;
+exportTexTangents=0;exportConstraints=1;exportPhysics=1;exportXRefs=1;
+dereferenceXRefs=0;cameraXFov=0;cameraYFov=1</comments>
+      <source_data>file://C|/penumbra2/work_models/mine/ammo_box/ammo box.mb</source_data>
+    </contributor>
+    <created>2007-01-23T16:11:51Z</created>
+    <modified>2007-01-23T16:11:51Z</modified>
+    <unit name="meter" meter="1.000000"/>
+    <up_axis>Y_UP</up_axis>
+  </asset>
+  <library_images>
+    <image id="file2-image" name="file2">
+      <init_from>file://C|/penumbra2/redist/models/mine/mine_ammobox.jpg</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="lambert4" name="lambert4">
+      <instance_effect url="#lambert4-fx"/>
+    </material>
+    <material id="lambert1" name="lambert1">
+      <instance_effect url="#lambert1-fx"/>
+    </material>
+  </library_materials>
+  <library_effects>
+    <effect id="lambert4-fx" name="lambert4">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <texture texture="file2-image" texcoord="UVSET0">
+                <extra>
+                  <technique profile="MAYA">
+                    <wrapU sid="wrapU0">true</wrapU>
+                    <wrapV sid="wrapV0">true</wrapV>
+                    <mirrorU sid="mirrorU0">false</mirrorU>
+                    <mirrorV sid="mirrorV0">false</mirrorV>
+                    <coverageU sid="coverageU0">1.000000</coverageU>
+                    <coverageV sid="coverageV0">1.000000</coverageV>
+                    <translateFrameU sid="translateFrameU0">0</translateFrameU>
+                    <translateFrameV sid="translateFrameV0">0</translateFrameV>
+                    <rotateFrame sid="rotateFrame0">0</rotateFrame>
+                    <stagger sid="stagger0">false</stagger>
+                    <fast sid="fast0">false</fast>
+                    <repeatU sid="repeatU0">1.000000</repeatU>
+                    <repeatV sid="repeatV0">1.000000</repeatV>
+                    <offsetU sid="offsetU0">0</offsetU>
+                    <offsetV sid="offsetV0">0</offsetV>
+                    <rotateUV sid="rotateUV0">0</rotateUV>
+                    <noiseU sid="noiseU0">0</noiseU>
+                    <noiseV sid="noiseV0">0</noiseV>
+                    <blend_mode>NONE</blend_mode>
+                  </technique>
+                </extra>
+              </texture>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="lambert1-fx" name="lambert1">
+      <profile_COMMON>
+        <technique sid="standard">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1.000000</color>
+            </emission>
+            <ambient>
+              <color sid="ambient">0 0 0 1.000000</color>
+            </ambient>
+            <diffuse>
+              <color sid="diffuse">0.500000 0.500000 0.500000 1.000000</color>
+            </diffuse>
+            <transparent>
+              <color sid="transparent">0 0 0 1.000000</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="pCubeShape1-lib" name="pCubeShape1">
+      <mesh>
+        <source id="pCubeShape1-lib-Position">
+          <float_array count="144" id="pCubeShape1-lib-Position-array">
+-0.500000 -0.500000 0.458684
+-0.458684 -0.500000 0.500000
+-0.487899 -0.500000 0.487899
+-0.500000 0.500000 0.458684
+-0.487899 0.500000 0.487899
+-0.458684 0.500000 0.500000
+0.500000 -0.500000 0.458684
+0.487899 -0.500000 0.487899
+0.458684 -0.500000 0.500000
+0.500000 0.500000 0.458684
+0.458684 0.500000 0.500000
+0.487899 0.500000 0.487899
+-0.487899 0.500000 -0.487899
+-0.500000 0.500000 -0.458684
+-0.458684 0.500000 -0.500000
+-0.500000 -0.500000 -0.458684
+-0.487899 -0.500000 -0.487899
+-0.458684 -0.500000 -0.500000
+0.487899 0.500000 -0.487899
+0.458684 0.500000 -0.500000
+0.500000 0.500000 -0.458684
+0.500000 -0.500000 -0.458684
+0.458684 -0.500000 -0.500000
+0.487899 -0.500000 -0.487899
+-0.465072 0.500000 -0.514796
+0.481618 0.500000 -0.514796
+-0.495748 0.500000 -0.502337
+-0.508454 0.500000 -0.472257
+-0.508454 0.500000 0.472257
+-0.495748 0.500000 0.502337
+-0.465072 0.500000 0.514796
+0.481618 0.500000 0.514796
+0.512294 0.500000 0.502337
+0.525000 0.500000 0.472257
+0.525000 0.500000 -0.472257
+0.512294 0.500000 -0.502337
+-0.465072 0.527640 -0.514796
+0.481618 0.527640 -0.514796
+-0.495748 0.527640 -0.502337
+-0.508454 0.527640 -0.472257
+-0.508454 0.527640 0.472257
+-0.495748 0.527640 0.502337
+-0.465072 0.527640 0.514796
+0.481618 0.527640 0.514796
+0.512294 0.527640 0.502337
+0.525000 0.527640 0.472257
+0.525000 0.527640 -0.472257
+0.512294 0.527640 -0.502337
+</float_array>
+          <technique_common>
+            <accessor source="#pCubeShape1-lib-Position-array" count="48" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="pCubeShape1-lib-Normal">
+          <float_array count="384" id="pCubeShape1-lib-Normal-array">
+-0.195090 0 0.980785
+-0.195090 0 0.980785
+0.195090 0 0.980785
+0.195090 0 0.980785
+-0.195091 0 -0.980785
+-0.195091 0 -0.980785
+0.195090 0 -0.980785
+0.195090 0 -0.980785
+0.980785 0 0.195089
+0.980785 0 0.195089
+0.980786 0 -0.195089
+0.980786 0 -0.195089
+-0.980785 0 -0.195090
+-0.980785 0 -0.195090
+-0.980785 0 0.195090
+-0.980785 0 0.195090
+-0.923880 0 0.382683
+-0.923880 0 0.382683
+-0.382684 0 0.923880
+-0.382684 0 0.923880
+0.382683 0 0.923880
+0.382683 0 0.923880
+0.923880 0 0.382681
+0.923880 0 0.382681
+-0.923880 0 -0.382683
+-0.923880 0 -0.382683
+-0.382685 0 -0.923879
+-0.382685 0 -0.923879
+0.382684 0 -0.923879
+0.382684 0 -0.923879
+0.923881 0 -0.382681
+0.923881 0 -0.382681
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 -1.000000 -0.000001
+0 -1.000000 -0.000001
+0 -1.000000 -0.000001
+0 -1.000000 -0.000001
+0 -1.000000 0.000001
+0 -1.000000 0.000001
+0 -1.000000 0.000001
+0 -1.000000 0.000001
+0 -1.000000 -0.000001
+0 -1.000000 -0.000001
+0 -1.000000 -0.000001
+0 -1.000000 -0.000001
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0.000001
+0 -1.000000 0.000001
+0 -1.000000 0.000001
+0 -1.000000 0.000001
+0 -1.000000 0.000000
+0 -1.000000 0.000001
+0 -1.000000 0.000001
+0 -1.000000 0.000000
+0 -1.000000 0.000001
+0 -1.000000 0.000001
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 -0.000001
+0 -1.000000 -0.000001
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 -0.000000
+0 -1.000000 -0.000000
+0 -1.000000 -0.000001
+0 -1.000000 -0.000001
+0 -1.000000 -0.000000
+0 -1.000000 -0.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0.000001
+0 -1.000000 0.000001
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+-0.376308 0 -0.926495
+-0.376308 0 -0.926495
+-0.376308 0 -0.926495
+-0.376308 0 -0.926495
+-0.921183 -0.000001 -0.389128
+-0.980098 0 -0.198515
+-0.980098 0 -0.198515
+-0.921183 -0.000001 -0.389128
+-0.980098 0.000000 0.198515
+-0.980098 0.000000 0.198515
+-0.921183 0.000000 0.389129
+-0.921183 0.000000 0.389129
+-0.376306 0 0.926495
+-0.376306 0 0.926495
+-0.376306 0 0.926495
+-0.376306 0 0.926495
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0.376307 -0.000000 0.926495
+0.376307 -0.000000 0.926495
+0.376307 -0.000000 0.926495
+0.376307 -0.000000 0.926495
+0.921183 0 0.389128
+0.980098 -0.000000 0.198515
+0.980098 -0.000000 0.198515
+0.921183 0 0.389128
+0.980098 -0.000000 -0.198515
+0.980098 -0.000000 -0.198515
+0.921183 0 -0.389129
+0.921183 0 -0.389129
+0.376308 0 -0.926495
+0.376308 0 -0.926495
+0.376308 0 -0.926495
+0.376308 0 -0.926495
+</float_array>
+          <technique_common>
+            <accessor source="#pCubeShape1-lib-Normal-array" count="128" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="pCubeShape1-lib-map1" name="map1">
+          <float_array count="198" id="pCubeShape1-lib-map1-array">
+0.967676 0.666794
+0.967676 0.983108
+0.741208 0.983108
+0.741208 0.666794
+0.974888 0.983108
+0.974888 0.666794
+0.733996 0.983108
+0.733996 0.666794
+0.026336 0.983108
+0.026336 0.666794
+0.252803 0.666794
+0.252804 0.983108
+0.019123 0.666794
+0.019124 0.983108
+0.260016 0.666794
+0.260016 0.983108
+0.719805 0.666794
+0.719805 0.983108
+0.274206 0.983108
+0.274206 0.666794
+0.031789 0.648477
+0.286146 0.639734
+0.023806 0.648477
+0.011756 0.134301
+0.952356 0.328924
+0.952357 0.645237
+0.482607 0.645237
+0.482607 0.328924
+0.967316 0.328924
+0.967316 0.645237
+0.467647 0.645237
+0.467647 0.328924
+0.031789 0.112519
+0.278162 0.112519
+0.286146 0.118899
+0.289452 0.134301
+0.289452 0.617951
+0.286146 0.633354
+0.278162 0.639734
+0.031789 0.639734
+0.023806 0.633354
+0.020499 0.617951
+0.020499 0.134301
+0.022153 0.118899
+0.327346 0.568513
+0.448789 0.568513
+0.447319 0.575493
+0.328816 0.575493
+0.448789 0.349307
+0.327346 0.349307
+0.443771 0.578385
+0.332364 0.578385
+0.328816 0.342326
+0.447319 0.342326
+0.332364 0.339434
+0.443771 0.339434
+0.452430 0.032003
+0.452430 0.270745
+0.444854 0.272407
+0.444854 0.026034
+0.458627 0.278348
+0.451234 0.280390
+0.458627 0.024400
+0.451234 0.018051
+0.473586 0.281497
+0.466636 0.283697
+0.473586 0.021250
+0.466636 0.014744
+0.943336 0.281497
+0.950287 0.283697
+0.943336 0.021250
+0.950286 0.014744
+0.958296 0.278348
+0.965689 0.280390
+0.958296 0.024399
+0.965689 0.018051
+0.964493 0.270745
+0.972069 0.272407
+0.964492 0.032003
+0.972069 0.026034
+0.031789 0.103776
+0.278162 0.103776
+0.023806 0.639734
+0.011756 0.118899
+0.286146 0.103776
+0.286146 0.112519
+0.023806 0.103776
+0.023806 0.112519
+0.298195 0.118899
+0.298195 0.134301
+0.020499 0.633354
+0.289452 0.118899
+0.298195 0.617951
+0.011756 0.617951
+0.298195 0.633354
+0.289452 0.633354
+0.286146 0.648477
+0.278162 0.648477
+0.011756 0.633354
+</float_array>
+          <technique_common>
+            <accessor source="#pCubeShape1-lib-map1-array" count="99" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="pCubeShape1-lib-Vertex">
+          <input semantic="POSITION" source="#pCubeShape1-lib-Position"/>
+        </vertices>
+        <triangles material="lambert4" count="92">
+          <input semantic="VERTEX" offset="0" source="#pCubeShape1-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#pCubeShape1-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#pCubeShape1-lib-map1"/>
+          <p>5 0 0 1 1 1 10 3 3 1 1 1 8 2 2 10 3 3 17 4 8 14 5 9 22 7 11 14 5 9 19 6 10 22 7 11 9 8 16 6 9 17 20 11 19 6 9 17 21 10 18 20 11 19 13 12 24 15 13 25 3 15 27 15 13 25 0 14 26 3 15 27 0 14 26 2 16 30 3 15 27 2 16 30 4 17 31 3 15 27 2 18 4 1 1 1 4 19 5 1 1 1 5 0 0 4 19 5 8 2 2 7 20 6 10 3 3 7 20 6 11 21 7 10 3 3 7 22 6 6 9 17 11 23 7 6 9 17 9 8 16 11 23 7 13 12 24 12 24 28 15 13 25 12 24 28 16 25 29 15 13 25 12 26 12 14 5 9 16 27 13 14 5 9 17 4 8 16 27 13 19 6 10 18 28 14 22 7 11 18 28 14 23 29 15 22 7 11 18 30 14 20 11 19 23 31 15 20 11 19 21 10 18 23 31 15 38 34 34 39 35 35 36 33 33 36 33 33 39 35 35 37 32 32 39 35 35 40 36 36 37 32 32 40 36 36 41 37 37 37 32 32 41 37 37 42 38 38 37 32 32 37 32 32 42 38 38 47 43 43 47 43 43 42 38 38 46 42 42 44 40 40 45 41 41 43 39 39 43 39 39 45 41 41 42 38 38 42 38 38 45 41 41 46 42 42 0 44 44 6 45 45 2 47 47 6 45 45 7 46 46 2 47 47 2 48 47 7 49 46 1 51 51 7 49 46 8 50 50 1 51 51 23 52 53 16 53 52 22 55 55 16 53 52 17 54 54 22 55 55 21 56 48 6 57 45 15 59 49 6 57 45 0 58 44 15 59 49 21 60 48 15 61 49 23 63 53 15 61 49 16 62 52 23 63 53 25 67 59 19 64 56 24 66 58 19 64 56 14 65 57 24 66 58 26 69 61 24 66 58 12 68 60 14 65 57 12 68 60 24 66 58 26 69 61 12 68 60 27 71 65 12 68 60 13 70 64 27 71 65 28 73 69 27 71 65 3 72 68 13 70 64 3 72 68 27 71 65 29 75 73 28 73 69 4 74 72 3 72 68 4 74 72 28 73 69 29 75 73 4 74 72 30 77 77 4 74 72 5 76 76 30 77 77 31 79 79 30 77 77 10 78 78 5 76 76 10 78 78 30 77 77 32 81 75 31 79 79 11 80 74 10 78 78 11 80 74 31 79 79 32 81 75 11 80 74 33 83 71 11 80 74 9 82 70 33 83 71 34 85 67 33 83 71 20 84 66 9 82 70 20 84 66 33 83 71 35 87 63 34 85 67 18 86 62 20 84 66 18 86 62 34 85 67 35 87 63 18 86 62 25 67 59 18 86 62 19 64 56 25 67 59 25 88 80 24 89 81 37 91 32 24 89 81 36 90 33 37 91 32 24 92 81 26 93 84 36 95 33 26 93 84 38 94 85 36 95 33 26 96 88 27 97 89 38 99 91 27 97 89 39 98 35 38 99 91 27 97 89 28 100 92 39 98 35 28 100 92 40 101 36 39 98 35 28 100 92 29 102 94 40 101 36 29 102 94 41 103 95 40 101 36 29 104 96 30 105 97 41 107 21 30 105 97 42 106 38 41 107 21 30 108 97 31 109 20 42 111 38 31 109 20 43 110 39 42 111 38 31 112 20 32 113 22 43 115 39 32 113 22 44 114 82 43 115 39 32 116 98 33 117 93 44 119 90 33 117 93 45 118 41 44 119 90 33 117 93 34 120 23 45 118 41 34 120 23 46 121 42 45 118 41 34 120 23 35 122 83 46 121 42 35 122 83 47 123 43 46 121 42 35 124 86 25 125 80 47 127 87 25 125 80 37 126 32 47 127 87</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="_collider_box_bShape1-lib" name="_collider_box_bShape1">
+      <mesh>
+        <source id="_collider_box_bShape1-lib-Position">
+          <float_array count="24" id="_collider_box_bShape1-lib-Position-array">
+-0.500000 -0.500000 0.500000
+0.500000 -0.500000 0.500000
+-0.500000 0.500000 0.500000
+0.500000 0.500000 0.500000
+-0.500000 0.500000 -0.500000
+0.500000 0.500000 -0.500000
+-0.500000 -0.500000 -0.500000
+0.500000 -0.500000 -0.500000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-Position-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="_collider_box_bShape1-lib-Normal">
+          <float_array count="72" id="_collider_box_bShape1-lib-Normal-array">
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 0 1.000000
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 1.000000 0
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 0 -1.000000
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+0 -1.000000 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+-1.000000 0 0
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-Normal-array" count="24" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+          <technique profile="MAYA">
+            <DOUBLE_SIDED>true</DOUBLE_SIDED>
+          </technique>
+        </source>
+        <source id="_collider_box_bShape1-lib-map1" name="map1">
+          <float_array count="28" id="_collider_box_bShape1-lib-map1-array">
+0 0
+1.000000 0
+0 1.000000
+1.000000 1.000000
+0 2.000000
+1.000000 2.000000
+0 3.000000
+1.000000 3.000000
+0 4.000000
+1.000000 4.000000
+2.000000 0
+2.000000 1.000000
+-1.000000 0
+-1.000000 1.000000
+</float_array>
+          <technique_common>
+            <accessor source="#_collider_box_bShape1-lib-map1-array" count="14" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="_collider_box_bShape1-lib-Vertex">
+          <input semantic="POSITION" source="#_collider_box_bShape1-lib-Position"/>
+        </vertices>
+        <triangles material="lambert1" count="12">
+          <input semantic="VERTEX" offset="0" source="#_collider_box_bShape1-lib-Vertex"/>
+          <input semantic="NORMAL" offset="1" source="#_collider_box_bShape1-lib-Normal"/>
+          <input semantic="TEXCOORD" offset="2" set="0" source="#_collider_box_bShape1-lib-map1"/>
+          <p>0 0 0 1 1 1 2 3 2 1 1 1 3 2 3 2 3 2 2 4 2 3 5 3 4 7 4 3 5 3 5 6 5 4 7 4 4 8 4 5 9 5 6 11 6 5 9 5 7 10 7 6 11 6 6 12 6 7 13 7 0 15 8 7 13 7 1 14 9 0 15 8 1 16 1 7 17 10 3 19 3 7 17 10 5 18 11 3 19 3 6 20 12 0 21 0 4 23 13 0 21 0 2 22 2 4 23 13</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="DefaultScene" name="ammo box">
+      <node id="group1" name="group1" sid="group1">
+        <translate sid="rotatePivot">-0.012422 0.280215 -0.002099</translate>
+        <rotate sid="rotateZ">0 0 1 0</rotate>
+        <rotate sid="rotateY">0 1 0 0</rotate>
+        <rotate sid="rotateX">1 0 0 0</rotate>
+        <translate sid="rotatePivotInverse">0.012422 -0.280215 0.002099</translate>
+        <translate sid="scalePivot">-0.012422 0.280215 -0.002099</translate>
+        <translate sid="scalePivotInverse">0.012422 -0.280215 0.002099</translate>
+        <node id="pCube3" name="pCube3" sid="pCube3">
+          <translate sid="translate">-0.015913 0.274691 -0.003232</translate>
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <scale sid="scale">0.409566 0.497802 0.805864</scale>
+          <instance_geometry url="#pCubeShape1-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert4" target="#lambert4">
+                  <bind semantic="UVSET0" target="#pCubeShape1-lib-map1"/>
+                </instance_material>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="_collider_box_b1" name="_collider_box_b1" sid="_collider_box_b1">
+          <translate sid="translate">-0.012422 0.280215 0</translate>
+          <rotate sid="rotateZ">0 0 1 0</rotate>
+          <rotate sid="rotateY">0 1 0 0</rotate>
+          <rotate sid="rotateX">1 0 0 0</rotate>
+          <scale sid="scale">0.437461 0.523870 0.827778</scale>
+          <instance_geometry url="#_collider_box_bShape1-lib">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="lambert1" target="#lambert1"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+      </node>
+      <extra>
+        <technique profile="MAYA">
+          <start_time>0.041667</start_time>
+          <end_time>2.000000</end_time>
+        </technique>
+      </extra>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#DefaultScene"/>
+  </scene>
+</COLLADA>

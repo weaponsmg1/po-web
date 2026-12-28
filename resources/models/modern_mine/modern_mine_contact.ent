@@ -1,0 +1,189 @@
+<ENTITY>
+	<MAIN 
+		Name="modern_mine_contact" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+
+
+	<PHYSICS
+		SubName = "joint8"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+
+
+
+	<PHYSICS
+		SubName = "joint7"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+
+
+
+
+	<PHYSICS
+		SubName = "joint6"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+	<PHYSICS
+		SubName = "joint5"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "joint4"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "joint3"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "joint2"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<PHYSICS
+		SubName = "joint1x"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+
+
+
+	<PHYSICS
+		SubName = "joint9"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Generic_Soft"
+		Mass="0.3"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+
+
+
+	<PHYSICS
+		SubName = "joint10"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.4"
+		LinearDamping = "0.4"
+		BlocksSound = "false"
+		CollideCharacter = "false"
+		AutoDisableLinearThreshold = "0.1"
+		AutoDisableAngularThreshold = "0.1"
+		AutoDisableNumSteps = "10"
+	/>
+
+	<GRAPHICS
+		ModelFile = "modern_mine_contact"	
+		CastShadows = "false"	
+	/>
+		
+	<GAME
+		InteractMode = "Grab"
+		PickAtPoint = "false"
+		GrabMassMul = "2"
+		UseNormalMass = "true"
+	/>
+	
+</ENTITY>

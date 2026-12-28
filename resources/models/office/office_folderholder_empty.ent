@@ -1,0 +1,36 @@
+<ENTITY>
+	<MAIN 
+		Name="office_folderholder_empty" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "holderShape"
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Dyn_Paper_Box"
+		Mass="0.5"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+	/>
+	
+
+	/>
+	
+
+	
+	
+	
+	<GRAPHICS
+		ModelFile = "office_folderholder_empty"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Grab"
+	/>
+	
+</ENTITY>

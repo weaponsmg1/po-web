@@ -1,0 +1,38 @@
+<ENTITY>
+	<MAIN 
+		Name="door_end" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		HasPhysics = "true"
+		Material="Metal"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.1"
+		LinearDamping = "0.1"
+		BlocksSound = "false"
+		AutoDisableLinearThreshold = "1"
+		AutoDisableAngularThreshold = "1"
+		AutoDisableNumSteps = "10"
+	/>
+	
+	<GRAPHICS
+		ModelFile = "door_end"	
+		CastShadows = "false"	
+	/>
+
+	<GAME
+
+	/>
+
+
+
+
+
+	
+	
+	
+</ENTITY>

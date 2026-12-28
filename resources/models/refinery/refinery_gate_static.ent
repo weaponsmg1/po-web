@@ -1,0 +1,30 @@
+<ENTITY>
+	<MAIN 
+		Name="refinery_gate_static" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		Collides = "true"
+		CollideCharacter = "true"
+		HasPhysics = "true"
+		HasGravity = "true"
+		Material="Metal_Heavy"
+		Mass="0"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.9"
+		LinearDamping = "0.9"
+		BlocksSound = "false"
+	/>
+		
+	<GRAPHICS
+		ModelFile = "refinery_gate_static.dae"	
+		CastShadows = "true"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+	/>
+	
+</ENTITY>

@@ -1,0 +1,11 @@
+<BILLBOARD>
+	<MAIN
+		Material = "halo_paraffinglow.mat"
+		Type = "point"
+		UseOffset = "False"
+		
+		IsHalo = "True"
+		HaloSourceIsParent = "True"
+		HaloSourceSize = "0.2 0.2 0.2"		
+	/>
+</BILLBOARD>

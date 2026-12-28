@@ -1,0 +1,94 @@
+<ENTITY>
+	<MAIN 
+		Name="mining_room_jar01_broken" 
+		Type="Object" 
+		Subtype="Normal" 
+	/>
+	
+	<PHYSICS
+		SubName = "pieceShape"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Glass"
+		Mass="1.1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxLinearSpeed = "40"
+		MaxAngularSpeed = "40"
+		BlocksSound = "false"
+	/>
+	<PHYSICS
+		SubName = "pieceShape1"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Glass"
+		Mass="1.1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxLinearSpeed = "40"
+		MaxAngularSpeed = "40"
+		BlocksSound = "false"
+	/>
+	<PHYSICS
+		SubName = "pieceShape2"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Glass"
+		Mass="1.1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxLinearSpeed = "40"
+		MaxAngularSpeed = "40"
+		BlocksSound = "false"
+	/>
+	<PHYSICS
+		SubName = "lockShape"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Glass"
+		Mass="1.1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxLinearSpeed = "40"
+		MaxAngularSpeed = "40"
+		BlocksSound = "false"
+	/>
+	<PHYSICS
+		SubName = "wormShape"
+		Collides = "true"
+		CollideCharacter = "false"
+		HasPhysics = "true"
+		Material="Glass"
+		Mass="1.1"
+		InertiaScale = "1 1 1"
+		AngularDamping = "0.2"
+		LinearDamping = "0.2"
+		MaxLinearSpeed = "40"
+		MaxAngularSpeed = "40"
+		BlocksSound = "false"
+	/>
+	
+
+	<GRAPHICS
+		ModelFile = "mining_room_jar01_broken"	
+		CastShadows = "false"	
+	/>
+	
+	<GAME
+		InteractMode = "Static"
+		
+		Disappear = "true"		
+		DisappearMaxTime = "10"
+		DisappearMinTime = "6"
+		DisappearMinDist = "3"
+	/>
+	
+</ENTITY>
